@@ -449,3 +449,19 @@ a.c-item:hover { border-color: var(--blue); transform: translateX(4px); }
 .bg-icons svg { stroke: #78716c; }
 .dark .bg-icons svg { stroke: #a8a29e; }
 .dark { --ink: #f4f4f5; --ink-soft: #c4c4c8; --muted: #8e8e96; }
+
+/* ---------- Background colour options (choose with ?bg=gold | mint | lavender | peach) ---------- */
+:root { --net-rgb: 120,113,108; }
+.dark { --net-rgb: 168,162,158; }
+html[data-bg]:not(.dark) .hero { background: radial-gradient(700px 500px at 90% 0%, var(--glow-1), transparent 60%), var(--bg); }
+html[data-bg]:not(.dark) .aurora span { opacity: .45; }
+html[data-bg]:not(.dark) .aurora span:nth-child(1) { background: var(--field-1); }
+html[data-bg]:not(.dark) .aurora span:nth-child(2) { background: var(--field-2); }
+html[data-bg]:not(.dark) .aurora span:nth-child(3) { background: var(--field-3); }
+html[data-bg]:not(.dark) .bg-icons svg { stroke: rgb(var(--net-rgb)); }
+html[data-bg]:not(.dark) .cursor-light { background: radial-gradient(460px circle at var(--mx, 70%) var(--my, 30%), var(--glow-1), transparent 65%); }
+
+html[data-bg="gold"]:not(.dark) { --bg: #fffbf2; --bg-2: #fbf4e4; --card: #ffffff; --line: #efe3c8; --grid: rgba(212, 165, 55, .14); --net-rgb: 180,135,40; --glow-1: rgba(212, 165, 55, .14); --field-1: #fde68a; --field-2: #fed7aa; --field-3: #fef3c7; }
+html[data-bg="mint"]:not(.dark) { --bg: #f4fbf8; --bg-2: #eaf6f1; --card: #ffffff; --line: #d5ece3; --grid: rgba(15, 159, 138, .12); --net-rgb: 15,140,120; --glow-1: rgba(15, 159, 138, .12); --field-1: #a7f3d0; --field-2: #99f6e4; --field-3: #d1fae5; }
+html[data-bg="lavender"]:not(.dark) { --bg: #f8f6ff; --bg-2: #f1ecff; --card: #ffffff; --line: #e4dcfb; --grid: rgba(124, 58, 237, .1); --net-rgb: 124,58,237; --glow-1: rgba(124, 58, 237, .1); --field-1: #ddd6fe; --field-2: #fbcfe8; --field-3: #e9d5ff; }
+html[data-bg="peach"]:not(.dark) { --bg: #fff8f3; --bg-2: #ffefe4; --card: #ffffff; --line: #fbdcc8; --grid: rgba(234, 88, 12, .1); --net-rgb: 220,90,30; --glow-1: rgba(234, 88, 12, .1); --field-1: #fed7aa; --field-2: #fecdd3; --field-3: #ffedd5; }

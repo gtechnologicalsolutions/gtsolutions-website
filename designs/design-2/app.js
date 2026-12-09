@@ -2,6 +2,10 @@
   const S = window.SITE;
   const { company, products } = S;
   const app = document.getElementById('app');
+
+  // Optional background colour from the link, e.g. ?bg=gold
+  const bgChoice = new URLSearchParams(location.search).get('bg');
+  if (['gold', 'mint', 'lavender', 'peach'].includes(bgChoice)) document.documentElement.dataset.bg = bgChoice;
   const nav = document.getElementById('nav');
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -480,7 +484,7 @@
       if (!visible) return;
       t += 1;
       const dark = document.documentElement.classList.contains('dark');
-      const rgb = dark ? '168,162,158' : '120,113,108';
+      const rgb = getComputedStyle(document.documentElement).getPropertyValue('--net-rgb').trim() || (dark ? '168,162,158' : '120,113,108');
       ctx.clearRect(0, 0, w, h);
       for (const it of items) {
         it.x += it.vx; it.y += it.vy; it.rot += it.vr;
