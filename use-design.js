@@ -22,5 +22,6 @@ const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace(
   (_, attr, url) => `${attr}="${path.posix.normalize(`designs/${name}/${url}`)}"`
 );
 
-fs.writeFileSync(path.join(__dirname, 'index.html'), `<!-- Live design: ${name}. Edit designs/${name}/, then run: node use-design.js ${name} -->\n${html}`);
+const note = `<!-- Live design: ${name}. Edit designs/${name}/, then run: node use-design.js ${name} -->`;
+fs.writeFileSync(path.join(__dirname, 'index.html'), html.replace(/^(<!DOCTYPE html>\s*)/i, `$1${note}\n`));
 console.log(`Homepage now uses ${name}.`);
