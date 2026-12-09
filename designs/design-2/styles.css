@@ -7,10 +7,10 @@
   --ink-soft: #46546f;
   --muted: #6b7791;
   --bg: #ffffff;
-  --bg-2: #f5f8ff;
+  --bg-2: #f7f6f3;
   --card: #ffffff;
-  --line: #e3e9f5;
-  --grid: rgba(11, 92, 255, .06);
+  --line: #e7e5e0;
+  --grid: rgba(68, 64, 60, .05);
   --shadow: 0 1px 2px rgba(11, 23, 51, .04), 0 12px 32px rgba(11, 40, 110, .08);
   --radius: 16px;
 }
@@ -21,11 +21,11 @@
   --ink: #eef3ff;
   --ink-soft: #b4c0d9;
   --muted: #8b97b1;
-  --bg: #070d1c;
-  --bg-2: #0b1428;
-  --card: #0f1a33;
-  --line: #1d2b4a;
-  --grid: rgba(122, 169, 255, .06);
+  --bg: #0e0e10;
+  --bg-2: #151517;
+  --card: #1b1b1e;
+  --line: #2a2a2e;
+  --grid: rgba(255, 255, 255, .04);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px rgba(0, 0, 0, .35);
 }
 
@@ -433,3 +433,19 @@ a.c-item:hover { border-color: var(--blue); transform: translateX(4px); }
   @keyframes word { from { opacity: 0; transform: translateY(.45em); } to { opacity: 1; transform: none; } }
   @keyframes cardIn { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
 }
+
+/* Neutral backgrounds (no blue tint); blue stays only for buttons, links and accents */
+.hero { background: radial-gradient(700px 500px at 90% 0%, rgba(245, 158, 11, .06), transparent 60%), var(--bg); }
+.aurora span { opacity: .4; }
+.aurora span:nth-child(1) { background: #fde68a; }
+.aurora span:nth-child(2) { background: #fecdd3; }
+.aurora span:nth-child(3) { background: #d1fae5; opacity: .45; }
+.dark .aurora span { opacity: .25; }
+.dark .aurora span:nth-child(1) { background: #57452a; }
+.dark .aurora span:nth-child(2) { background: #4a2c34; }
+.dark .aurora span:nth-child(3) { background: #23423a; }
+.cursor-light { background: radial-gradient(460px circle at var(--mx, 70%) var(--my, 30%), rgba(120, 113, 108, .08), transparent 65%); }
+.dark .cursor-light { background: radial-gradient(460px circle at var(--mx, 70%) var(--my, 30%), rgba(255, 255, 255, .05), transparent 65%); }
+.bg-icons svg { stroke: #78716c; }
+.dark .bg-icons svg { stroke: #a8a29e; }
+.dark { --ink: #f4f4f5; --ink-soft: #c4c4c8; --muted: #8e8e96; }

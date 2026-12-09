@@ -480,7 +480,7 @@
       if (!visible) return;
       t += 1;
       const dark = document.documentElement.classList.contains('dark');
-      const rgb = dark ? '122,169,255' : '11,92,255';
+      const rgb = dark ? '168,162,158' : '120,113,108';
       ctx.clearRect(0, 0, w, h);
       for (const it of items) {
         it.x += it.vx; it.y += it.vy; it.rot += it.vr;
