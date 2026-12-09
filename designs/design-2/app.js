@@ -56,9 +56,9 @@
 
   const statRow = () => `
     <div class="stats">
-      <div class="stat"><div class="stat-ico">📦</div><div><b>${products.length}</b><span class="tag">& growing</span><small>Ready Products</small></div></div>
-      <div class="stat"><div class="stat-ico">📱</div><div><b>2</b><span class="tag">Android + Web</span><small>Platforms</small></div></div>
-      <div class="stat"><div class="stat-ico">🗣️</div><div><b>2</b><span class="tag">தமிழ் + EN</span><small>Languages</small></div></div>
+      <div class="stat"><div class="stat-ico">📦</div><div><b data-count="${products.length}">${products.length}</b><span class="tag">& growing</span><small>Ready Products</small></div></div>
+      <div class="stat"><div class="stat-ico">📱</div><div><b data-count="2">2</b><span class="tag">Android + Web</span><small>Platforms</small></div></div>
+      <div class="stat"><div class="stat-ico">🗣️</div><div><b data-count="2">2</b><span class="tag">தமிழ் + EN</span><small>Languages</small></div></div>
     </div>`;
 
   const productCard = (p) => `
@@ -78,6 +78,27 @@
         </div>
       </div>
     </a>`;
+
+  // Background symbols that match each product
+  const THEMES = {
+    'poojai-tracker-pro': ['🪔', '🔔', '🌺', '🛕', '📿', '🥥', '🪷'],
+    'vasool-pro': ['₹', '💰', '🪙', '📒', '📈', '🤝', '🧾'],
+    'finance-pro': ['📊', '💹', '₹', '🧮', '🏦', '📈', '💳'],
+    'insurance-agent-pro': ['🛡️', '📄', '☂️', '🏥', '🚗', '📑', '✅'],
+  };
+  const ALL_SYMBOLS = Object.values(THEMES).flatMap((t) => t.slice(0, 4));
+  const TECH_SYMBOLS = ['</>', '{ }', '⚙️', '☁️', '🔐', '📱', '💻', '🗄️'];
+
+  // A layer of slowly rising, faint symbols for a section background
+  const bgIcons = (set, n = 12) => `<div class="bg-icons" aria-hidden="true">${Array.from({ length: n }, (_, i) => {
+    const sym = set[i % set.length];
+    const left = ((i * 97) % 100) + Math.random() * 4;
+    const size = 22 + ((i * 13) % 26);
+    const dur = 18 + ((i * 7) % 16);
+    const delay = -((i * 5.3) % dur);
+    const rot = (i % 2 ? 1 : -1) * (20 + (i * 11) % 40);
+    return `<span style="left:${left}%;--s:${size}px;--t:${dur}s;--dl:${delay}s;--r:${rot}deg">${sym}</span>`;
+  }).join('')}</div>`;
 
   const STACK = [
     { title: 'Mobile Apps', items: ['React Native', 'Expo', 'Android'] },
@@ -113,11 +134,12 @@
     const all = [intro, ...perProduct];
     return `
       <section class="hero" id="hero">
+        <canvas class="net" aria-hidden="true"></canvas>
         <div class="wrap">
           <div class="slides">
             ${all.map((s, i) => `
               <div class="slide${i === 0 ? ' on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${all.length}" ${i ? 'aria-hidden="true"' : ''}>
-                <div>
+                <div class="copy">
                   <span class="badge">${s.badge}</span>
                   <h1>${s.title}</h1>
                   <p class="lead">${esc(s.lead)}</p>
@@ -145,12 +167,12 @@
     const show = (n) => {
       cur = (n + slides.length) % slides.length;
       slides.forEach((s, i) => { s.classList.toggle('on', i === cur); s.toggleAttribute('aria-hidden', i !== cur); });
+      countUp(slides[cur]);
       dots.forEach((d, i) => {
         d.classList.remove('on');
         if (i === cur) { void d.offsetWidth; d.classList.add('on'); }
       });
     };
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const play = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => show(cur + 1), 6000); };
     hero.addEventListener('click', (e) => {
       const b = e.target.closest('[data-step],[data-go]');
@@ -170,7 +192,8 @@
     app.innerHTML = `
       ${heroSlides()}
 
-      <section class="section alt" id="products">
+      <section class="section alt has-bg" id="products">
+        ${bgIcons(ALL_SYMBOLS, 16)}
         <div class="wrap">
           ${head('Our Products', 'Ready-Made Software for Real Businesses', 'Each product is shaped around how the work is really done, so your team can start using it from day one.')}
           <div class="grid g2">${products.map(productCard).join('')}</div>
@@ -186,9 +209,10 @@
         </div>
       </section>
 
-      <section class="section alt">
+      <section class="section alt has-bg">
+        ${bgIcons(THEMES[spot.id] || ALL_SYMBOLS, 12)}
         <div class="wrap spot">
-          <div class="reveal">
+          <div class="reveal from-left">
             <span class="eyebrow">⭐ Product Spotlight</span>
             <h2>${esc(spot.name)}</h2>
             <div class="sub tamil">${esc(spot.tamil)} · ${esc(spot.category)}</div>
@@ -199,13 +223,13 @@
               ${spot.webAppUrl ? `<a class="btn btn-outline" href="${esc(spot.webAppUrl)}" target="_blank" rel="noopener">Open Web App ↗</a>` : ''}
             </div>
           </div>
-          ${visual({ icon: spot.icon, title: spot.name, sub: spot.tamil }, spot.highlights.slice(2).map((h, i) => ({ icon: ['📅', '🔔', '🧾', '📊'][i % 4], text: h.title })), spot.accent)}
+          ${visual({ icon: spot.icon, title: spot.name, sub: spot.tamil }, spot.highlights.slice(2).map((h, i) => ({ icon: ['📅', '🔔', '🧾', '📊'][i % 4], text: h.title })), spot.accent).replace('class="visual"', 'class="visual reveal zoom"')}
         </div>
       </section>
 
       <section class="section" id="about">
         <div class="wrap about">
-          <div class="reveal">
+          <div class="reveal from-left">
             <span class="eyebrow">About Us</span>
             <h2>The Story of ${esc(company.name)}</h2>
             <div class="sub">A young team that builds software for the people around us</div>
@@ -214,14 +238,15 @@
             <a class="btn btn-primary" href="#/contact" style="margin-top:8px">Work With Us <span aria-hidden="true">→</span></a>
           </div>
           <div class="points">
-            <div class="point reveal"><span class="n">01</span><div><h3>${products.length} Products, Built End to End</h3><p>Designed, built and launched by our own team, from temple management to loan collection and insurance.</p></div></div>
-            <div class="point reveal"><span class="n">02</span><div><h3>Made for Local Businesses</h3><p>Tamil and English, simple phone-first screens, and WhatsApp receipts that customers already understand.</p></div></div>
-            <div class="point reveal"><span class="n">03</span><div><h3>Here for the Long Run</h3><p>Setup, training and steady updates. You talk directly to the people who built your software.</p></div></div>
+            <div class="point reveal from-right"><span class="n">01</span><div><h3>${products.length} Products, Built End to End</h3><p>Designed, built and launched by our own team, from temple management to loan collection and insurance.</p></div></div>
+            <div class="point reveal from-right"><span class="n">02</span><div><h3>Made for Local Businesses</h3><p>Tamil and English, simple phone-first screens, and WhatsApp receipts that customers already understand.</p></div></div>
+            <div class="point reveal from-right"><span class="n">03</span><div><h3>Here for the Long Run</h3><p>Setup, training and steady updates. You talk directly to the people who built your software.</p></div></div>
           </div>
         </div>
       </section>
 
-      <section class="section alt" id="technologies">
+      <section class="section alt has-bg" id="technologies">
+        ${bgIcons(TECH_SYMBOLS, 12)}
         <div class="wrap">
           ${head('Our Technology Stack', 'Technologies We Work With', 'Modern, proven technology for software that is fast, secure and easy to grow.')}
           <div class="grid g4">${STACK.map((g) => `
@@ -250,7 +275,7 @@
 
       <section class="section">
         <div class="wrap">
-          <div class="cta reveal">
+          <div class="cta reveal zoom">
             <h2>Have an Idea? Let's Build It Together.</h2>
             <p>Tell us about your business. We'll show you a live demo or plan the software you need.</p>
             <div class="actions">
@@ -309,10 +334,11 @@
     const demoMsg = `Hi ${company.name}, I would like a demo of ${p.name}.`;
     app.innerHTML = `
       <section class="hero p-hero" style="--accent:${p.accent}">
+        <canvas class="net" aria-hidden="true"></canvas>
         <div class="wrap">
           <a class="crumb" href="#/products">← All Products</a>
-          <div class="slide">
-            <div>
+          <div class="slide on">
+            <div class="copy">
               <span class="badge">${p.icon} ${esc(p.category)} · ${esc(p.status)}</span>
               <h1>${esc(p.name)}</h1>
               <div class="tamil" style="color:var(--muted);margin:-8px 0 16px;font-weight:600">${esc(p.tamil)}</div>
@@ -328,7 +354,8 @@
         </div>
       </section>
 
-      <section class="section alt" style="--accent:${p.accent}">
+      <section class="section alt has-bg" style="--accent:${p.accent}">
+        ${bgIcons(THEMES[p.id] || ALL_SYMBOLS, 14)}
         <div class="wrap">
           ${head('Features', `Everything ${esc(p.name)} Does`, `Made for ${p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1)}`)}
           <div class="grid g3">${p.highlights.map((h, i) => `
@@ -339,7 +366,7 @@
 
       <section class="section">
         <div class="wrap">
-          <div class="cta reveal">
+          <div class="cta reveal zoom">
             <h2>See ${esc(p.name)} in Action</h2>
             <p>We'll give you a live demo and help you set it up.</p>
             <div class="actions"><a class="btn btn-white" href="#/contact">Request a Demo <span aria-hidden="true">→</span></a></div>
@@ -359,7 +386,113 @@
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 })
     : null;
-  const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
+    // Cards in the same row appear one after another
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    if (sibs.length > 1) el.style.setProperty('--d', `${(sibs.indexOf(el) % 4) * 110}ms`);
+    io ? io.observe(el) : el.classList.add('in');
+  });
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Number count-up ----------
+  function countUp(root) {
+    if (reduced || !root) return;
+    root.querySelectorAll('[data-count]').forEach((el) => {
+      const end = +el.dataset.count;
+      const t0 = performance.now();
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / 1200);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      el.textContent = '0';
+      setTimeout(() => requestAnimationFrame(tick), 400);
+    });
+  }
+
+  // ---------- Moving dot network behind the hero ----------
+  let netStop = null;
+  function startNet(symbols) {
+    if (netStop) netStop();
+    const canvas = document.querySelector('.hero .net');
+    if (!canvas || reduced) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, dots, floaters = [], raf, visible = true, t = 0;
+    const size = () => {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(70, (w * h) / 16000));
+      dots = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .8 }));
+      const m = w < 700 ? 8 : 16;
+      floaters = Array.from({ length: m }, (_, i) => ({
+        ch: symbols[i % symbols.length], x: Math.random() * w, y: Math.random() * h,
+        size: 18 + Math.random() * 20, vy: -(.15 + Math.random() * .3), vx: (Math.random() - .5) * .15,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .006, phase: Math.random() * 6.28,
+      }));
+    };
+    const draw = () => {
+      raf = requestAnimationFrame(draw);
+      if (!visible) return;
+      const dark = document.documentElement.classList.contains('dark');
+      const rgb = dark ? '122,169,255' : '11,92,255';
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < 0 || d.x > w) d.vx *= -1;
+        if (d.y < 0 || d.y > h) d.vy *= -1;
+      }
+      for (let i = 0; i < dots.length; i++) {
+        const a = dots[i];
+        for (let j = i + 1; j < dots.length; j++) {
+          const b = dots[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 130) {
+            ctx.strokeStyle = `rgba(${rgb},${(1 - dist / 130) * .22})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        ctx.fillStyle = `rgba(${rgb},.45)`;
+        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+      }
+      // Product symbols drifting upwards, fading in and out
+      t += 1;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (const f of floaters) {
+        f.y += f.vy; f.x += f.vx + Math.sin((t / 90) + f.phase) * .15; f.rot += f.vr;
+        if (f.y < -40) { f.y = h + 40; f.x = Math.random() * w; }
+        const edge = Math.min(1, (f.y + 40) / 120, (h + 40 - f.y) / 120);
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, edge) * (dark ? .22 : .2);
+        ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+        ctx.font = `${f.size}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+        ctx.fillStyle = `rgb(${rgb})`;
+        ctx.fillText(f.ch, 0, 0);
+        ctx.restore();
+      }
+    };
+    const vis = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
+    vis.observe(canvas);
+    size(); draw();
+    window.addEventListener('resize', size);
+    netStop = () => { cancelAnimationFrame(raf); vis.disconnect(); window.removeEventListener('resize', size); netStop = null; };
+  }
+
+  // ---------- Scroll progress, sticky shadow, back to top ----------
+  const bar = document.getElementById('progress');
+  const toTop = document.getElementById('toTop');
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    nav.classList.toggle('scrolled', scrollY > 10);
+    toTop.classList.toggle('show', scrollY > 600);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 
   // ---------- Router ----------
   const SECTIONS = ['about', 'products', 'services', 'technologies', 'contact'];
@@ -376,6 +509,10 @@
     const active = p ? 'products' : (SECTIONS.includes(page) ? page : '');
     document.querySelectorAll('.nav-links a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${active}`));
     observe();
+    const prod = page === 'products' && id && THEMES[id];
+    startNet(prod || ALL_SYMBOLS);
+    countUp(document.querySelector('.slide.on'));
+    onScroll();
   }
 
   window.addEventListener('hashchange', route);
