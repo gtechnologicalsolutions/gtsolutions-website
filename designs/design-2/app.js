@@ -3,9 +3,9 @@
   const { company, products } = S;
   const app = document.getElementById('app');
 
-  // Optional background colour from the link, e.g. ?bg=gold
-  const bgChoice = new URLSearchParams(location.search).get('bg');
-  if (['gold', 'mint', 'lavender', 'peach'].includes(bgChoice)) document.documentElement.dataset.bg = bgChoice;
+  // Colour theme from the link, e.g. ?theme=purple
+  const themeChoice = new URLSearchParams(location.search).get('theme');
+  if (['purple', 'emerald', 'maroon', 'orange', 'gold'].includes(themeChoice)) document.documentElement.dataset.theme = themeChoice;
   const nav = document.getElementById('nav');
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,7 +53,7 @@
 
   // Laptop picture with four floating cards around it
   const visual = (screen, floats, accent) => `
-    <div class="visual" aria-hidden="true" style="--accent:${accent || '#2563eb'}">
+    <div class="visual" aria-hidden="true" style="--accent:${accent || 'var(--blue)'}">
       <div class="laptop"><div class="laptop-screen"><div><div class="big">${screen.icon}</div><b>${esc(screen.title)}</b><small>${esc(screen.sub)}</small></div></div><div class="laptop-base"></div></div>
       ${floats.slice(0, 4).map((f) => `<div class="float"><span class="fi">${f.icon}</span>${esc(f.text)}</div>`).join('')}
     </div>`;
