@@ -5,11 +5,12 @@
 
 window.SITE = {
   company: {
-    name: 'Your Company',            // <- change to your company name
+    name: 'GT Solutions', // <- change to your company name
     tagline: 'Simple, reliable software for temples, finance and small businesses.',
-    whatsapp: '919999999999',        // <- your WhatsApp number with country code, no + or spaces
-    phone: '+91 99999 99999',        // <- shown on the contact section
-    email: 'hello@example.com',      // <- your business email
+    // Leave a value empty ('') to hide it from the website.
+    whatsapp: '',                    // <- WhatsApp number with country code, no + or spaces, e.g. '919876543210'
+    phone: '',                       // <- e.g. '+91 98765 43210'
+    email: '',                       // <- e.g. 'contact@yourcompany.com'
     city: 'Tamil Nadu, India',
   },
 

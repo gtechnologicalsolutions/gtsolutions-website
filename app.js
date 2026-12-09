@@ -30,9 +30,11 @@
   fill('[data-company-name]', (el) => (el.textContent = company.name));
   fill('[data-company-tagline]', (el) => (el.textContent = company.tagline));
   fill('[data-company-city]', (el) => (el.textContent = company.city));
-  fill('[data-whatsapp]', (el) => (el.href = wa(`Hi ${company.name}, I would like to know more.`)));
-  fill('[data-phone]', (el) => { el.textContent = company.phone; el.href = `tel:${company.phone.replace(/\s/g, '')}`; });
-  fill('[data-email]', (el) => { el.textContent = company.email; el.href = `mailto:${company.email}`; });
+  // Empty contact values are hidden from the site
+  const drop = (el) => (el.closest('li') || el).remove();
+  fill('[data-whatsapp]', (el) => (company.whatsapp ? (el.href = wa(`Hi ${company.name}, I would like to know more.`)) : drop(el)));
+  fill('[data-phone]', (el) => (company.phone ? ((el.textContent = company.phone), (el.href = `tel:${company.phone.replace(/\s/g, '')}`)) : drop(el)));
+  fill('[data-email]', (el) => (company.email ? ((el.textContent = company.email), (el.href = `mailto:${company.email}`)) : drop(el)));
   document.getElementById('year').textContent = new Date().getFullYear();
   document.getElementById('footerProducts').innerHTML = products.map((p) => `<li><a href="#/products/${p.id}">${esc(p.name)}</a></li>`).join('');
 
@@ -75,7 +77,7 @@
       <div class="cta reveal">
         <div><h2>${esc(title)}</h2><p>${esc(text)}</p></div>
         <div class="hero-actions">
-          <a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">${waIcon} Chat on WhatsApp</a>
+          ${company.whatsapp ? `<a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">${waIcon} Chat on WhatsApp</a>` : ''}
           <a class="btn btn-outline-light" href="#/contact">Send an enquiry</a>
         </div>
       </div>
@@ -165,9 +167,9 @@
           ${head('Contact', 'Let\'s talk about your project', 'Tell us what you need. We usually reply within a few hours.')}
           <div class="contact">
             <div class="contact-cards reveal">
-              <a class="c-card" href="${wa(`Hi ${company.name}, I would like to know more.`)}" target="_blank" rel="noopener"><div class="tile-ico">💬</div><div><small>WhatsApp</small><b>Chat with us</b></div></a>
-              <a class="c-card" href="tel:${company.phone.replace(/\s/g, '')}"><div class="tile-ico">📞</div><div><small>Phone</small><b>${esc(company.phone)}</b></div></a>
-              <a class="c-card" href="mailto:${company.email}"><div class="tile-ico">✉️</div><div><small>Email</small><b>${esc(company.email)}</b></div></a>
+              ${company.whatsapp ? `<a class="c-card" href="${wa(`Hi ${company.name}, I would like to know more.`)}" target="_blank" rel="noopener"><div class="tile-ico">💬</div><div><small>WhatsApp</small><b>Chat with us</b></div></a>` : ''}
+              ${company.phone ? `<a class="c-card" href="tel:${company.phone.replace(/\s/g, '')}"><div class="tile-ico">📞</div><div><small>Phone</small><b>${esc(company.phone)}</b></div></a>` : ''}
+              ${company.email ? `<a class="c-card" href="mailto:${company.email}"><div class="tile-ico">✉️</div><div><small>Email</small><b>${esc(company.email)}</b></div></a>` : ''}
               <div class="c-card"><div class="tile-ico">📍</div><div><small>Location</small><b>${esc(company.city)}</b></div></div>
             </div>
             <form class="form reveal" id="enquiry">
@@ -183,8 +185,8 @@
                 </select>
               </label>
               <label>Message<textarea name="message" placeholder="Tell us a little about your business and what you need"></textarea></label>
-              <button class="btn btn-primary" type="submit">Send enquiry on WhatsApp</button>
-              <p class="form-note">Your enquiry opens in WhatsApp so you can send it to us directly.</p>
+              <button class="btn btn-primary" type="submit">Send enquiry${company.whatsapp ? ' on WhatsApp' : ''}</button>
+              ${company.whatsapp ? '<p class="form-note">Your enquiry opens in WhatsApp so you can send it to us directly.</p>' : ''}
             </form>
           </div>
         </div>
@@ -194,7 +196,9 @@
       e.preventDefault();
       const f = new FormData(e.target);
       const msg = `Hi ${company.name},\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nInterested in: ${f.get('topic')}\n\n${f.get('message') || ''}`;
-      window.open(wa(msg), '_blank', 'noopener');
+      if (company.whatsapp) window.open(wa(msg), '_blank', 'noopener');
+      else if (company.email) location.href = `mailto:${company.email}?subject=${encodeURIComponent('Enquiry: ' + f.get('topic'))}&body=${encodeURIComponent(msg)}`;
+      else alert('Thank you! Our contact details will be added here very soon.');
     });
   }
 
@@ -213,7 +217,7 @@
             <p class="lead">${esc(p.summary)}</p>
             <div class="chips" style="margin-bottom:28px"><span class="chip">${esc(p.status)}</span>${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>
             <div class="hero-actions">
-              <a class="btn btn-wa" href="${wa(demoMsg)}" target="_blank" rel="noopener">${waIcon} Ask for a demo</a>
+              ${company.whatsapp ? `<a class="btn btn-wa" href="${wa(demoMsg)}" target="_blank" rel="noopener">${waIcon} Ask for a demo</a>` : `<a class="btn btn-primary" href="#/contact">Ask for a demo</a>`}
               ${p.webAppUrl ? `<a class="btn btn-outline-light" href="${esc(p.webAppUrl)}" target="_blank" rel="noopener">Open web app ↗</a>` : ''}
             </div>
           </div>
