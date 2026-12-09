@@ -10,7 +10,7 @@
 
   // Mock screen content shown inside the phone illustrations
   const SCREENS = {
-    'poojai-tracker-pro': { title: 'Temple Ledger', label: 'Temple balance', value: '₹52,500', tag: '2 Tue & 1 Fri' },
+    'poojai-tracker-pro': { title: 'Temple Ledger', label: 'Temple balance', value: '₹52,500', tag: 'Today' },
     'vasool-pro': { title: 'Today\'s Collection', label: 'Collected today', value: '₹18,400', tag: '12 due' },
     'finance-pro': { title: 'Accounts', label: 'Net balance', value: '₹2,45,000', tag: '+12%' },
     'insurance-agent-pro': { title: 'Renewals', label: 'Due this month', value: '24 policies', tag: '₹3.1L' },
@@ -139,7 +139,7 @@
             <div class="industry reveal"><span aria-hidden="true">${i.icon}</span>${esc(i.title)}</div>`).join('')}
           </div>
           <div style="height:64px"></div>
-          ${head('Technology', 'Built on modern, proven technology')}
+          ${head('Capabilities', 'What we deliver')}
           <div class="tech reveal">${S.tech.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
         </div>
       </section>

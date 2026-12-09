@@ -1,6 +1,7 @@
 // ============================================================
 //  EDIT THIS FILE to change company details and product info.
-//  Everything on the website is built from this data.
+//  Every design reads from this one file.
+//  Keep product text at overview level (no detailed scope).
 // ============================================================
 
 window.SITE = {
@@ -16,22 +17,23 @@ window.SITE = {
 
   // What the company does besides its own products
   services: [
-    { icon: '📱', title: 'Mobile App Development', text: 'Android and iOS apps built with React Native, fast, offline-friendly and easy to use.' },
+    { icon: '📱', title: 'Mobile App Development', text: 'Fast, reliable mobile apps that are easy for anyone to use.' },
     { icon: '🌐', title: 'Web Application Development', text: 'Secure web apps and dashboards your team can open from any browser.' },
-    { icon: '🧩', title: 'Custom Business Software', text: 'Software shaped around how your business actually works: billing, collections, ledgers, CRM.' },
-    { icon: '☁️', title: 'Cloud & Data Backup', text: 'Cloud databases, automatic backups and Google Drive sync, so data is never lost.' },
-    { icon: '🔐', title: 'Security & Data Privacy', text: 'Encrypted data, role-based logins and private storage, built in from day one.' },
-    { icon: '🛠️', title: 'Support & Training', text: 'Setup, training for your staff in Tamil or English, and ongoing updates.' },
+    { icon: '🧩', title: 'Custom Business Software', text: 'Software shaped around the way your business already works.' },
+    { icon: '☁️', title: 'Cloud & Data Backup', text: 'Your data stored safely in the cloud and backed up regularly.' },
+    { icon: '🔐', title: 'Security & Data Privacy', text: 'Private, secure access built in from day one.' },
+    { icon: '🛠️', title: 'Support & Training', text: 'Setup, staff training in Tamil or English, and ongoing updates.' },
   ],
 
   process: [
-    { title: 'Understand', text: 'We sit with you and learn how your work is done today.' },
-    { title: 'Design', text: 'We plan the screens and flow, and show you before building.' },
-    { title: 'Build & test', text: 'We build in small steps and you try each one on your phone.' },
-    { title: 'Launch & support', text: 'We install it, train your team and keep improving it.' },
+    { title: 'Understand', text: 'We learn how your work is done today.' },
+    { title: 'Design', text: 'We plan the solution and show you before building.' },
+    { title: 'Build & test', text: 'We build in small steps and test with you.' },
+    { title: 'Launch & support', text: 'We launch, train your team and keep improving.' },
   ],
 
-  tech: ['React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Supabase', 'Prisma', 'Redis', 'Android', 'Vercel', 'GitHub Actions'],
+  // General capabilities only (no specific tools or frameworks)
+  tech: ['Android Apps', 'iOS Apps', 'Web Applications', 'Cloud Hosting', 'Secure Databases', 'Role-based Access', 'Automatic Backups', 'Reports & Exports', 'WhatsApp Integration', 'Tamil & English'],
 
   industries: [
     { icon: '🛕', title: 'Temples & Trusts' },
@@ -48,21 +50,17 @@ window.SITE = {
       icon: '🪔',
       accent: '#b7410e',
       category: 'Temple Management',
-      summary: 'Run your temple\'s devotees, poojai schedule, collections and expenses from one phone app, in Tamil and English.',
+      summary: 'A simple app that helps temples manage devotees, poojais and funds, in Tamil and English.',
       platforms: ['Android', 'Web'],
       status: 'Available',
       webAppUrl: '',                 // <- fill in once the web app is live
       highlights: [
-        { title: 'Devotee directory', text: 'Families, members, photos and contact details in one place, with search.' },
-        { title: 'Payment IN & OUT ledger', text: 'Record donations and expenses with receipt photos. See the temple balance at any time.' },
-        { title: 'Weekday poojai coverage', text: 'A devotee pays for Tuesday and Friday poojais? The app works out exactly how many, e.g. "2 Tuesday & 1 Friday".' },
-        { title: 'Reminders & notifications', text: 'Get a phone notification one week before a devotee\'s paid poojais run out, so you can follow up in time.' },
-        { title: 'Digital receipts on WhatsApp', text: 'Send a neat receipt to the devotee on WhatsApp in one tap.' },
-        { title: 'Sacred calendar', text: 'Recurring weekly poojais plus Ammavasai, Pournami, Pradosham and Sashti.' },
-        { title: 'Reports', text: 'Export statements to PDF, Excel and Word for the temple committee.' },
-        { title: 'Backups', text: 'One-tap backup to your phone or Google Drive, so data is never lost.' },
+        { title: 'Devotee Management', text: 'Keep devotees and families organised in one place.' },
+        { title: 'Collections & Expenses', text: 'See the temple\'s money clearly at any time.' },
+        { title: 'Poojai Planning', text: 'Stay on top of regular and special poojais.' },
+        { title: 'Reports & Reminders', text: 'Timely reminders and easy reports for the committee.' },
       ],
-      whoFor: 'Temple trustees, poosaris and committee members who manage daily poojai funds.',
+      whoFor: 'Temple trustees, poosaris and committee members.',
     },
     {
       id: 'vasool-pro',
@@ -71,17 +69,15 @@ window.SITE = {
       icon: '💰',
       accent: '#0f766e',
       category: 'Loan Collection',
-      summary: 'Daily and weekly loan collection management for small finance teams, on the web and on Android.',
+      summary: 'Loan collection management for small finance teams, on the web and on mobile.',
       platforms: ['Android', 'Web'],
       status: 'Demo on request',
       webAppUrl: '',
       highlights: [
-        { title: 'Customers & loans', text: 'Keep every customer, loan and guarantor organised with their documents.' },
-        { title: 'Daily / weekly schedules', text: 'Repayment schedules and interest calculated automatically.' },
-        { title: 'Field collection', text: 'Collectors record payments on their phone; the owner sees them instantly.' },
-        { title: 'Team roles', text: 'Owner and collector logins for a team of 2–5 people, each seeing only what they should.' },
-        { title: 'Dues & overdue tracking', text: 'Know who is due today and who is behind, at a glance.' },
-        { title: 'Safe history', text: 'Financial entries are reversed, never deleted, so the records always add up.' },
+        { title: 'Customer & Loan Records', text: 'Borrowers and loans organised in one place.' },
+        { title: 'Collection Tracking', text: 'Know what has been collected and what is due.' },
+        { title: 'Team Access', text: 'Separate access for owners and collectors.' },
+        { title: 'Clear Reports', text: 'Simple summaries for better decisions.' },
       ],
       whoFor: 'Small finance and daily-collection businesses.',
     },
@@ -92,18 +88,17 @@ window.SITE = {
       icon: '📊',
       accent: '#1d4ed8',
       category: 'Finance & Accounts',
-      // <- replace this description with Finance Pro's real features
-      summary: 'Track income, expenses and accounts for your business, with clear reports.',
+      summary: 'Keep track of your business finances with clear, simple reports.',
       platforms: ['Android', 'Web'],
       status: 'Demo on request',
       webAppUrl: '',
       highlights: [
-        { title: 'Income & expenses', text: 'Record every transaction in seconds.' },
-        { title: 'Accounts overview', text: 'See balances across accounts in one dashboard.' },
-        { title: 'Reports', text: 'Monthly and yearly reports you can share or print.' },
-        { title: 'Secure & backed up', text: 'Your data stays private and safely backed up.' },
+        { title: 'Income & Expenses', text: 'Record transactions in seconds.' },
+        { title: 'Accounts Overview', text: 'All your balances at a glance.' },
+        { title: 'Reports', text: 'Reports you can share or print.' },
+        { title: 'Secure & Backed Up', text: 'Your data stays private and safe.' },
       ],
-      whoFor: 'Shop owners and small businesses that want clean books.',
+      whoFor: 'Shop owners and small businesses.',
     },
     {
       id: 'insurance-agent-pro',
@@ -112,20 +107,17 @@ window.SITE = {
       icon: '🛡️',
       accent: '#1e3a8a',
       category: 'Insurance Agency',
-      summary: 'A private office for insurance agents: clients, policies, KYC, renewals, commissions and claims in one secure app.',
+      summary: 'A secure office app for insurance agents to manage clients, policies and renewals.',
       platforms: ['Web'],
       status: 'Demo on request',
       webAppUrl: '',
       highlights: [
-        { title: 'Clients & KYC vault', text: 'Upload KYC once and reuse it; every version kept safely.' },
-        { title: 'Policies & renewals', text: 'All policies with nominees and documents; renewal reminders so nothing lapses.' },
-        { title: 'Collections & receipts', text: 'Record premium collections and give PDF receipts.' },
-        { title: 'Remittances', text: 'Track what has been paid to each insurer.' },
-        { title: 'Commissions & TDS', text: 'Commission and TDS worked out with the correct rates for each period.' },
-        { title: 'Expenses & claims', text: 'Track office expenses and follow each claim to the end.' },
-        { title: 'Bank-grade security', text: 'Encrypted PAN, strong passwords and verified sign-in.' },
+        { title: 'Client Management', text: 'Clients and their documents in one secure place.' },
+        { title: 'Policies & Renewals', text: 'Stay ahead of every renewal.' },
+        { title: 'Collections & Earnings', text: 'Premiums and earnings in one view.' },
+        { title: 'Secure by Design', text: 'Private data with safe access.' },
       ],
-      whoFor: 'Independent LIC and general insurance agents.',
+      whoFor: 'Independent insurance agents.',
     },
   ],
 };

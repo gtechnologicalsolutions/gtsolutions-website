@@ -62,7 +62,7 @@
     </div>`;
 
   const productCard = (p) => `
-    <a class="card prod reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
+    <a class="card prod glow reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
       <div class="prod-top">
         <span class="status">${esc(p.status)}</span>
         <div class="pi" aria-hidden="true">${p.icon}</div>
@@ -79,32 +79,56 @@
       </div>
     </a>`;
 
-  // Background symbols that match each product
-  const THEMES = {
-    'poojai-tracker-pro': ['🪔', '🔔', '🌺', '🛕', '📿', '🥥', '🪷'],
-    'vasool-pro': ['₹', '💰', '🪙', '📒', '📈', '🤝', '🧾'],
-    'finance-pro': ['📊', '💹', '₹', '🧮', '🏦', '📈', '💳'],
-    'insurance-agent-pro': ['🛡️', '📄', '☂️', '🏥', '🚗', '📑', '✅'],
+  // Thin outline icons (24x24) used in backgrounds
+  const ICONS = {
+    lamp: 'M4 14h16c0 3-3.6 5-8 5s-8-2-8-5zM12 14c-1.6-1.7-1.6-3.6 0-6.5 1.6 2.9 1.6 4.8 0 6.5z',
+    bell: 'M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0',
+    temple: 'M3 21h18M5 21V11h14v10M4 11l8-7 8 7M10 21v-5h4v5',
+    calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+    rupee: 'M7 4h10M7 8h10M7 4c6 0 6 8 0 8l8 8',
+    coin: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 8.5h-4a1.75 1.75 0 0 0 0 3.5h3a1.75 1.75 0 0 1 0 3.5h-4M12 6.5v2M12 15.5v2',
+    wallet: 'M3 7h16v12H3zM3 7l12-4v4M15 13h4',
+    users: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6',
+    chart: 'M4 20V10M10 20V4M16 20v-7M2 20h20',
+    trend: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+    pie: 'M12 3v9h9a9 9 0 1 1-9-9zM15 3.5A9 9 0 0 1 20.5 9H15z',
+    shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+    doc: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
+    umbrella: 'M3 12a9 9 0 0 1 18 0zM12 12v6a2 2 0 0 0 4 0M12 3v0',
+    car: 'M5 16l1.5-5h11l1.5 5M4 16h16v4H4zM7 20v1M17 20v1M7.5 18h.01M16.5 18h.01',
+    code: 'M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14',
+    cloud: 'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8z',
+    lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
+    phone: 'M7 2h10v20H7zM11 18h2',
+    gear: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1',
   };
-  const ALL_SYMBOLS = Object.values(THEMES).flatMap((t) => t.slice(0, 4));
-  const TECH_SYMBOLS = ['</>', '{ }', '⚙️', '☁️', '🔐', '📱', '💻', '🗄️'];
+  // Which icons belong to which product
+  const THEMES = {
+    'poojai-tracker-pro': ['lamp', 'bell', 'temple', 'calendar'],
+    'vasool-pro': ['rupee', 'coin', 'wallet', 'users'],
+    'finance-pro': ['chart', 'trend', 'pie', 'rupee'],
+    'insurance-agent-pro': ['shield', 'doc', 'umbrella', 'car'],
+    tech: ['code', 'cloud', 'lock', 'phone', 'gear'],
+  };
+  const ALL_ICONS = products.flatMap((p) => THEMES[p.id] || []);
+  const svgIcon = (name, attrs = '') => `<svg viewBox="0 0 24 24" ${attrs}><path d="${ICONS[name]}"/></svg>`;
 
-  // A layer of slowly rising, faint symbols for a section background
+  // A layer of faint outline icons rising slowly behind a section
   const bgIcons = (set, n = 12) => `<div class="bg-icons" aria-hidden="true">${Array.from({ length: n }, (_, i) => {
-    const sym = set[i % set.length];
-    const left = ((i * 97) % 100) + Math.random() * 4;
-    const size = 22 + ((i * 13) % 26);
-    const dur = 18 + ((i * 7) % 16);
-    const delay = -((i * 5.3) % dur);
-    const rot = (i % 2 ? 1 : -1) * (20 + (i * 11) % 40);
-    return `<span style="left:${left}%;--s:${size}px;--t:${dur}s;--dl:${delay}s;--r:${rot}deg">${sym}</span>`;
+    const left = ((i * 97) % 100) + Math.random() * 3;
+    const size = 26 + ((i * 13) % 30);
+    const dur = 26 + ((i * 7) % 18);
+    const delay = -((i * 6.1) % dur);
+    const rot = (i % 2 ? 1 : -1) * (15 + (i * 11) % 30);
+    return svgIcon(set[i % set.length], `style="left:${left}%;--s:${size}px;--t:${dur}s;--dl:${delay}s;--r:${rot}deg"`);
   }).join('')}</div>`;
 
-  const STACK = [
-    { title: 'Mobile Apps', items: ['React Native', 'Expo', 'Android'] },
-    { title: 'Web Apps', items: ['React', 'Next.js', 'TypeScript'] },
-    { title: 'Backend', items: ['Node.js', 'NestJS', 'Prisma'] },
-    { title: 'Data & Cloud', items: ['PostgreSQL', 'Supabase', 'Redis', 'Vercel', 'GitHub Actions'] },
+  // General capabilities (no specific tools named)
+  const CAPS = [
+    { icon: '📱', title: 'Mobile Apps', text: 'Smooth, easy apps for phones and tablets.' },
+    { icon: '🌐', title: 'Web Applications', text: 'Dashboards and portals that open in any browser.' },
+    { icon: '☁️', title: 'Cloud & Data', text: 'Reliable hosting with regular, automatic backups.' },
+    { icon: '🔐', title: 'Security', text: 'Private data and safe, role-based access.' },
   ];
 
   const WHY = [
@@ -134,6 +158,8 @@
     const all = [intro, ...perProduct];
     return `
       <section class="hero" id="hero">
+        <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="cursor-light" aria-hidden="true"></div>
         <canvas class="net" aria-hidden="true"></canvas>
         <div class="wrap">
           <div class="slides">
@@ -185,15 +211,23 @@
     play();
   }
 
+  // Endless strip of what we do
+  const marquee = () => {
+    const items = [...products.map((p) => p.name), ...S.industries.map((i) => i.title), 'Custom Software', 'Mobile Apps', 'Web Applications'];
+    const row = items.map((t) => `<span>${esc(t)}</span>`).join('');
+    return `<div class="marquee" aria-hidden="true"><div class="marquee-track">${row}${row}</div></div>`;
+  };
+
   // ---------- Pages ----------
   function home() {
     document.title = `${company.name} | Software Products & App Development`;
     const spot = products[0];
     app.innerHTML = `
       ${heroSlides()}
+      ${marquee()}
 
       <section class="section alt has-bg" id="products">
-        ${bgIcons(ALL_SYMBOLS, 16)}
+        ${bgIcons(ALL_ICONS, 16)}
         <div class="wrap">
           ${head('Our Products', 'Ready-Made Software for Real Businesses', 'Each product is shaped around how the work is really done, so your team can start using it from day one.')}
           <div class="grid g2">${products.map(productCard).join('')}</div>
@@ -204,22 +238,22 @@
         <div class="wrap">
           ${head('Our Services', 'What We Do', 'Need something built just for you? We design, develop and support custom software end to end.')}
           <div class="grid g3">${S.services.map((s) => `
-            <div class="card reveal"><div class="ci" aria-hidden="true">${s.icon}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><a class="more" href="#/contact">Talk to Us →</a></div>`).join('')}
+            <div class="card glow reveal"><div class="ci" aria-hidden="true">${s.icon}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><a class="more" href="#/contact">Talk to Us →</a></div>`).join('')}
           </div>
         </div>
       </section>
 
       <section class="section alt has-bg">
-        ${bgIcons(THEMES[spot.id] || ALL_SYMBOLS, 12)}
+        ${bgIcons(THEMES[spot.id] || ALL_ICONS, 12)}
         <div class="wrap spot">
           <div class="reveal from-left">
             <span class="eyebrow">⭐ Product Spotlight</span>
             <h2>${esc(spot.name)}</h2>
             <div class="sub tamil">${esc(spot.tamil)} · ${esc(spot.category)}</div>
             <p>${esc(spot.summary)}</p>
-            <ul class="ticks" style="--accent:${spot.accent}">${spot.highlights.slice(0, 5).map((h) => `<li><span><b>${esc(h.title)}:</b> ${esc(h.text)}</span></li>`).join('')}</ul>
+            <ul class="ticks" style="--accent:${spot.accent}">${spot.highlights.map((h) => `<li>${esc(h.title)}</li>`).join('')}</ul>
             <div class="actions">
-              <a class="btn btn-primary" href="#/products/${spot.id}">View Full Details <span aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href="#/products/${spot.id}">Learn More <span aria-hidden="true">→</span></a>
               ${spot.webAppUrl ? `<a class="btn btn-outline" href="${esc(spot.webAppUrl)}" target="_blank" rel="noopener">Open Web App ↗</a>` : ''}
             </div>
           </div>
@@ -245,12 +279,12 @@
         </div>
       </section>
 
-      <section class="section alt has-bg" id="technologies">
-        ${bgIcons(TECH_SYMBOLS, 12)}
+      <section class="section alt has-bg" id="capabilities">
+        ${bgIcons(THEMES.tech, 12)}
         <div class="wrap">
-          ${head('Our Technology Stack', 'Technologies We Work With', 'Modern, proven technology for software that is fast, secure and easy to grow.')}
-          <div class="grid g4">${STACK.map((g) => `
-            <div class="card stack reveal"><h3>${esc(g.title)}</h3><div class="chips">${g.items.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div></div>`).join('')}
+          ${head('Our Capabilities', 'What We Deliver', 'Modern, reliable technology behind every product, so it stays fast, secure and easy to grow.')}
+          <div class="grid g4">${CAPS.map((c) => `
+            <div class="card glow reveal"><div class="ci" aria-hidden="true">${c.icon}</div><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p></div>`).join('')}
           </div>
         </div>
       </section>
@@ -259,7 +293,7 @@
         <div class="wrap">
           ${head('Why Choose Us', 'More Than Code. We Build Solutions.')}
           <div class="grid g4">${WHY.map((w) => `
-            <div class="card reveal"><div class="ci" aria-hidden="true">${w.icon}</div><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('')}
+            <div class="card glow reveal"><div class="ci" aria-hidden="true">${w.icon}</div><h3>${esc(w.title)}</h3><p>${esc(w.text)}</p></div>`).join('')}
           </div>
         </div>
       </section>
@@ -268,7 +302,7 @@
         <div class="wrap">
           ${head('Our Process', 'How We Work', 'A clear, friendly process that takes you from idea to launch.')}
           <div class="grid g4 steps">${S.process.map((s, i) => `
-            <div class="step reveal"><span class="sn">STEP 0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}
+            <div class="step glow reveal"><span class="sn">STEP 0${i + 1}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}
           </div>
         </div>
       </section>
@@ -334,6 +368,8 @@
     const demoMsg = `Hi ${company.name}, I would like a demo of ${p.name}.`;
     app.innerHTML = `
       <section class="hero p-hero" style="--accent:${p.accent}">
+        <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="cursor-light" aria-hidden="true"></div>
         <canvas class="net" aria-hidden="true"></canvas>
         <div class="wrap">
           <a class="crumb" href="#/products">← All Products</a>
@@ -355,11 +391,11 @@
       </section>
 
       <section class="section alt has-bg" style="--accent:${p.accent}">
-        ${bgIcons(THEMES[p.id] || ALL_SYMBOLS, 14)}
+        ${bgIcons(THEMES[p.id] || ALL_ICONS, 14)}
         <div class="wrap">
-          ${head('Features', `Everything ${esc(p.name)} Does`, `Made for ${p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1)}`)}
-          <div class="grid g3">${p.highlights.map((h, i) => `
-            <div class="feat reveal"><div class="n">${i + 1}</div><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}
+          ${head('Overview', `Why ${esc(p.name)}`, `Made for ${p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1)}`)}
+          <div class="grid g4">${p.highlights.map((h, i) => `
+            <div class="feat glow reveal"><div class="n">${i + 1}</div><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}
           </div>
         </div>
       </section>
@@ -384,9 +420,15 @@
 
   // ---------- Scroll reveal ----------
   const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 })
+    ? new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add('in');
+      io.unobserve(el);
+      setTimeout(() => el.classList.add('done'), 1000 + (parseInt(el.style.getPropertyValue('--d')) || 0));
+    }), { threshold: 0.12 })
     : null;
-  const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
+  const observe = () => document.querySelectorAll('.reveal:not(.in), .steps:not(.in)').forEach((el) => {
     // Cards in the same row appear one after another
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
     if (sibs.length > 1) el.style.setProperty('--d', `${(sibs.indexOf(el) % 4) * 110}ms`);
@@ -411,67 +453,59 @@
     });
   }
 
-  // ---------- Moving dot network behind the hero ----------
+  // ---------- Hero canvas: product outline icons drifting, linked by faint lines ----------
   let netStop = null;
-  function startNet(symbols) {
+  const paths = {};
+  function startNet(names) {
     if (netStop) netStop();
     const canvas = document.querySelector('.hero .net');
-    if (!canvas || reduced) return;
+    if (!canvas || reduced || !window.Path2D) return;
     const ctx = canvas.getContext('2d');
-    let w, h, dots, floaters = [], raf, visible = true, t = 0;
+    let w, h, items = [], raf, visible = true, t = 0;
     const size = () => {
       const r = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = r.width; h = r.height;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(70, (w * h) / 16000));
-      dots = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .8 }));
-      const m = w < 700 ? 8 : 16;
-      floaters = Array.from({ length: m }, (_, i) => ({
-        ch: symbols[i % symbols.length], x: Math.random() * w, y: Math.random() * h,
-        size: 18 + Math.random() * 20, vy: -(.15 + Math.random() * .3), vx: (Math.random() - .5) * .15,
-        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .006, phase: Math.random() * 6.28,
+      const m = w < 700 ? 9 : 18;
+      items = Array.from({ length: m }, (_, i) => ({
+        name: names[i % names.length], x: Math.random() * w, y: Math.random() * h,
+        s: 1 + Math.random() * .9, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+        rot: (Math.random() - .5) * .6, vr: (Math.random() - .5) * .002, ph: Math.random() * 6.28,
       }));
     };
     const draw = () => {
       raf = requestAnimationFrame(draw);
       if (!visible) return;
+      t += 1;
       const dark = document.documentElement.classList.contains('dark');
       const rgb = dark ? '122,169,255' : '11,92,255';
       ctx.clearRect(0, 0, w, h);
-      for (const d of dots) {
-        d.x += d.vx; d.y += d.vy;
-        if (d.x < 0 || d.x > w) d.vx *= -1;
-        if (d.y < 0 || d.y > h) d.vy *= -1;
+      for (const it of items) {
+        it.x += it.vx; it.y += it.vy; it.rot += it.vr;
+        if (it.x < -30) it.x = w + 30; if (it.x > w + 30) it.x = -30;
+        if (it.y < -30) it.y = h + 30; if (it.y > h + 30) it.y = -30;
       }
-      for (let i = 0; i < dots.length; i++) {
-        const a = dots[i];
-        for (let j = i + 1; j < dots.length; j++) {
-          const b = dots[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 130) {
-            ctx.strokeStyle = `rgba(${rgb},${(1 - dist / 130) * .22})`;
-            ctx.lineWidth = 1;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < items.length; i++) {
+        for (let j = i + 1; j < items.length; j++) {
+          const a = items[i], b = items[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 190) {
+            ctx.strokeStyle = `rgba(${rgb},${(1 - d / 190) * .12})`;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
-        ctx.fillStyle = `rgba(${rgb},.45)`;
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
       }
-      // Product symbols drifting upwards, fading in and out
-      t += 1;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (const f of floaters) {
-        f.y += f.vy; f.x += f.vx + Math.sin((t / 90) + f.phase) * .15; f.rot += f.vr;
-        if (f.y < -40) { f.y = h + 40; f.x = Math.random() * w; }
-        const edge = Math.min(1, (f.y + 40) / 120, (h + 40 - f.y) / 120);
+      for (const it of items) {
+        const p = paths[it.name] || (paths[it.name] = new Path2D(ICONS[it.name]));
+        const pulse = .16 + Math.sin(t / 80 + it.ph) * .05;
         ctx.save();
-        ctx.globalAlpha = Math.max(0, edge) * (dark ? .22 : .2);
-        ctx.translate(f.x, f.y); ctx.rotate(f.rot);
-        ctx.font = `${f.size}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
-        ctx.fillStyle = `rgb(${rgb})`;
-        ctx.fillText(f.ch, 0, 0);
+        ctx.translate(it.x, it.y); ctx.rotate(it.rot); ctx.scale(it.s, it.s); ctx.translate(-12, -12);
+        ctx.strokeStyle = `rgba(${rgb},${pulse + (dark ? .06 : 0)})`;
+        ctx.lineWidth = 1.4 / it.s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.stroke(p);
         ctx.restore();
       }
     };
@@ -480,6 +514,57 @@
     size(); draw();
     window.addEventListener('resize', size);
     netStop = () => { cancelAnimationFrame(raf); vis.disconnect(); window.removeEventListener('resize', size); netStop = null; };
+  }
+
+  // ---------- Headline words, cursor light, card tilt ----------
+  function splitWords() {
+    document.querySelectorAll('.copy h1').forEach((h1) => {
+      if (h1.dataset.split) return;
+      h1.dataset.split = '1';
+      let i = 0;
+      [...h1.childNodes].forEach((node) => {
+        if (node.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          node.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            const span = document.createElement('span');
+            span.className = 'w'; span.style.setProperty('--wi', i++); span.textContent = part;
+            frag.appendChild(span);
+          });
+          node.replaceWith(frag);
+        } else if (node.nodeType === 1) {
+          node.classList.add('w'); node.style.setProperty('--wi', i++);
+        }
+      });
+    });
+  }
+
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function interactive() {
+    const hero = document.querySelector('.hero');
+    if (hero && finePointer) {
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    }
+    document.querySelectorAll('.glow').forEach((el) => {
+      if (el.dataset.glow) return;
+      el.dataset.glow = '1';
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        el.style.setProperty('--mx', `${x}px`);
+        el.style.setProperty('--my', `${y}px`);
+        if (finePointer && !reduced && el.classList.contains('in')) {
+          const rx = ((y / r.height) - .5) * -5, ry = ((x / r.width) - .5) * 5;
+          el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+        }
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
   }
 
   // ---------- Scroll progress, sticky shadow, back to top ----------
@@ -495,7 +580,7 @@
   toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 
   // ---------- Router ----------
-  const SECTIONS = ['about', 'products', 'services', 'technologies', 'contact'];
+  const SECTIONS = ['about', 'products', 'services', 'capabilities', 'contact'];
   function route() {
     const [page, id] = location.hash.replace(/^#\/?/, '').split('/');
     const p = page === 'products' && id && products.find((x) => x.id === id);
@@ -508,9 +593,11 @@
     }
     const active = p ? 'products' : (SECTIONS.includes(page) ? page : '');
     document.querySelectorAll('.nav-links a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${active}`));
+    splitWords();
     observe();
+    interactive();
     const prod = page === 'products' && id && THEMES[id];
-    startNet(prod || ALL_SYMBOLS);
+    startNet(prod || ALL_ICONS);
     countUp(document.querySelector('.slide.on'));
     onScroll();
   }
