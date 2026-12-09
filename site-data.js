@@ -13,6 +13,32 @@ window.SITE = {
     city: 'Tamil Nadu, India',
   },
 
+  // What the company does besides its own products
+  services: [
+    { icon: '📱', title: 'Mobile App Development', text: 'Android and iOS apps built with React Native, fast, offline-friendly and easy to use.' },
+    { icon: '🌐', title: 'Web Application Development', text: 'Secure web apps and dashboards your team can open from any browser.' },
+    { icon: '🧩', title: 'Custom Business Software', text: 'Software shaped around how your business actually works: billing, collections, ledgers, CRM.' },
+    { icon: '☁️', title: 'Cloud & Data Backup', text: 'Cloud databases, automatic backups and Google Drive sync, so data is never lost.' },
+    { icon: '🔐', title: 'Security & Data Privacy', text: 'Encrypted data, role-based logins and private storage, built in from day one.' },
+    { icon: '🛠️', title: 'Support & Training', text: 'Setup, training for your staff in Tamil or English, and ongoing updates.' },
+  ],
+
+  process: [
+    { title: 'Understand', text: 'We sit with you and learn how your work is done today.' },
+    { title: 'Design', text: 'We plan the screens and flow, and show you before building.' },
+    { title: 'Build & test', text: 'We build in small steps and you try each one on your phone.' },
+    { title: 'Launch & support', text: 'We install it, train your team and keep improving it.' },
+  ],
+
+  tech: ['React Native', 'Expo', 'React', 'Next.js', 'TypeScript', 'Node.js', 'NestJS', 'PostgreSQL', 'Supabase', 'Prisma', 'Redis', 'Android', 'Vercel', 'GitHub Actions'],
+
+  industries: [
+    { icon: '🛕', title: 'Temples & Trusts' },
+    { icon: '🏦', title: 'Finance & Collections' },
+    { icon: '🛡️', title: 'Insurance Agencies' },
+    { icon: '🏪', title: 'Shops & Small Businesses' },
+  ],
+
   products: [
     {
       id: 'poojai-tracker-pro',

@@ -1,152 +1,265 @@
 (function () {
-  const { company, products } = window.SITE;
+  const S = window.SITE;
+  const { company, products } = S;
   const app = document.getElementById('app');
+  const nav = document.getElementById('nav');
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const waLink = (msg) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const wa = (msg) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
-  // Fill company details everywhere
-  document.querySelectorAll('[data-company-name]').forEach((el) => (el.textContent = company.name));
-  document.querySelectorAll('[data-company-tagline]').forEach((el) => (el.textContent = company.tagline));
-  document.querySelectorAll('[data-company-city]').forEach((el) => (el.textContent = company.city));
-  document.querySelectorAll('[data-whatsapp]').forEach((el) => (el.href = waLink(`Hi ${company.name}, I would like to know more about your apps.`)));
+  // Mock screen content shown inside the phone illustrations
+  const SCREENS = {
+    'poojai-tracker-pro': { title: 'Temple Ledger', label: 'Temple balance', value: '₹52,500', tag: '2 Tue & 1 Fri' },
+    'vasool-pro': { title: 'Today\'s Collection', label: 'Collected today', value: '₹18,400', tag: '12 due' },
+    'finance-pro': { title: 'Accounts', label: 'Net balance', value: '₹2,45,000', tag: '+12%' },
+    'insurance-agent-pro': { title: 'Renewals', label: 'Due this month', value: '24 policies', tag: '₹3.1L' },
+  };
+  const phone = (p) => {
+    const s = SCREENS[p.id] || { title: p.name, label: p.category, value: '', tag: '' };
+    const row = (t) => `<div class="screen-row"><i></i><span></span><em>${esc(t)}</em></div>`;
+    return `<div class="phone" style="--accent:${p.accent}" aria-hidden="true"><div class="screen">
+      <div class="screen-head"><small>${esc(p.name)}</small><b>${esc(s.title)}</b></div>
+      <div class="screen-stat"><small>${esc(s.label)}</small><b>${esc(s.value)}</b></div>
+      ${row(s.tag)}${row('✓')}${row('✓')}${row('✓')}${row('✓')}
+    </div></div>`;
+  };
+
+  // ---------- Fill shared company details ----------
+  const fill = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
+  fill('[data-company-name]', (el) => (el.textContent = company.name));
+  fill('[data-company-tagline]', (el) => (el.textContent = company.tagline));
+  fill('[data-company-city]', (el) => (el.textContent = company.city));
+  fill('[data-whatsapp]', (el) => (el.href = wa(`Hi ${company.name}, I would like to know more.`)));
+  fill('[data-phone]', (el) => { el.textContent = company.phone; el.href = `tel:${company.phone.replace(/\s/g, '')}`; });
+  fill('[data-email]', (el) => { el.textContent = company.email; el.href = `mailto:${company.email}`; });
   document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('footerProducts').innerHTML = products.map((p) => `<li><a href="#/products/${p.id}">${esc(p.name)}</a></li>`).join('');
 
-  const card = (p) => `
-    <a class="card" href="#/products/${p.id}" style="--accent:${p.accent}">
-      <div class="card-icon" aria-hidden="true">${p.icon}</div>
-      <h3>${esc(p.name)}</h3>
-      <div class="tamil">${esc(p.tamil)} · ${esc(p.category)}</div>
-      <p>${esc(p.summary)}</p>
-      <div class="chips">
-        <span class="chip chip-status">${esc(p.status)}</span>
-        ${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}
+  // ---------- Nav behaviour ----------
+  const setSolid = () => nav.classList.toggle('solid', window.scrollY > 20);
+  window.addEventListener('scroll', setSolid, { passive: true });
+  const menuBtn = document.getElementById('menuBtn');
+  menuBtn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.getElementById('navLinks').addEventListener('click', (e) => {
+    if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // ---------- Building blocks ----------
+  const productCard = (p) => `
+    <a class="p-card reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
+      <div class="p-top">
+        <div class="p-icon" aria-hidden="true">${p.icon}</div>
+        <div><h3>${esc(p.name)}</h3><div class="tamil">${esc(p.tamil)}</div></div>
       </div>
-      <span class="card-link">View details →</span>
+      <p>${esc(p.summary)}</p>
+      <ul class="p-list">${p.highlights.slice(0, 3).map((h) => `<li>${esc(h.title)}</li>`).join('')}</ul>
+      <div class="p-foot">
+        <div class="chips"><span class="chip chip-accent">${esc(p.category)}</span>${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+        <span class="more">Explore →</span>
+      </div>
     </a>`;
 
-  const contactBlock = () => `
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Talk to us</h2>
-          <p class="muted">Want a free demo, pricing, or a custom feature? Reach us any way you like.</p>
-        </div>
-        <div class="contact">
-          <a href="${waLink(`Hi ${company.name}, I would like a demo.`)}" target="_blank" rel="noopener">
-            <span class="muted small">WhatsApp</span><strong>Chat with us</strong></a>
-          <a href="tel:${company.phone.replace(/\s/g, '')}"><span class="muted small">Phone</span><strong>${esc(company.phone)}</strong></a>
-          <a href="mailto:${company.email}"><span class="muted small">Email</span><strong>${esc(company.email)}</strong></a>
+  const head = (kicker, title, text, left) => `
+    <div class="section-head${left ? ' left' : ''} reveal">
+      <span class="kicker">${esc(kicker)}</span>
+      <h2>${title}</h2>
+      ${text ? `<p>${esc(text)}</p>` : ''}
+    </div>`;
+
+  const ctaBand = (title, text, msg) => `
+    <section class="section"><div class="wrap">
+      <div class="cta reveal">
+        <div><h2>${esc(title)}</h2><p>${esc(text)}</p></div>
+        <div class="hero-actions">
+          <a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">${waIcon} Chat on WhatsApp</a>
+          <a class="btn btn-outline-light" href="#/contact">Send an enquiry</a>
         </div>
       </div>
-    </section>`;
+    </div></section>`;
 
-  function home(scrollTo) {
-    document.title = `${company.name} | Software for temples, finance and small businesses`;
+  // ---------- Pages ----------
+  function home() {
+    document.title = `${company.name} | Software products & app development`;
     app.innerHTML = `
       <section class="hero">
-        <div class="wrap">
-          <span class="eyebrow">Made in Tamil Nadu · Tamil & English</span>
-          <h1>Software that makes <em>everyday work</em> simple.</h1>
-          <p>${esc(company.tagline)} Built for the way temples, collection agents and small businesses really work.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#/products">See our products</a>
-            <a class="btn btn-whatsapp" href="${waLink(`Hi ${company.name}, I would like a demo.`)}" target="_blank" rel="noopener">Get a free demo</a>
+        <div class="wrap hero-grid">
+          <div>
+            <span class="pill"><span class="dot"></span> Software products & custom development</span>
+            <h1>We build software that <span class="grad-text">runs your business</span>.</h1>
+            <p class="lead">${esc(company.tagline)} Mobile and web apps in Tamil and English, made for temples, finance companies, insurance agents and growing businesses.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#/products">Explore products</a>
+              <a class="btn btn-outline-light" href="#/contact">Book a free demo</a>
+            </div>
+            <div class="hero-trust">
+              <div><strong>${products.length}</strong>Ready products</div>
+              <div><strong>Android + Web</strong>Platforms</div>
+              <div><strong>தமிழ் / EN</strong>Languages</div>
+            </div>
           </div>
+          <div class="phones">${products.slice(0, 3).map(phone).join('')}</div>
         </div>
       </section>
 
       <section class="section" id="products">
         <div class="wrap">
-          <div class="section-head">
-            <h2>Our products</h2>
-            <p class="muted">Pick a product to see everything it does.</p>
+          ${head('Our products', 'Ready-made apps for real businesses', 'Each product is built around how the work is actually done, so your team can start using it from day one.')}
+          <div class="grid grid-2">${products.map(productCard).join('')}</div>
+        </div>
+      </section>
+
+      <section class="section soft" id="services">
+        <div class="wrap">
+          ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
+          <div class="grid grid-3">${S.services.map((s) => `
+            <div class="tile reveal"><div class="tile-ico" aria-hidden="true">${s.icon}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}
           </div>
-          <div class="grid">${products.map(card).join('')}</div>
         </div>
       </section>
 
       <section class="section">
         <div class="wrap">
-          <div class="section-head"><h2>Why choose us</h2></div>
-          <div class="why">
-            <div><span class="ico">📱</span><h3>Works on your phone</h3><p>Simple screens anyone can use, on Android and in the browser.</p></div>
-            <div><span class="ico">🗣️</span><h3>Tamil & English</h3><p>Switch language any time. Your team works in the language they know.</p></div>
-            <div><span class="ico">🔒</span><h3>Your data is safe</h3><p>Private accounts, secure sign-in and regular backups.</p></div>
-            <div><span class="ico">🤝</span><h3>Local support</h3><p>Talk to the people who built it, on WhatsApp or phone.</p></div>
+          ${head('How we work', 'From idea to launch in four steps')}
+          <div class="grid grid-4 steps">${S.process.map((s) => `
+            <div class="step reveal"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}
           </div>
         </div>
       </section>
-      ${contactBlock()}`;
-    if (scrollTo) document.getElementById(scrollTo)?.scrollIntoView();
-    else window.scrollTo(0, 0);
+
+      <section class="section soft">
+        <div class="wrap">
+          ${head('Industries', 'Who we build for')}
+          <div class="grid grid-4">${S.industries.map((i) => `
+            <div class="industry reveal"><span aria-hidden="true">${i.icon}</span>${esc(i.title)}</div>`).join('')}
+          </div>
+          <div style="height:64px"></div>
+          ${head('Technology', 'Built on modern, proven technology')}
+          <div class="tech reveal">${S.tech.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="wrap about">
+          <div class="reveal">
+            ${head('About us', `Software made for the way <span class="grad-text" style="background-image:var(--grad)">we</span> work`, '', true)}
+            <p>${esc(company.name)} is a software company from ${esc(company.city)}. We started by building apps for the problems we saw around us: temples tracking poojai funds in notebooks, collection agents juggling paper registers, insurance agents chasing renewals by memory.</p>
+            <p>Today we make ready-to-use products and custom software that are simple enough for anyone to use, in their own language, on the phone they already have.</p>
+          </div>
+          <div class="values reveal">
+            <div class="value"><b>Simple first</b><span>Screens anyone can learn in minutes.</span></div>
+            <div class="value"><b>Your language</b><span>Tamil and English, side by side.</span></div>
+            <div class="value"><b>Secure by design</b><span>Private data, safe logins, regular backups.</span></div>
+            <div class="value"><b>Always reachable</b><span>Real people on WhatsApp and phone.</span></div>
+          </div>
+        </div>
+      </section>
+
+      ${ctaBand('Ready to see it working?', 'Get a free live demo of any product, or tell us what you need built.', `Hi ${company.name}, I would like a demo.`)}
+
+      <section class="section soft" id="contact">
+        <div class="wrap">
+          ${head('Contact', 'Let\'s talk about your project', 'Tell us what you need. We usually reply within a few hours.')}
+          <div class="contact">
+            <div class="contact-cards reveal">
+              <a class="c-card" href="${wa(`Hi ${company.name}, I would like to know more.`)}" target="_blank" rel="noopener"><div class="tile-ico">💬</div><div><small>WhatsApp</small><b>Chat with us</b></div></a>
+              <a class="c-card" href="tel:${company.phone.replace(/\s/g, '')}"><div class="tile-ico">📞</div><div><small>Phone</small><b>${esc(company.phone)}</b></div></a>
+              <a class="c-card" href="mailto:${company.email}"><div class="tile-ico">✉️</div><div><small>Email</small><b>${esc(company.email)}</b></div></a>
+              <div class="c-card"><div class="tile-ico">📍</div><div><small>Location</small><b>${esc(company.city)}</b></div></div>
+            </div>
+            <form class="form reveal" id="enquiry">
+              <div class="row">
+                <label>Your name<input name="name" required autocomplete="name" /></label>
+                <label>Phone<input name="phone" required inputmode="tel" autocomplete="tel" /></label>
+              </div>
+              <label>Interested in
+                <select name="topic">
+                  ${products.map((p) => `<option>${esc(p.name)}</option>`).join('')}
+                  <option>Custom software development</option>
+                  <option>Something else</option>
+                </select>
+              </label>
+              <label>Message<textarea name="message" placeholder="Tell us a little about your business and what you need"></textarea></label>
+              <button class="btn btn-primary" type="submit">Send enquiry on WhatsApp</button>
+              <p class="form-note">Your enquiry opens in WhatsApp so you can send it to us directly.</p>
+            </form>
+          </div>
+        </div>
+      </section>`;
+
+    document.getElementById('enquiry').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const msg = `Hi ${company.name},\n\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nInterested in: ${f.get('topic')}\n\n${f.get('message') || ''}`;
+      window.open(wa(msg), '_blank', 'noopener');
+    });
   }
 
-  function product(p) {
+  function productPage(p) {
     document.title = `${p.name} | ${company.name}`;
     const others = products.filter((x) => x.id !== p.id);
+    const demoMsg = `Hi ${company.name}, I would like a demo of ${p.name}.`;
     app.innerHTML = `
       <section class="p-hero" style="--accent:${p.accent}">
-        <div class="wrap">
-          <a class="back" href="#/products">← All products</a>
-          <div class="p-title">
-            <div class="card-icon" aria-hidden="true">${p.icon}</div>
-            <div>
-              <h1>${esc(p.name)}</h1>
-              <div class="muted">${esc(p.tamil)} · ${esc(p.category)}</div>
+        <div class="wrap p-hero-grid">
+          <div>
+            <a class="crumb" href="#/products">← All products</a>
+            <div class="p-icon" aria-hidden="true">${p.icon}</div>
+            <h1>${esc(p.name)}</h1>
+            <div class="tamil">${esc(p.tamil)} · ${esc(p.category)}</div>
+            <p class="lead">${esc(p.summary)}</p>
+            <div class="chips" style="margin-bottom:28px"><span class="chip">${esc(p.status)}</span>${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+            <div class="hero-actions">
+              <a class="btn btn-wa" href="${wa(demoMsg)}" target="_blank" rel="noopener">${waIcon} Ask for a demo</a>
+              ${p.webAppUrl ? `<a class="btn btn-outline-light" href="${esc(p.webAppUrl)}" target="_blank" rel="noopener">Open web app ↗</a>` : ''}
             </div>
           </div>
-          <p class="p-summary">${esc(p.summary)}</p>
-          <div class="chips">
-            <span class="chip chip-status">${esc(p.status)}</span>
-            ${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}
-          </div>
-          <div class="hero-actions" style="justify-content:flex-start">
-            <a class="btn btn-whatsapp" href="${waLink(`Hi ${company.name}, I would like a demo of ${p.name}.`)}" target="_blank" rel="noopener">Ask for a demo on WhatsApp</a>
-            ${p.webAppUrl ? `<a class="btn btn-ghost" href="${esc(p.webAppUrl)}" target="_blank" rel="noopener">Open web app ↗</a>` : ''}
-          </div>
+          <div class="phones">${phone(p)}</div>
         </div>
       </section>
 
       <section class="section" style="--accent:${p.accent}">
         <div class="wrap">
-          <div class="section-head">
-            <h2>What it does</h2>
-            <p class="muted">Made for ${esc(p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1))}</p>
-          </div>
-          <div class="features">
-            ${p.highlights.map((h) => `<div class="feature"><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}
+          ${head('Features', `Everything ${esc(p.name)} does`, `Made for ${p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1)}`)}
+          <div class="grid grid-3">${p.highlights.map((h, i) => `
+            <div class="feature reveal"><div class="num">${i + 1}</div><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="callout">
-            <div><h3>See ${esc(p.name)} in action</h3><p>We'll show you a live demo and set it up for you.</p></div>
-            <a class="btn btn-whatsapp" href="${waLink(`Hi ${company.name}, I would like a demo of ${p.name}.`)}" target="_blank" rel="noopener">Chat on WhatsApp</a>
-          </div>
-        </div>
-      </section>
+      ${ctaBand(`See ${p.name} in action`, 'We\'ll give you a live demo and set it up for you.', demoMsg)}
 
-      <section class="section">
+      <section class="section soft">
         <div class="wrap">
-          <div class="section-head"><h2>Our other products</h2></div>
-          <div class="grid">${others.map(card).join('')}</div>
+          ${head('More products', 'Explore our other products')}
+          <div class="grid grid-3">${others.map(productCard).join('')}</div>
         </div>
       </section>`;
-    window.scrollTo(0, 0);
   }
 
+  // ---------- Scroll reveal ----------
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 })
+    : null;
+  const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+  // ---------- Router ----------
   function route() {
-    const parts = location.hash.replace(/^#\/?/, '').split('/');
-    if (parts[0] === 'products' && parts[1]) {
-      const p = products.find((x) => x.id === parts[1]);
-      if (p) return product(p);
+    const [page, id] = location.hash.replace(/^#\/?/, '').split('/');
+    const p = page === 'products' && id && products.find((x) => x.id === id);
+    if (p) { productPage(p); window.scrollTo(0, 0); }
+    else {
+      if (!document.getElementById('products')) home();
+      const target = ['products', 'services', 'about', 'contact'].includes(page) && document.getElementById(page);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo(0, 0);
     }
-    if (parts[0] === 'products') return home('products');
-    if (parts[0] === 'contact') return home('contact');
-    home();
+    document.querySelectorAll('.nav-links a:not(.btn)').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${page}`));
+    observe();
+    setSolid();
   }
 
   window.addEventListener('hashchange', route);
