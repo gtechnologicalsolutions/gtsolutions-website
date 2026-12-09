@@ -492,3 +492,15 @@ html[data-theme="gold"] .eyebrow, html[data-theme="gold"] .stat .tag { color: #8
 html[data-theme="gold"].dark { --blue: #e2bf55; --blue-2: #f3dc8b; --blue-soft: #2f2a1c; --pri-rgb: 226, 191, 85; --net-rgb: 226, 191, 85; }
 html[data-theme="gold"].dark .eyebrow, html[data-theme="gold"].dark .stat .tag { color: #e2bf55; }
 html[data-theme="gold"].dark .btn-primary { color: #1c1917 !important; }
+
+/* ---------- Performance: cheap effects that look the same ---------- */
+/* Soft colour fields: masked gradient instead of a costly blur filter */
+.aurora span { filter: none; -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%); mask-image: radial-gradient(circle, #000 0%, transparent 68%); }
+/* No blur on scroll reveals or card pop-ins */
+.reveal, .reveal.in { filter: none !important; }
+@keyframes cardIn { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+/* Solid cards instead of glass blur */
+.float { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--card); }
+.glow { will-change: auto; }
+/* Browser skips drawing sections until they are near the screen */
+.section { content-visibility: auto; contain-intrinsic-size: auto 900px; }

@@ -4,7 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <title>Website designs</title>
+  <title>GT Solutions | Website designs</title>
+  <meta name="description" content="Pick your favourite: 7 website designs for GT Solutions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GT Solutions" />
+  <meta property="og:title" content="GT Solutions | 7 website designs" />
+  <meta property="og:description" content="Pick your favourite: 7 website designs for GT Solutions." />
+  <meta property="og:image" content="https://gtechnologicalsolutions.github.io/gtsolutions-website/designs/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://gtechnologicalsolutions.github.io/gtsolutions-website/designs/" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     body { margin: 0; font-family: system-ui, 'Segoe UI', sans-serif; background: #f6f7fb; color: #0f172a; }
     .wrap { width: min(1100px, 100% - 40px); margin: 48px auto; }
@@ -13,8 +23,9 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
     .card { background: #fff; border: 1px solid #e5e7ef; border-radius: 16px; overflow: hidden; }
     .frame { height: 220px; overflow: hidden; border-bottom: 1px solid #e5e7ef; }
-    .frame iframe { width: 1366px; height: 880px; border: 0; transform: scale(.25); transform-origin: 0 0; pointer-events: none; }
-    @media (min-width: 400px) { .frame iframe { transform: scale(.26); } }
+    .frame { display: block; height: auto; aspect-ratio: 1200 / 630; }
+    .frame img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .card:hover .frame img { transform: scale(1.03); }
     .body { padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .body b { display: block; }
     .body small { color: #64748b; }
@@ -24,7 +35,7 @@
 <body>
   <div class="wrap">
     <h1>Website designs</h1>
-    <p>Every saved design, using the same company and product details. Open one to see it full size.</p>
+    <p>7 designs with the same content. Tap any design to open the full website.</p>
     <div class="grid" id="grid"></div>
   </div>
   <script>
@@ -40,7 +51,7 @@
     ];
     document.getElementById('grid').innerHTML = DESIGNS.map((d) => `
       <div class="card">
-        <div class="frame"><iframe src="${d.id}/" loading="lazy" title="${d.name} preview" tabindex="-1"></iframe></div>
+        <a class="frame" href="${d.id}/"><img src="${d.id}/preview.jpg" alt="${d.name} preview" loading="lazy" width="1200" height="630" /></a>
         <div class="body"><div><b>${d.name}</b><small>${d.note}</small></div><a class="btn" href="${d.id}/" target="_blank">Open</a></div>
       </div>`).join('');
   </script>

@@ -22,6 +22,10 @@ const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace(
   (_, attr, url) => `${attr}="${path.posix.normalize(`designs/${name}/${url}`)}"`
 );
 
+const BASE = 'https://gtechnologicalsolutions.github.io/gtsolutions-website/';
+const page = html
+  .replace(/(<meta property="og:title" content=")[^"]*"/, '$1GT Solutions | Software Products & App Development"')
+  .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${BASE}"`);
 const note = `<!-- Live design: ${name}. Edit designs/${name}/, then run: node use-design.js ${name} -->`;
-fs.writeFileSync(path.join(__dirname, 'index.html'), html.replace(/^(<!DOCTYPE html>\s*)/i, `$1${note}\n`));
+fs.writeFileSync(path.join(__dirname, 'index.html'), page.replace(/^(<!DOCTYPE html>\s*)/i, `$1${note}\n`));
 console.log(`Homepage now uses ${name}.`);

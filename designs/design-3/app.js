@@ -231,7 +231,7 @@
       ${marquee()}
 
       <section class="section alt has-bg" id="products">
-        ${bgIcons(ALL_ICONS, 16)}
+        ${bgIcons(ALL_ICONS, 8)}
         <div class="wrap">
           ${head('Our Products', 'Ready-Made Software for Real Businesses', 'Each product is shaped around how the work is really done, so your team can start using it from day one.')}
           <div class="grid g2">${products.map(productCard).join('')}</div>
@@ -248,7 +248,7 @@
       </section>
 
       <section class="section alt has-bg">
-        ${bgIcons(THEMES[spot.id] || ALL_ICONS, 12)}
+        ${bgIcons(THEMES[spot.id] || ALL_ICONS, 6)}
         <div class="wrap spot">
           <div class="reveal from-left">
             <span class="eyebrow">⭐ Product Spotlight</span>
@@ -284,7 +284,7 @@
       </section>
 
       <section class="section alt has-bg" id="capabilities">
-        ${bgIcons(THEMES.tech, 12)}
+        ${bgIcons(THEMES.tech, 6)}
         <div class="wrap">
           ${head('Our Capabilities', 'What We Deliver', 'Modern, reliable technology behind every product, so it stays fast, secure and easy to grow.')}
           <div class="grid g4">${CAPS.map((c) => `
@@ -395,7 +395,7 @@
       </section>
 
       <section class="section alt has-bg" style="--accent:${p.accent}">
-        ${bgIcons(THEMES[p.id] || ALL_ICONS, 14)}
+        ${bgIcons(THEMES[p.id] || ALL_ICONS, 7)}
         <div class="wrap">
           ${head('Overview', `Why ${esc(p.name)}`, `Made for ${p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1)}`)}
           <div class="grid g4">${p.highlights.map((h, i) => `
@@ -468,11 +468,11 @@
     let w, h, items = [], raf, visible = true, t = 0;
     const size = () => {
       const r = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = r.width; h = r.height;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const m = w < 700 ? 9 : 18;
+      const m = w < 700 ? 6 : 12;
       items = Array.from({ length: m }, (_, i) => ({
         name: names[i % names.length], x: Math.random() * w, y: Math.random() * h,
         s: 1 + Math.random() * .9, vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
@@ -481,7 +481,7 @@
     };
     const draw = () => {
       raf = requestAnimationFrame(draw);
-      if (!visible) return;
+      if (!visible || document.hidden) return;
       t += 1;
       const dark = document.documentElement.classList.contains('dark');
       const rgb = getComputedStyle(document.documentElement).getPropertyValue('--net-rgb').trim() || (dark ? '168,162,158' : '120,113,108');
