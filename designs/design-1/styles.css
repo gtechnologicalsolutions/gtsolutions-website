@@ -246,15 +246,3 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 /* Performance: browser skips drawing sections until they are near the screen */
 .section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
-/* Product screenshots */
-.shots { display: grid; gap: 56px; }
-.shot { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: center; }
-.shot:nth-child(even) { grid-template-columns: 1fr 1.6fr; }
-.shot:nth-child(even) .shot-img { order: 2; }
-.shot-img { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(15, 23, 42, .18); transition: transform .25s ease; }
-.shot-img:hover { transform: translateY(-4px); }
-.shot-img img { display: block; width: 100%; height: auto; }
-.shot-text h3 { font-size: 1.35rem; margin: 0 0 10px; }
-.shot-text h3::before { content: ''; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--accent); margin-bottom: 14px; }
-.shot-text p { margin: 0; color: var(--ink-soft); font-size: 1.02rem; }
-@media (max-width: 760px) { .shot, .shot:nth-child(even) { grid-template-columns: 1fr; gap: 18px; } .shot:nth-child(even) .shot-img { order: 0; } }

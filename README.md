@@ -12,9 +12,9 @@ Every design is kept in its own folder under `designs/`. All designs share the s
 - Make a design the live homepage: run `node use-design.js design-2`, then commit and push.
 - New design: create `designs/design-N/` (copy an existing one to start), and add it to the list in `designs/index.html`.
 
-## Product screenshots
+## Product preview
 
-Put images in `assets/products/<product-id>/` and list them under `screenshots` for that product in `site-data.js`. They show on the product's page (Explore).
+Each product page shows an animated app preview (`product-preview.js` and `product-preview.css`). It is an illustration with sample figures, not a real screenshot. Change the menu names and figures in `MOCK` inside `product-preview.js`.
 
 ## Browser cache
 

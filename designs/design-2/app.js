@@ -8,8 +8,6 @@
   if (['purple', 'emerald', 'maroon', 'orange', 'gold'].includes(themeChoice)) document.documentElement.dataset.theme = themeChoice;
   const nav = document.getElementById('nav');
 
-  // Folder that holds site-data.js (the site root), used for screenshot paths
-  const ROOT = ((document.querySelector('script[src*="site-data.js"]') || {}).src || '').replace(/site-data\.js.*$/, '');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const wa = (msg) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(msg)}`;
   const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
@@ -425,16 +423,12 @@
         </div>
       </section>
 
-      ${(p.screenshots || []).length ? `
-      <section class="section shots-section" style="--accent:${p.accent}">
+      ${window.GTPreview ? `
+      <section class="section" style="--accent:${p.accent}">
         <div class="wrap">
-          ${head('Screenshots', `A Look Inside ${esc(p.name)}`, 'The main screens of the app. Click any screenshot to see it full size.')}
-          <div class="shots">${p.screenshots.map((x) => `
-            <div class="shot reveal">
-              <a class="shot-img" href="${esc(ROOT + x.src)}" target="_blank" rel="noopener"><img src="${esc(ROOT + x.src)}" alt="${esc(p.name)}: ${esc(x.title)} screen" loading="lazy" /></a>
-              <div class="shot-text"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>
-            </div>`).join('')}
-          </div>
+          ${head('Preview', `A Look Inside ${esc(p.name)}`, 'See how the main parts of the app work together.')}
+          <div class="reveal">${GTPreview.html(p)}</div>
+          <p class="pv-note">Illustration with sample figures. Ask us for a live demo to see the real app.</p>
         </div>
       </section>` : ''}
 
@@ -468,7 +462,8 @@
           ${head('More Products', 'Explore Our Other Products')}
           <div class="grid g3">${others.map(productCard).join('')}</div>
         </div>
-      </section>`;
+      </section>`;    if (window.GTPreview) GTPreview.start(app);
+
   }
 
   // ---------- Scroll reveal ----------

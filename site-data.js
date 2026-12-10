@@ -3,7 +3,6 @@
 //  Every design reads from this one file.
 //  Keep product text at overview level (no detailed scope).
 //  'details' is shown on each product's page (Explore).
-//  'screenshots': put images in assets/products/<product-id>/ and list them here.
 // ============================================================
 
 window.SITE = {
