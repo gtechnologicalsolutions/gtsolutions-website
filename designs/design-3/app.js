@@ -62,7 +62,7 @@
     <div class="stats">
       <div class="stat"><div class="stat-ico">📦</div><div><b data-count="${products.length}">${products.length}</b><span class="tag">& growing</span><small>Ready Products</small></div></div>
       <div class="stat"><div class="stat-ico">📱</div><div><b data-count="2">2</b><span class="tag">Android + Web</span><small>Platforms</small></div></div>
-      <div class="stat"><div class="stat-ico">🗣️</div><div><b data-count="2">2</b><span class="tag">English &amp; Tamil</span><small>Languages</small></div></div>
+      <div class="stat"><div class="stat-ico">🗣️</div><div><b data-count="2">2</b><span class="tag">English &amp; Tamil</span><small>Application UI Language</small></div></div>
     </div>`;
 
   const productCard = (p) => `
@@ -409,7 +409,7 @@
           </div>
           <div class="points">
             <div class="point reveal from-right"><span class="n">📱</span><div><h3>Platforms</h3><p>${esc(p.platforms.join(', '))}</p></div></div>
-            <div class="point reveal from-right"><span class="n">🗣️</span><div><h3>Supported Languages</h3><p>${esc(langs)}</p></div></div>
+            <div class="point reveal from-right"><span class="n">🗣️</span><div><h3>Application UI Language</h3><p>${esc(langs)}</p></div></div>
             <div class="point reveal from-right"><span class="n">👥</span><div><h3>Best For</h3><p>${esc(p.whoFor)}</p></div></div>
           </div>
         </div>
