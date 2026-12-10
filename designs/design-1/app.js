@@ -234,6 +234,7 @@
           <div class="reveal">
             ${head('Overview', `What is ${esc(p.name)}?`, '', true)}
             <p>${esc(d.overview)}</p>
+            ${d.custom ? `<div class="custom-note"><b>✨ ${esc(d.custom.title)}</b><span>${esc(d.custom.text)}</span></div>` : ''}
             ${d.plans ? `<div class="plans"><b>${esc(d.plans.title)}</b><div class="chips">${d.plans.items.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>` : ''}
           </div>
           <div class="values reveal">

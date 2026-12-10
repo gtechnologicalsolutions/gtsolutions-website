@@ -511,3 +511,8 @@ html[data-theme="gold"].dark .btn-primary { color: #1c1917 !important; }
 .plans { margin-top: 22px; }
 .plans b { display: block; margin-bottom: 10px; }
 .plans .chip { font-size: .85rem; padding: 6px 14px; border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent); }
+
+/* 'Customised for you' box in a product overview */
+.custom-note { margin-top: 22px; padding: 18px 20px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.custom-note b { display: block; margin-bottom: 6px; color: var(--accent); font-size: 1.05rem; }
+.custom-note span { display: block; color: var(--ink-soft); font-size: .97rem; }

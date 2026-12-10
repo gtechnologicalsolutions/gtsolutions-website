@@ -3,6 +3,7 @@
 //  Every design reads from this one file.
 //  Keep product text at overview level (no detailed scope).
 //  'details' is shown on each product's page (Explore).
+//  'details.custom' shows a 'customised for you' box on the product page.
 //  'preview: true' adds the animated app preview to that product's page.
 // ============================================================
 
@@ -51,7 +52,7 @@ window.SITE = {
       icon: '🪔',
       accent: '#b7410e',
       category: 'Temple Management',
-      summary: 'A simple app that helps temples manage devotees, poojais and funds, in Tamil and English.',
+      summary: 'A temple management app for devotees, poojais and funds, customised to each temple\'s needs.',
       platforms: ['Android', 'Web'],
       status: 'Available',
       webAppUrl: '',                 // <- fill in once the web app is live
@@ -65,11 +66,16 @@ window.SITE = {
       languages: ['English', 'Tamil'],
       details: {
         overview: 'Poojai Tracker Pro replaces the notebooks and loose receipts most temples still use. Trustees get one clear view of devotees, upcoming poojais and every rupee that comes in or goes out, so the committee always has an up-to-date picture.',
+        custom: {
+          title: 'Customised for your temple',
+          text: 'Every temple works differently. We shape Poojai Tracker Pro around your poojais, festivals, donation types, receipts and committee, so the app fits the way your temple already runs.',
+        },
         moreFeatures: [
           { title: 'Donation Receipts', text: 'Give devotees a proper receipt for every donation.' },
           { title: 'Festival & Event Tracking', text: 'Keep festival collections and spending separate and clear.' },
         ],
         benefits: [
+          'Customised to your temple\'s needs',
           'No more notebooks or lost receipts',
           'Transparent accounts for trustees and devotees',
           'Fewer missed poojais and special dates',
