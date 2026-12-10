@@ -184,7 +184,7 @@
             </a>`;
           }).join('')}
           </div>
-          <div style="height:64px"></div>
+          <div style="height:48px"></div>
           ${head('Capabilities', 'What we deliver')}
           <div class="caps reveal"><div class="caps-list">${S.tech.map((t) => `<span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i>${esc(t)}</span>`).join('')}</div></div>
         </div>
