@@ -76,10 +76,24 @@
   });
 
   // ---------- Building blocks ----------
+  // Poojai Tracker Pro shows an animated diya instead of its emoji
+  const pIcon = (p) => p.id === 'poojai-tracker-pro'
+    ? '<span class="diya"><i class="fl"></i><i class="bowl"></i></span>'
+    : p.icon;
+  // Background layers
+  const aurora = '<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>';
+  const floor = '<div class="floor" aria-hidden="true"></div>';
+  // Floating rupee symbols for the money products
+  const FLOAT_ON = ['vasool-pro', 'finance-pro'];
+  const floaters = () => `<div class="floaters" aria-hidden="true">${Array.from({ length: 12 }, (_, i) =>
+    `<span style="left:${(i * 37 + 5) % 96}%;font-size:${16 + (i * 7) % 22}px;animation-duration:${9 + (i % 4) * 2.5}s;animation-delay:${-i * 1.6}s">${i % 3 ? '₹' : '◆'}</span>`).join('')}</div>`;
+  // Moving strip under the hero
+  const STRIP = ['Temples & Trusts', 'Daily Collection', 'Weekly Collection', 'Monthly & Interest Only', 'Insurance Agencies', 'Shops & Small Businesses', 'Android Apps', 'Web Applications', 'English & Tamil UI', 'Secure & Backed Up'];
+  const strip = () => `<div class="strip" aria-label="What we cover"><div class="strip-track">${[...STRIP, ...STRIP].map((x, i) => `<span${i >= STRIP.length ? ' aria-hidden="true"' : ''}>${esc(x)}</span>`).join('')}</div></div>`;
   const productCard = (p) => `
     <a class="p-card reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
       <div class="p-top">
-        <div class="p-icon" aria-hidden="true">${p.icon}</div>
+        <div class="p-icon" aria-hidden="true">${pIcon(p)}</div>
         <div><h3>${esc(p.name)}</h3><div class="p-sub">${esc(p.category)}</div></div>
       </div>
       <p>${esc(p.summary)}</p>
@@ -100,6 +114,7 @@
   const ctaBand = (title, text, msg) => `
     <section class="section"><div class="wrap">
       <div class="cta reveal">
+        ${floor}
         <div><h2>${esc(title)}</h2><p>${esc(text)}</p></div>
         <div class="hero-actions">
           ${company.whatsapp ? `<a class="btn btn-wa" href="${wa(msg)}" target="_blank" rel="noopener">${waIcon} Chat on WhatsApp</a>` : ''}
@@ -113,6 +128,7 @@
     document.title = `${company.name} | Software products & app development`;
     app.innerHTML = `
       <section class="hero">
+        ${aurora}
         <div class="wrap hero-grid">
           <div>
             <span class="pill"><span class="dot"></span> Software products & custom development</span>
@@ -131,6 +147,7 @@
           <div class="phones">${products.map(phone).join('')}</div>
         </div>
       </section>
+      ${strip()}
 
       <section class="section" id="products">
         <div class="wrap">
@@ -186,7 +203,7 @@
           </div>
           <div style="height:48px"></div>
           ${head('Capabilities', 'What we deliver')}
-          <div class="caps reveal"><div class="caps-list">${S.tech.map((t) => `<span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i>${esc(t)}</span>`).join('')}</div></div>
+          <div class="caps reveal">${floor}<div class="caps-list">${S.tech.map((t) => `<span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i>${esc(t)}</span>`).join('')}</div></div>
         </div>
       </section>
 
@@ -257,10 +274,11 @@
     const features = p.highlights.concat(d.moreFeatures || []);
     app.innerHTML = `
       <section class="p-hero" style="--accent:${p.accent}">
+        ${aurora}${FLOAT_ON.includes(p.id) ? floaters() : ''}
         <div class="wrap p-hero-grid">
           <div>
             <a class="crumb" href="#/products">← All products</a>
-            <div class="p-icon" aria-hidden="true">${p.icon}</div>
+            <div class="p-icon" aria-hidden="true">${pIcon(p)}</div>
             <h1>${esc(p.name)}</h1>
             <div class="p-sub">${esc(p.category)}</div>
             <p class="lead">${esc(p.summary)}</p>
@@ -314,8 +332,8 @@
       <section class="section" style="--accent:${p.accent}">
         <div class="wrap">
           ${head('How it works', 'Get started in three simple steps')}
-          <div class="grid grid-3 steps">${d.steps.map((x) => `
-            <div class="step reveal"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}
+          <div class="grid grid-3 steps steps-live">${d.steps.map((x, i) => `
+            <div class="step reveal" style="--i:${i}"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}
           </div>
           ${d.benefits ? `
           <div class="tile benefits reveal">
@@ -392,7 +410,24 @@
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 })
     : null;
-  const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  // Cards in the same grid appear one after another
+  const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    if (sibs.length > 1) el.style.transitionDelay = `${(sibs.indexOf(el) % 4) * 110}ms`;
+    io ? io.observe(el) : el.classList.add('in');
+  });
+
+  // ---------- Click ripple on buttons ----------
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.btn');
+    if (!b) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    const dot = document.createElement('span');
+    dot.className = 'ripple';
+    dot.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.appendChild(dot);
+    setTimeout(() => dot.remove(), 700);
+  });
 
   // ---------- Router ----------
   function route() {
