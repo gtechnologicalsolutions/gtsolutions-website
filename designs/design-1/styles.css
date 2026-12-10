@@ -425,7 +425,10 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 @keyframes flicker { from { transform: scaleY(1) rotate(-3deg); } to { transform: scaleY(1.14) rotate(3deg); } }
 
 /* Scrolling strip under the hero (56) */
-.strip { overflow: hidden; padding: 16px 0; background: #0f1530; border-top: 1px solid rgba(255, 255, 255, .06); border-bottom: 1px solid rgba(255, 255, 255, .06); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.strip { position: relative; overflow: hidden; padding: 16px 0; background: #0f1530; border-top: 1px solid rgba(255, 255, 255, .06); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.strip::before, .strip::after { content: ''; position: absolute; top: 0; bottom: 0; z-index: 1; width: 10%; pointer-events: none; }
+.strip::before { left: 0; background: linear-gradient(90deg, #0f1530, transparent); }
+.strip::after { right: 0; background: linear-gradient(-90deg, #0f1530, transparent); }
 .strip-track { display: flex; gap: 14px; width: max-content; animation: strip 40s linear infinite; }
 .strip:hover .strip-track { animation-play-state: paused; }
 .strip span { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); color: #e2e8f0; font-weight: 600; font-size: .92rem; white-space: nowrap; }
