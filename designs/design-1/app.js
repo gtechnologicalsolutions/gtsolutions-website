@@ -88,8 +88,18 @@
   const floaters = () => `<div class="floaters" aria-hidden="true">${Array.from({ length: 12 }, (_, i) =>
     `<span style="left:${(i * 37 + 5) % 96}%;font-size:${16 + (i * 7) % 22}px;animation-duration:${9 + (i % 4) * 2.5}s;animation-delay:${-i * 1.6}s">${i % 3 ? '₹' : '◆'}</span>`).join('')}</div>`;
   // Moving strip under the hero
-  const STRIP = ['Temples & Trusts', 'Daily Collection', 'Weekly Collection', 'Monthly & Interest Only', 'Insurance Agencies', 'Shops & Small Businesses', 'Android Apps', 'Web Applications', 'English & Tamil UI', 'Secure & Backed Up'];
-  const strip = () => `<div class="strip" aria-label="What we cover"><div class="strip-track">${[...STRIP, ...STRIP].map((x, i) => `<span${i >= STRIP.length ? ' aria-hidden="true"' : ''}>${esc(x)}</span>`).join('')}</div></div>`;
+  // Product colour pills: each product, then who it is for, in that product's colour
+  const STRIP_FOR = { 'poojai-tracker-pro': 'Temples & Trusts', 'vasool-pro': 'Daily, Weekly & Monthly Collection', 'finance-pro': 'Shops & Small Businesses', 'insurance-agent-pro': 'Policies & Renewals' };
+  const STRIP_TINT = { 'insurance-agent-pro': '#64748b' }; // the real accent is too dark on navy
+  const strip = () => {
+    const items = S.products.flatMap((p) => {
+      const c = STRIP_TINT[p.id] || p.accent;
+      const pill = (text, badge) => `<a href="#/products/${p.id}" style="--c:${c}"><b>${esc(badge)}</b>${esc(text)}</a>`;
+      return [pill(p.name, p.name[0]), pill(STRIP_FOR[p.id] || p.tagline || '', '✓')];
+    });
+    const half = items.join('');
+    return `<div class="strip" aria-label="Our products"><div class="strip-track">${half}<span class="strip-dup" aria-hidden="true">${half.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div>`;
+  };
   const productCard = (p) => `
     <a class="p-card reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
       <div class="p-top">
