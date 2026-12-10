@@ -166,16 +166,16 @@
         </div>
       </section>
 
-      <section class="section soft" id="services">
+      <section class="section svc-section" id="services">
         <div class="wrap">
           ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
-          <div class="grid grid-3">${S.services.map((s, i) => `
-            <a class="svc reveal" href="#/contact">
-              <span class="svc-num" aria-hidden="true">0${i + 1}</span>
-              <span class="svc-ico" aria-hidden="true">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span>
-              <h3>${esc(s.title)}</h3>
-              <p>${esc(s.text)}</p>
-              <span class="svc-more">Talk to us <span aria-hidden="true">→</span></span>
+          <div class="bento">${S.services.map((s, i) => `
+            <a class="svc reveal svc-${i + 1}" href="#/contact">
+              <span class="svc-bg" aria-hidden="true">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : ''}</span>
+              <span class="svc-top"><span class="svc-ico" aria-hidden="true">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span><span class="svc-num" aria-hidden="true">0${i + 1}</span></span>
+              <span class="svc-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+              ${i === 0 ? '<span class="svc-tags"><span>Android apps</span><span>English &amp; Tamil UI</span><span>Easy for anyone</span></span>' : ''}
+              <span class="svc-more">Talk to us <span aria-hidden="true">→</span></span></span>
             </a>`).join('')}
           </div>
         </div>
@@ -425,6 +425,15 @@
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
     if (sibs.length > 1) el.style.transitionDelay = `${(sibs.indexOf(el) % 4) * 110}ms`;
     io ? io.observe(el) : el.classList.add('in');
+  });
+
+  // ---------- Service cards: glow follows the mouse ----------
+  document.addEventListener('pointermove', (e) => {
+    const c = e.target.closest && e.target.closest('.svc');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    c.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
 
   // ---------- Click ripple on buttons ----------

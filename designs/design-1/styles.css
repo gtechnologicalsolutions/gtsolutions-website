@@ -269,23 +269,40 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 .custom-note span { display: block; color: var(--ink-soft); font-size: .97rem; }
 
 /* Services cards */
-.svc { position: relative; display: block; overflow: hidden; padding: 32px 28px 28px; border-radius: 20px; background: #fff; border: 1px solid var(--line); color: inherit; text-decoration: none; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; isolation: isolate; }
-.svc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 100% 0%, rgba(124, 58, 237, .10), transparent 55%); opacity: 0; transition: opacity .3s ease; }
-.svc::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform .4s ease; }
-.svc:hover { transform: translateY(-6px); border-color: rgba(124, 58, 237, .35); box-shadow: 0 24px 50px rgba(79, 70, 229, .14); }
-.svc:hover::before { opacity: 1; }
-.svc:hover::after { transform: scaleX(1); }
-.svc-num { position: absolute; top: 20px; right: 24px; font-size: 2.6rem; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px #e2e8f0; transition: -webkit-text-stroke-color .3s ease; }
-.svc:hover .svc-num { -webkit-text-stroke-color: rgba(124, 58, 237, .35); }
-.svc-ico { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 22px; border-radius: 16px; background: var(--grad); box-shadow: 0 10px 24px rgba(79, 70, 229, .3); font-size: 1.4rem; transition: transform .4s ease; }
+/* Services: dark bento grid with a glow that follows the mouse */
+.svc-section { background: radial-gradient(circle at 15% 0%, rgba(79, 70, 229, .25), transparent 45%), radial-gradient(circle at 90% 100%, rgba(124, 58, 237, .2), transparent 45%), #0b1020; color: #e2e8f0; }
+.svc-section .section-head h2 { color: #fff; }
+.svc-section .section-head p { color: #a5b0c8; }
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.svc-1 { grid-column: span 2; grid-row: span 2; }
+.svc-2, .svc-5, .svc-6 { grid-column: span 2; }
+.svc { --mx: 50%; --my: 0%; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; overflow: hidden; padding: 26px; border-radius: 22px; background: rgba(255, 255, 255, .035); border: 1px solid rgba(255, 255, 255, .09); color: inherit; text-decoration: none; isolation: isolate; transition: transform .3s ease, border-color .3s ease, background .3s ease; }
+.svc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(360px circle at var(--mx) var(--my), rgba(124, 58, 237, .28), transparent 60%); opacity: 0; transition: opacity .3s ease; }
+.svc:hover, .svc:focus-visible { transform: translateY(-4px); border-color: rgba(167, 139, 250, .5); background: rgba(255, 255, 255, .055); outline: none; }
+.svc:hover::before, .svc:focus-visible::before { opacity: 1; }
+.svc-bg { position: absolute; right: -30px; bottom: -40px; z-index: -1; width: 190px; height: 190px; opacity: .06; transition: opacity .4s ease, transform .6s ease; }
+.svc-bg svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.svc:hover .svc-bg { opacity: .12; transform: rotate(-8deg) scale(1.05); }
+.svc-top { display: flex; align-items: flex-start; justify-content: space-between; }
+.svc-ico { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--grad); box-shadow: 0 10px 26px rgba(79, 70, 229, .45); font-size: 1.3rem; transition: transform .4s ease; }
 .svc:hover .svc-ico { transform: rotate(-6deg) scale(1.06); }
-.svc-ico svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.svc h3 { margin: 0 0 10px; font-size: 1.15rem; }
-.svc p { margin: 0; color: var(--ink-soft); font-size: .97rem; }
-.svc-more { display: inline-flex; gap: 6px; margin-top: 18px; color: var(--muted); font-weight: 700; font-size: .92rem; transition: color .3s ease; }
+.svc-ico svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.svc-num { font-size: .85rem; font-weight: 800; letter-spacing: .12em; color: #7c86a5; }
+.svc h3 { margin: 0 0 8px; color: #fff; font-size: 1.15rem; }
+.svc p { margin: 0; color: #a5b0c8; font-size: .96rem; }
+.svc-1 { padding: 34px; background: linear-gradient(160deg, rgba(79, 70, 229, .35), rgba(124, 58, 237, .12) 55%, rgba(255, 255, 255, .03)); border-color: rgba(167, 139, 250, .3); }
+.svc-1 .svc-ico { width: 64px; height: 64px; border-radius: 18px; }
+.svc-1 .svc-ico svg { width: 30px; height: 30px; }
+.svc-1 h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
+.svc-1 p { font-size: 1.05rem; color: #c7cde0; max-width: 34ch; }
+.svc-1 .svc-bg { width: 300px; height: 300px; right: -50px; bottom: -60px; opacity: .08; }
+.svc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.svc-tags span { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); font-size: .82rem; font-weight: 600; color: #e2e8f0; }
+.svc-more { display: inline-flex; gap: 6px; margin-top: 16px; color: #a5b4fc; font-weight: 700; font-size: .9rem; }
 .svc-more span { transition: transform .3s ease; }
-.svc:hover .svc-more { color: var(--primary); }
 .svc:hover .svc-more span { transform: translateX(4px); }
+@media (max-width: 960px) { .bento { grid-template-columns: repeat(2, 1fr); } .svc-1 { grid-row: auto; } .svc-2, .svc-5 { grid-column: auto; } }
+@media (max-width: 600px) { .bento { grid-template-columns: 1fr; } .svc-1 { grid-column: auto; } }
 
 /* How we work: timeline. A glowing dot runs along the line and each step lights up in turn (8s loop, 2s per step) */
 .flow { --loop: 8s; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
