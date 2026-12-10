@@ -253,7 +253,7 @@
         </div>
       </section>
 
-      ${window.GTPreview ? `
+      ${window.GTPreview && p.preview ? `
       <section class="section" style="--accent:${p.accent}">
         <div class="wrap">
           ${head('Preview', `A look inside ${esc(p.name)}`, 'See how the main parts of the app work together.')}

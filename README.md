@@ -14,7 +14,7 @@ Every design is kept in its own folder under `designs/`. All designs share the s
 
 ## Product preview
 
-Each product page shows an animated app preview (`product-preview.js` and `product-preview.css`). It is an illustration with sample figures, not a real screenshot. Change the menu names and figures in `MOCK` inside `product-preview.js`.
+Product pages can show an animated app preview (`product-preview.js` and `product-preview.css`). It is an illustration with sample figures, not a real screenshot. Turn it on for a product with `preview: true` in `site-data.js`. Change the menu names and figures in `MOCK` inside `product-preview.js`.
 
 ## Browser cache
 

@@ -3,6 +3,7 @@
 //  Every design reads from this one file.
 //  Keep product text at overview level (no detailed scope).
 //  'details' is shown on each product's page (Explore).
+//  'preview: true' adds the animated app preview to that product's page.
 // ============================================================
 
 window.SITE = {
@@ -98,6 +99,7 @@ window.SITE = {
         { title: 'Clear Reports', text: 'Simple summaries for better decisions.' },
       ],
       whoFor: 'Small finance and daily-collection businesses.',
+      preview: true,                 // animated app preview on the product page (true / false)
       languages: ['English', 'Tamil'],
       details: {
         overview: 'Vasool Pro helps small finance businesses move from paper registers to a simple app. Owners see collections as they happen, and collectors always know who to visit and how much is due.',
