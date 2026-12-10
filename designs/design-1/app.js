@@ -171,12 +171,15 @@
       <section class="section soft" id="services">
         <div class="wrap">
           ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
-          <div class="tickets">${S.services.map((s, i) => `
-            <a class="tk reveal" href="#/contact" style="--c:${SVC_COLORS[i % SVC_COLORS.length]};--bd:${SVC_BANDS[i % SVC_BANDS.length]};--k:${i}">
-              <span class="tk-stub" aria-hidden="true"><span class="tk-ico">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span><b>0${i + 1}</b></span>
-              <span class="tk-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>
-              <span class="tk-go" aria-hidden="true">Talk →</span>
-            </a>`).join('')}
+          <div class="tl reveal">${S.services.map((s, i) => `
+            <div class="tl-row" style="--c:${SVC_COLORS[i % SVC_COLORS.length]};--bd:${SVC_BANDS[i % SVC_BANDS.length]};--k:${i}">
+              <a class="tk" href="#/contact">
+                <span class="tk-stub" aria-hidden="true"><span class="tk-ico">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span><b>0${i + 1}</b></span>
+                <span class="tk-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>
+                <span class="tk-go" aria-hidden="true">Talk →</span>
+              </a>
+              <span class="tl-dot" aria-hidden="true"></span>
+            </div>`).join('')}
           </div>
         </div>
       </section>
@@ -418,12 +421,12 @@
 
   // ---------- Scroll reveal ----------
   const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); setTimeout(() => { en.target.style.transitionDelay = ''; }, 1400); } }), { threshold: 0.12 })
+    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); setTimeout(() => { en.target.style.transitionDelay = ''; }, 1400); setTimeout(() => en.target.classList.add('done'), 3200); } }), { threshold: 0.12 })
     : null;
   // Cards in the same grid appear one after another
   const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-    if (sibs.length > 1) el.style.transitionDelay = el.classList.contains('tk') ? `${sibs.indexOf(el) * 90}ms` : `${(sibs.indexOf(el) % 4) * 110}ms`;
+    if (sibs.length > 1) el.style.transitionDelay = el.classList.contains('tl') ? '0ms' : `${(sibs.indexOf(el) % 4) * 110}ms`;
     io ? io.observe(el) : el.classList.add('in');
   });
 
