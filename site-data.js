@@ -36,7 +36,7 @@ window.SITE = {
   ],
 
   // General capabilities only (no specific tools or frameworks)
-  tech: ['Android Apps', 'iOS Apps', 'Web Applications', 'Cloud Hosting', 'Secure Databases', 'Role-based Access', 'Automatic Backups', 'Reports & Exports', 'WhatsApp Integration', 'Tamil & English'],
+  tech: ['Android Apps', 'iOS Apps', 'Web Applications', 'Cloud Hosting', 'Secure Databases', 'Role-based Access', 'Automatic Backups', 'Reports & Exports', 'WhatsApp Integration', 'English & Tamil UI'],
 
   industries: [
     { icon: '🛕', title: 'Temples & Trusts' },

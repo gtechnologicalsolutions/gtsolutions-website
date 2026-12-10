@@ -18,6 +18,21 @@
     'M4 6h16v10H4zM8 20h8M12 16v4M8 10l2 2 4-4',
   ];
 
+  // Icons for the four 'How we work' steps
+  const FLOW_ICONS = [
+    'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+    'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',
+    'M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14',
+    'M5 15c-1 1-2 4-2 6 2 0 5-1 6-2M9 13l2 2M14 4c3-1 5-1 6 0 1 1 1 3 0 6l-6 6-6-6zM15 9h.01',
+  ];
+  // Extra details for the industries, in the same order as site-data.js
+  const INDUSTRY = [
+    { icon: 'M3 21h18M5 21V11h14v10M4 11l8-7 8 7M10 21v-5h4v5', text: 'Devotees, poojais, donations and temple accounts.', product: 'poojai-tracker-pro' },
+    { icon: 'M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18', text: 'Daily, weekly and monthly loan collections.', product: 'vasool-pro' },
+    { icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', text: 'Clients, policies and renewals in one place.', product: 'insurance-agent-pro' },
+    { icon: 'M4 9l1.5-5h13L20 9M4 9h16v11H4zM4 9c0 1.7 1.8 3 4 3s4-1.3 4-3c0 1.7 1.8 3 4 3s4-1.3 4-3M10 20v-5h4v5', text: 'Income, expenses and simple business accounts.', product: 'finance-pro' },
+  ];
+
   // Mock screen content shown inside the phone illustrations
   const SCREENS = {
     'poojai-tracker-pro': { title: 'Temple Ledger', label: 'Temple balance', value: '₹52,500', tag: 'Today' },
@@ -142,8 +157,14 @@
       <section class="section">
         <div class="wrap">
           ${head('How we work', 'From idea to launch in four steps')}
-          <div class="grid grid-4 steps">${S.process.map((s) => `
-            <div class="step reveal"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}
+          <div class="flow reveal">${S.process.map((s, i) => `
+            <div class="flow-step" style="--i:${i}">
+              <div class="flow-dot"><span>0${i + 1}</span></div>
+              <div class="flow-card">
+                <span class="flow-ico" aria-hidden="true">${FLOW_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${FLOW_ICONS[i]}"/></svg>` : ''}</span>
+                <h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>
+              </div>
+            </div>`).join('')}
           </div>
         </div>
       </section>
@@ -151,12 +172,21 @@
       <section class="section soft">
         <div class="wrap">
           ${head('Industries', 'Who we build for')}
-          <div class="grid grid-4">${S.industries.map((i) => `
-            <div class="industry reveal"><span aria-hidden="true">${i.icon}</span>${esc(i.title)}</div>`).join('')}
+          <div class="grid grid-4">${S.industries.map((ind, i) => {
+            const x = INDUSTRY[i] || {};
+            const prod = products.find((p) => p.id === x.product);
+            return `
+            <a class="ind reveal" href="${prod ? `#/products/${prod.id}` : '#/contact'}" style="--accent:${prod ? prod.accent : 'var(--primary)'}">
+              <span class="ind-ico" aria-hidden="true">${x.icon ? `<svg viewBox="0 0 24 24"><path d="${x.icon}"/></svg>` : ind.icon}</span>
+              <h3>${esc(ind.title)}</h3>
+              ${x.text ? `<p>${esc(x.text)}</p>` : ''}
+              <span class="ind-link">${prod ? esc(prod.name) : 'Talk to us'} <span aria-hidden="true">→</span></span>
+            </a>`;
+          }).join('')}
           </div>
           <div style="height:64px"></div>
           ${head('Capabilities', 'What we deliver')}
-          <div class="tech reveal">${S.tech.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+          <div class="caps reveal"><div class="caps-list">${S.tech.map((t) => `<span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></i>${esc(t)}</span>`).join('')}</div></div>
         </div>
       </section>
 
