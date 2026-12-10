@@ -171,11 +171,11 @@
       <section class="section soft" id="services">
         <div class="wrap">
           ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
-          <div class="tl reveal">${S.services.map((s, i) => `
+          <div class="tl">${S.services.map((s, i) => `
             <div class="tl-row" style="--c:${SVC_COLORS[i % SVC_COLORS.length]};--bd:${SVC_BANDS[i % SVC_BANDS.length]};--k:${i}">
-              <a class="tk" href="#/contact">
+              <a class="tk" href="#/contact" aria-label="${esc(s.title)}. ${esc(s.text)}">
                 <span class="tk-stub" aria-hidden="true"><span class="tk-ico">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span><b>0${i + 1}</b></span>
-                <span class="tk-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>
+                <span class="tk-body" aria-hidden="true"><h3><span class="ghost">${esc(s.title)}</span><span class="ty" data-t="${esc(s.title)}"></span></h3><p><span class="ghost">${esc(s.text)}</span><span class="ty" data-t="${esc(s.text)}"></span></p></span>
                 <span class="tk-go" aria-hidden="true">Talk →</span>
               </a>
               <span class="tl-dot" aria-hidden="true"></span>
@@ -391,6 +391,63 @@
     const b = ph.querySelector('.screen-stat b');
     if (b) countUp(b);
   }
+  // ---------- Services timeline: cards open one by one and type themselves out ----------
+  let svcRun = 0;
+  function startServices() {
+    const tl = app.querySelector('.tl');
+    if (!tl) return;
+    const run = ++svcRun; // a newer call stops older loops
+    const rows = [...tl.querySelectorAll('.tl-row')];
+    const typers = rows.map((r) => [...r.querySelectorAll('.ty')]);
+    const alive = () => run === svcRun && document.contains(tl);
+    const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    let visible = false;
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(tl);
+    const whenVisible = async () => { while (alive() && !visible) await sleep(250); };
+    const lineTo = (row) => { const d = row.querySelector('.tl-dot'); tl.style.setProperty('--line', `${d.offsetTop + d.offsetHeight / 2 + row.offsetTop}px`); };
+    const type = async (el, speed) => {
+      const t = el.dataset.t;
+      el.textContent = '';
+      el.classList.add('caret');
+      for (let n = 1; n <= t.length && alive(); n++) { el.textContent = t.slice(0, n); await sleep(speed); }
+      el.classList.remove('caret');
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      rows.forEach((r) => r.classList.add('shown'));
+      typers.flat().forEach((el) => { el.textContent = el.dataset.t; });
+      tl.style.setProperty('--line', '100%');
+      return;
+    }
+    typers.flat().forEach((el) => { el.textContent = ''; });
+    (async () => {
+      await whenVisible();
+      // first pass: open each card, type it, then move on
+      for (let i = 0; i < rows.length && alive(); i++) {
+        lineTo(rows[i]);
+        await sleep(350);
+        rows[i].classList.add('shown', 'active');
+        await sleep(450);
+        await type(typers[i][0], 45);
+        await type(typers[i][1], 22);
+        await sleep(350);
+        rows[i].classList.remove('active');
+      }
+      if (alive()) tl.style.setProperty('--line', '100%');
+      // keep running: each card lights up and re-types in turn
+      while (alive()) {
+        await sleep(2500);
+        for (let i = 0; i < rows.length && alive(); i++) {
+          await whenVisible();
+          rows[i].classList.add('active');
+          await type(typers[i][0], 40);
+          await type(typers[i][1], 18);
+          await sleep(900);
+          rows[i].classList.remove('active');
+        }
+      }
+    })();
+  }
+
   function startPhones() {
     clearInterval(phoneTimer);
     const box = app.querySelector('.phones');
@@ -421,12 +478,12 @@
 
   // ---------- Scroll reveal ----------
   const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); setTimeout(() => { en.target.style.transitionDelay = ''; }, 1400); setTimeout(() => en.target.classList.add('done'), 3200); } }), { threshold: 0.12 })
+    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); setTimeout(() => { en.target.style.transitionDelay = ''; }, 1400); } }), { threshold: 0.12 })
     : null;
   // Cards in the same grid appear one after another
   const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-    if (sibs.length > 1) el.style.transitionDelay = el.classList.contains('tl') ? '0ms' : `${(sibs.indexOf(el) % 4) * 110}ms`;
+    if (sibs.length > 1) el.style.transitionDelay = `${(sibs.indexOf(el) % 4) * 110}ms`;
     io ? io.observe(el) : el.classList.add('in');
   });
 
@@ -456,6 +513,7 @@
     }
     document.querySelectorAll('.nav-links a:not(.btn)').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${page}`));
     startPhones();
+    startServices();
     observe();
     setSolid();
   }
