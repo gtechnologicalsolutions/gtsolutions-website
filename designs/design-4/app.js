@@ -404,6 +404,7 @@
             <h2>What is ${esc(p.name)}?</h2>
             <div class="sub">${esc(p.category)}</div>
             <p>${esc(d.overview)}</p>
+            ${d.plans ? `<div class="plans"><b>${esc(d.plans.title)}</b><div class="chips">${d.plans.items.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>` : ''}
           </div>
           <div class="points">
             <div class="point reveal from-right"><span class="n">📱</span><div><h3>Platforms</h3><p>${esc(p.platforms.join(', '))}</p></div></div>

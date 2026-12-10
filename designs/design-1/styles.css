@@ -246,3 +246,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 /* Performance: browser skips drawing sections until they are near the screen */
 .section { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
+/* Plan chips in a product overview */
+.plans { margin-top: 22px; }
+.plans b { display: block; margin-bottom: 10px; }
+.plans .chip { font-size: .85rem; padding: 6px 14px; border-color: color-mix(in srgb, var(--accent) 35%, transparent); color: var(--accent); }
