@@ -8,6 +8,16 @@
   const wa = (msg) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(msg)}`;
   const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
+  // Line icons for the services, in the same order as services in site-data.js
+  const SVC_ICONS = [
+    'M7 2h10v20H7zM11 18h2',
+    'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9M12 3C9.5 5.5 8.5 8.5 8.5 12s1 6.5 3.5 9',
+    'M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z',
+    'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8zM12 11v5M9.5 13.5L12 11l2.5 2.5',
+    'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+    'M4 6h16v10H4zM8 20h8M12 16v4M8 10l2 2 4-4',
+  ];
+
   // Mock screen content shown inside the phone illustrations
   const SCREENS = {
     'poojai-tracker-pro': { title: 'Temple Ledger', label: 'Temple balance', value: '₹52,500', tag: 'Today' },
@@ -117,8 +127,14 @@
       <section class="section soft" id="services">
         <div class="wrap">
           ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
-          <div class="grid grid-3">${S.services.map((s) => `
-            <div class="tile reveal"><div class="tile-ico" aria-hidden="true">${s.icon}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></div>`).join('')}
+          <div class="grid grid-3">${S.services.map((s, i) => `
+            <a class="svc reveal" href="#/contact">
+              <span class="svc-num" aria-hidden="true">0${i + 1}</span>
+              <span class="svc-ico" aria-hidden="true">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span>
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.text)}</p>
+              <span class="svc-more">Talk to us <span aria-hidden="true">→</span></span>
+            </a>`).join('')}
           </div>
         </div>
       </section>
