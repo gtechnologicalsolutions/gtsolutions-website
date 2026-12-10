@@ -287,29 +287,46 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 .svc:hover .svc-more { color: var(--primary); }
 .svc:hover .svc-more span { transform: translateX(4px); }
 
-/* How we work: timeline */
-.flow { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+/* How we work: timeline. A glowing dot runs along the line and each step lights up in turn (8s loop, 2s per step) */
+.flow { --loop: 8s; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .flow::before, .flow::after { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 27px; height: 2px; border-radius: 2px; }
 .flow::before { background: var(--line); }
-.flow::after { background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 1.6s ease .2s; }
-.flow.in::after { transform: scaleX(1); }
+.flow::after { right: 87.5%; background: var(--grad); animation: flow-fill var(--loop) linear infinite; }
+.flow-runner { position: absolute; z-index: 2; top: 28px; left: 12.5%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 3px solid var(--primary-2); box-shadow: 0 0 0 6px rgba(124, 58, 237, .18), 0 0 18px rgba(124, 58, 237, .8); animation: flow-run var(--loop) linear infinite; }
 .flow-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.flow-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--line); transition: border-color .4s ease, transform .4s ease; transition-delay: calc(var(--i) * .35s + .2s); }
+.flow-dot { position: relative; z-index: 3; display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--line); animation: flow-dot var(--loop) ease infinite; animation-delay: calc(var(--i) * var(--loop) / 4); }
+.flow-dot::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--primary-2); opacity: 0; animation: flow-ping var(--loop) ease-out infinite; animation-delay: calc(var(--i) * var(--loop) / 4); }
 .flow-dot span { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--grad); color: #fff; font-weight: 800; font-size: .95rem; box-shadow: 0 8px 20px rgba(79, 70, 229, .35); }
-.flow.in .flow-dot { border-color: rgba(124, 58, 237, .45); transform: scale(1.06); }
-.flow-card { width: 100%; height: 100%; padding: 26px 22px; border-radius: 20px; background: #fff; border: 1px solid var(--line); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
-.flow-card:hover { transform: translateY(-5px); border-color: rgba(124, 58, 237, .3); box-shadow: 0 20px 44px rgba(79, 70, 229, .12); }
-.flow-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px; background: linear-gradient(135deg, #eef2ff, #f5f3ff); }
-.flow-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flow-card { width: 100%; height: 100%; padding: 26px 22px; border-radius: 20px; background: #fff; border: 1px solid var(--line); animation: flow-card var(--loop) ease infinite; animation-delay: calc(var(--i) * var(--loop) / 4); }
+.flow-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px; background: linear-gradient(135deg, #eef2ff, #f5f3ff); animation: flow-ico var(--loop) ease infinite; animation-delay: calc(var(--i) * var(--loop) / 4); }
+.flow-ico svg { width: 22px; height: 22px; fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: flow-ico-svg var(--loop) ease infinite; animation-delay: calc(var(--i) * var(--loop) / 4); }
 .flow-card h3 { margin: 0 0 6px; font-size: 1.1rem; }
 .flow-card p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+.flow:hover *, .flow:hover::after { animation-play-state: paused; }
+
+/* Line fills 0 -> 100% while the runner moves, then both fade and start again */
+@keyframes flow-fill { 0% { right: 87.5%; opacity: 1; } 75% { right: 12.5%; opacity: 1; } 95% { right: 12.5%; opacity: 1; } 100% { right: 12.5%; opacity: 0; } }
+@keyframes flow-run { 0% { left: 12.5%; opacity: 1; } 75% { left: 87.5%; opacity: 1; } 95% { left: 87.5%; opacity: 1; } 100% { left: 87.5%; opacity: 0; } }
+/* Each step is 'on' for the first quarter of its own loop */
+@keyframes flow-dot { 0%, 100% { transform: none; border-color: var(--line); } 4%, 22% { transform: scale(1.15); border-color: rgba(124, 58, 237, .6); } 30% { transform: none; border-color: var(--line); } }
+@keyframes flow-ping { 0% { transform: scale(1); opacity: .7; } 20% { transform: scale(1.7); opacity: 0; } 100% { opacity: 0; } }
+@keyframes flow-card { 0%, 100% { transform: none; border-color: var(--line); box-shadow: none; } 4%, 22% { transform: translateY(-8px); border-color: rgba(124, 58, 237, .45); box-shadow: 0 22px 46px rgba(79, 70, 229, .16); } 30% { transform: none; border-color: var(--line); box-shadow: none; } }
+@keyframes flow-ico { 0%, 100% { background: linear-gradient(135deg, #eef2ff, #f5f3ff); transform: none; } 4%, 22% { background: linear-gradient(135deg, #4f46e5, #7c3aed); transform: rotate(-8deg) scale(1.1); } 30% { background: linear-gradient(135deg, #eef2ff, #f5f3ff); transform: none; } }
+@keyframes flow-ico-svg { 0%, 100% { stroke: var(--primary); } 4%, 22% { stroke: #fff; } 30% { stroke: var(--primary); } }
+
 @media (max-width: 900px) {
   .flow { grid-template-columns: 1fr; gap: 18px; }
   .flow::before, .flow::after { left: 27px; right: auto; top: 28px; bottom: 28px; width: 2px; height: auto; }
-  .flow::after { transform: scaleY(0); transform-origin: top; }
-  .flow.in::after { transform: scaleY(1); }
+  .flow::after { right: auto; bottom: calc(100% - 28px); animation-name: flow-fill-v; }
+  .flow-runner { left: 28px; top: 28px; animation-name: flow-run-v; }
   .flow-step { flex-direction: row; align-items: flex-start; gap: 18px; text-align: left; }
   .flow-dot { flex: none; margin: 0; }
+  @keyframes flow-fill-v { 0% { bottom: calc(100% - 28px); opacity: 1; } 75% { bottom: 28px; opacity: 1; } 95% { bottom: 28px; opacity: 1; } 100% { bottom: 28px; opacity: 0; } }
+  @keyframes flow-run-v { 0% { top: 28px; opacity: 1; } 75% { top: calc(100% - 28px); opacity: 1; } 95% { top: calc(100% - 28px); opacity: 1; } 100% { top: calc(100% - 28px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow *, .flow::after { animation: none !important; }
+  .flow-runner { display: none; }
 }
 
 /* Who we build for */

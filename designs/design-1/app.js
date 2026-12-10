@@ -157,7 +157,7 @@
       <section class="section">
         <div class="wrap">
           ${head('How we work', 'From idea to launch in four steps')}
-          <div class="flow reveal">${S.process.map((s, i) => `
+          <div class="flow reveal"><span class="flow-runner" aria-hidden="true"></span>${S.process.map((s, i) => `
             <div class="flow-step" style="--i:${i}">
               <div class="flow-dot"><span>0${i + 1}</span></div>
               <div class="flow-card">
