@@ -9,6 +9,7 @@
   const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
   // Line icons for the services, in the same order as services in site-data.js
+  const SVC_COLORS = ['#4f46e5', '#0891b2', '#7c3aed', '#0f766e', '#c2410c', '#be185d'];
   const SVC_BANDS = ['linear-gradient(150deg,#4f46e5,#7c3aed)', 'linear-gradient(150deg,#0891b2,#4f46e5)', 'linear-gradient(150deg,#7c3aed,#c026d3)', 'linear-gradient(150deg,#0f766e,#0891b2)', 'linear-gradient(150deg,#b7410e,#e11d48)', 'linear-gradient(150deg,#be185d,#7c3aed)'];
   const SVC_ICONS = [
     'M7 2h10v20H7zM11 18h2',
@@ -170,12 +171,11 @@
       <section class="section soft" id="services">
         <div class="wrap">
           ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
-          <div class="gal">${S.services.map((s, i) => `
-            <a class="gal-item reveal" href="#/contact" style="--bd:${SVC_BANDS[i % SVC_BANDS.length]};--i:${i}">
-              <span class="gal-ico" aria-hidden="true">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span>
-              <span class="gal-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>
-              <span class="gal-num" aria-hidden="true">0${i + 1}</span>
-              <span class="gal-go" aria-hidden="true">→</span>
+          <div class="tickets">${S.services.map((s, i) => `
+            <a class="tk reveal" href="#/contact" style="--c:${SVC_COLORS[i % SVC_COLORS.length]};--bd:${SVC_BANDS[i % SVC_BANDS.length]};--k:${i}">
+              <span class="tk-stub" aria-hidden="true"><span class="tk-ico">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span><b>0${i + 1}</b></span>
+              <span class="tk-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>
+              <span class="tk-go" aria-hidden="true">Talk →</span>
             </a>`).join('')}
           </div>
         </div>
@@ -423,7 +423,7 @@
   // Cards in the same grid appear one after another
   const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-    if (sibs.length > 1) el.style.transitionDelay = el.classList.contains('gal-item') ? `${sibs.indexOf(el) * 100}ms` : `${(sibs.indexOf(el) % 4) * 110}ms`;
+    if (sibs.length > 1) el.style.transitionDelay = el.classList.contains('tk') ? `${sibs.indexOf(el) * 90}ms` : `${(sibs.indexOf(el) % 4) * 110}ms`;
     io ? io.observe(el) : el.classList.add('in');
   });
 
