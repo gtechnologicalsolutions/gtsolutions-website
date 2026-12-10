@@ -170,10 +170,12 @@
       <section class="section soft" id="services">
         <div class="wrap">
           ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
-          <div class="gal reveal">${S.services.map((s, i) => `
-            <a class="gal-item${i === 0 ? ' on' : ''}" href="#/contact" style="--bd:${SVC_BANDS[i % SVC_BANDS.length]}">
-              <span class="gal-top"><span class="gal-ico" aria-hidden="true">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span><span class="gal-num" aria-hidden="true">0${i + 1}</span></span>
-              <span class="gal-body"><h3>${esc(s.title)}</h3><span class="gal-more"><span class="gal-in"><p>${esc(s.text)}</p><span class="gal-cta">Talk to us <span aria-hidden="true">→</span></span></span></span></span>
+          <div class="gal">${S.services.map((s, i) => `
+            <a class="gal-item reveal" href="#/contact" style="--bd:${SVC_BANDS[i % SVC_BANDS.length]};--i:${i}">
+              <span class="gal-ico" aria-hidden="true">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span>
+              <span class="gal-body"><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></span>
+              <span class="gal-num" aria-hidden="true">0${i + 1}</span>
+              <span class="gal-go" aria-hidden="true">→</span>
             </a>`).join('')}
           </div>
         </div>
@@ -416,23 +418,15 @@
 
   // ---------- Scroll reveal ----------
   const io = 'IntersectionObserver' in window
-    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 })
+    ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); setTimeout(() => { en.target.style.transitionDelay = ''; }, 1400); } }), { threshold: 0.12 })
     : null;
   // Cards in the same grid appear one after another
   const observe = () => document.querySelectorAll('.reveal:not(.in)').forEach((el) => {
     const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
-    if (sibs.length > 1) el.style.transitionDelay = `${(sibs.indexOf(el) % 4) * 110}ms`;
+    if (sibs.length > 1) el.style.transitionDelay = el.classList.contains('gal-item') ? `${sibs.indexOf(el) * 100}ms` : `${(sibs.indexOf(el) % 4) * 110}ms`;
     io ? io.observe(el) : el.classList.add('in');
   });
 
-  // ---------- Services gallery: the hovered or focused panel opens wide ----------
-  const openGal = (e) => {
-    const it = e.target.closest && e.target.closest('.gal-item');
-    if (!it || it.classList.contains('on')) return;
-    it.parentElement.querySelectorAll('.gal-item').forEach((x) => x.classList.toggle('on', x === it));
-  };
-  document.addEventListener('pointerover', openGal);
-  document.addEventListener('focusin', openGal);
 
   // ---------- Click ripple on buttons ----------
   document.addEventListener('click', (e) => {
