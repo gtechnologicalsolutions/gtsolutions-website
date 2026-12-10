@@ -42,11 +42,11 @@
   };
   const phone = (p) => {
     const s = SCREENS[p.id] || { title: p.name, label: p.category, value: '', tag: '' };
-    const row = (t) => `<div class="screen-row"><i></i><span></span><em>${esc(t)}</em></div>`;
+    const row = (t, n) => `<div class="screen-row" style="--r:${n}"><i></i><span></span><em>${esc(t)}</em></div>`;
     return `<div class="phone" style="--accent:${p.accent}" aria-hidden="true"><div class="screen">
       <div class="screen-head"><small>${esc(p.name)}</small><b>${esc(s.title)}</b></div>
-      <div class="screen-stat"><small>${esc(s.label)}</small><b>${esc(s.value)}</b></div>
-      ${row(s.tag)}${row('✓')}${row('✓')}${row('✓')}${row('✓')}
+      <div class="screen-stat"><small>${esc(s.label)}</small><b data-value="${esc(s.value)}">${esc(s.value)}</b></div>
+      ${row(s.tag, 0)}${row('✓', 1)}${row('✓', 2)}${row('✓', 3)}${row('✓', 4)}
     </div></div>`;
   };
 
@@ -128,7 +128,7 @@
               <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 4-3 7-6 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-10 4 10M14.5 17.5h5"/></svg></span><div><strong>English &amp; Tamil</strong><small>Application UI Language</small></div></div>
             </div>
           </div>
-          <div class="phones">${products.slice(0, 3).map(phone).join('')}</div>
+          <div class="phones">${products.map(phone).join('')}</div>
         </div>
       </section>
 
@@ -336,6 +336,58 @@
 
   }
 
+  // ---------- Phone illustrations ----------
+  // The phone in front plays its screen animation (rows slide in, amount counts up).
+  // With several phones they take turns coming to the front.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let phoneTimer = null;
+  function countUp(el) {
+    const m = (el.dataset.value || '').match(/^(\D*)([\d,]+)(.*)$/);
+    if (!m || reducedMotion) return;
+    const end = +m[2].replace(/,/g, '');
+    const fmt = (n) => m[1] + (m[2].includes(',') ? Math.round(n).toLocaleString('en-IN') : Math.round(n)) + m[3];
+    let t0 = null;
+    const tick = (t) => {
+      if (t0 === null) t0 = t;
+      const k = Math.min(1, Math.max(0, (t - t0) / 900));
+      el.textContent = fmt(end * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  function play(ph) {
+    ph.classList.remove('live'); void ph.offsetWidth; ph.classList.add('live');
+    const b = ph.querySelector('.screen-stat b');
+    if (b) countUp(b);
+  }
+  function startPhones() {
+    clearInterval(phoneTimer);
+    const box = app.querySelector('.phones');
+    if (!box) return;
+    const list = [...box.querySelectorAll('.phone')];
+    if (list.length < 2) { list.forEach(play); return; }
+    box.classList.add('carousel');
+    const SLOTS = ['front', 'right', 'back', 'left'];
+    let front = Math.min(1, list.length - 1), paused = false;
+    const place = () => {
+      list.forEach((ph, i) => {
+        ph.dataset.slot = SLOTS[(i - front + list.length) % list.length] || 'back';
+        if (i !== front) ph.classList.remove('live');
+      });
+      play(list[front]);
+    };
+    place();
+    if (reducedMotion) return;
+    box.addEventListener('mouseenter', () => (paused = true));
+    box.addEventListener('mouseleave', () => (paused = false));
+    phoneTimer = setInterval(() => {
+      if (!box.isConnected) return clearInterval(phoneTimer);
+      if (paused || document.hidden) return;
+      front = (front + 1) % list.length;
+      place();
+    }, 3500);
+  }
+
   // ---------- Scroll reveal ----------
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12 })
@@ -354,6 +406,7 @@
       else window.scrollTo(0, 0);
     }
     document.querySelectorAll('.nav-links a:not(.btn)').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${page}`));
+    startPhones();
     observe();
     setSolid();
   }
