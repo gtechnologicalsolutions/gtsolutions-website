@@ -3,6 +3,7 @@
 //  Every design reads from this one file.
 //  Keep product text at overview level (no detailed scope).
 //  'details' is shown on each product's page (Explore).
+//  'screenshots': put images in assets/products/<product-id>/ and list them here.
 // ============================================================
 
 window.SITE = {
@@ -99,6 +100,13 @@ window.SITE = {
       ],
       whoFor: 'Small finance and daily-collection businesses.',
       languages: ['English', 'Tamil'],
+      screenshots: [
+        { src: 'assets/products/vasool-pro/dashboard.png', title: 'Dashboard', text: 'Today\'s collection, dues, overdue amounts and cash in hand, all on one screen. Charts show how collections are moving day by day and month by month.' },
+        { src: 'assets/products/vasool-pro/customers-kyc.png', title: 'Customers', text: 'Every borrower with their ID, mobile number, area, number of loans and KYC status. Search by name, mobile, area or loan number.' },
+        { src: 'assets/products/vasool-pro/loans.png', title: 'Loans', text: 'Daily, weekly, monthly EMI and pawn loans in one list, with principal, outstanding and overdue amounts for each loan.' },
+        { src: 'assets/products/vasool-pro/field-collections.png', title: 'Quick Collection', text: 'Collectors find a customer and record a payment in seconds, then see everything they have collected today.' },
+        { src: 'assets/products/vasool-pro/reports-analytics.png', title: 'Reports', text: 'Collections, staff collections, outstanding and overdue loans for any date range. Export to Excel, CSV or PDF.' },
+      ],
       details: {
         overview: 'Vasool Pro helps small finance businesses move from paper registers to a simple app. Owners see collections as they happen, and collectors always know who to visit and how much is due.',
         moreFeatures: [
