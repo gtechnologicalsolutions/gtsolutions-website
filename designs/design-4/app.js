@@ -62,7 +62,7 @@
     <div class="stats">
       <div class="stat"><div class="stat-ico">📦</div><div><b data-count="${products.length}">${products.length}</b><span class="tag">& growing</span><small>Ready Products</small></div></div>
       <div class="stat"><div class="stat-ico">📱</div><div><b data-count="2">2</b><span class="tag">Android + Web</span><small>Platforms</small></div></div>
-      <div class="stat"><div class="stat-ico">🗣️</div><div><b data-count="2">2</b><span class="tag">தமிழ் + EN</span><small>Languages</small></div></div>
+      <div class="stat"><div class="stat-ico">🗣️</div><div><b data-count="2">2</b><span class="tag">English &amp; Tamil</span><small>Languages</small></div></div>
     </div>`;
 
   const productCard = (p) => `
@@ -71,7 +71,7 @@
         <span class="status">${esc(p.status)}</span>
         <div class="pi" aria-hidden="true">${p.icon}</div>
         <h3>${esc(p.name)}</h3>
-        <div class="tamil">${esc(p.tamil)}</div>
+        <div class="p-sub">${esc(p.category)}</div>
       </div>
       <div class="prod-body">
         <p>${esc(p.summary)}</p>
@@ -157,7 +157,7 @@
       title: `${esc(p.name)}: <span class="hl">${esc(p.category)}</span> Made Simple.`,
       lead: p.summary,
       actions: `<a class="btn btn-primary" href="#/products/${p.id}">See Features <span aria-hidden="true">→</span></a>${demoBtn(`Hi ${company.name}, I would like a demo of ${p.name}.`)}`,
-      visual: visual({ icon: p.icon, title: p.name, sub: p.tamil }, p.highlights.map((h, i) => ({ icon: ['✅', '⚡', '🔔', '📊'][i % 4], text: h.title })), p.accent),
+      visual: visual({ icon: p.icon, title: p.name, sub: p.category }, p.highlights.map((h, i) => ({ icon: ['✅', '⚡', '🔔', '📊'][i % 4], text: h.title })), p.accent),
     }));
     const all = [intro, ...perProduct];
     return `
@@ -253,7 +253,7 @@
           <div class="reveal from-left">
             <span class="eyebrow">⭐ Product Spotlight</span>
             <h2>${esc(spot.name)}</h2>
-            <div class="sub tamil">${esc(spot.tamil)} · ${esc(spot.category)}</div>
+            <div class="sub">${esc(spot.category)}</div>
             <p>${esc(spot.summary)}</p>
             <ul class="ticks" style="--accent:${spot.accent}">${spot.highlights.map((h) => `<li>${esc(h.title)}</li>`).join('')}</ul>
             <div class="actions">
@@ -261,7 +261,7 @@
               ${spot.webAppUrl ? `<a class="btn btn-outline" href="${esc(spot.webAppUrl)}" target="_blank" rel="noopener">Open Web App ↗</a>` : ''}
             </div>
           </div>
-          ${visual({ icon: spot.icon, title: spot.name, sub: spot.tamil }, spot.highlights.slice(2).map((h, i) => ({ icon: ['📅', '🔔', '🧾', '📊'][i % 4], text: h.title })), spot.accent).replace('class="visual"', 'class="visual reveal zoom"')}
+          ${visual({ icon: spot.icon, title: spot.name, sub: spot.category }, spot.highlights.slice(2).map((h, i) => ({ icon: ['📅', '🔔', '🧾', '📊'][i % 4], text: h.title })), spot.accent).replace('class="visual"', 'class="visual reveal zoom"')}
         </div>
       </section>
 
@@ -370,6 +370,9 @@
     document.title = `${p.name} | ${company.name}`;
     const others = products.filter((x) => x.id !== p.id);
     const demoMsg = `Hi ${company.name}, I would like a demo of ${p.name}.`;
+    const d = p.details || {};
+    const langs = (p.languages || ['English', 'Tamil']).join(' & ');
+    const features = p.highlights.concat(d.moreFeatures || []);
     app.innerHTML = `
       <section class="hero p-hero" style="--accent:${p.accent}">
         <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -381,28 +384,59 @@
             <div class="copy">
               <span class="badge">${p.icon} ${esc(p.category)} · ${esc(p.status)}</span>
               <h1>${esc(p.name)}</h1>
-              <div class="tamil" style="color:var(--muted);margin:-8px 0 16px;font-weight:600">${esc(p.tamil)}</div>
               <p class="lead">${esc(p.summary)}</p>
-              <div class="chips" style="margin-bottom:28px">${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+              <div class="chips" style="margin-bottom:28px">${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}<span class="chip">${esc(langs)}</span></div>
               <div class="actions">
                 ${demoBtn(demoMsg)}
                 ${p.webAppUrl ? `<a class="btn btn-outline" href="${esc(p.webAppUrl)}" target="_blank" rel="noopener">Open Web App ↗</a>` : ''}
               </div>
             </div>
-            ${visual({ icon: p.icon, title: p.name, sub: p.tamil }, p.highlights.map((h, i) => ({ icon: ['✅', '⚡', '🔔', '📊'][i % 4], text: h.title })), p.accent)}
+            ${visual({ icon: p.icon, title: p.name, sub: p.category }, p.highlights.map((h, i) => ({ icon: ['✅', '⚡', '🔔', '📊'][i % 4], text: h.title })), p.accent)}
           </div>
         </div>
       </section>
 
+      ${d.overview ? `
+      <section class="section" style="--accent:${p.accent}">
+        <div class="wrap about">
+          <div class="reveal from-left">
+            <span class="eyebrow">Overview</span>
+            <h2>What is ${esc(p.name)}?</h2>
+            <div class="sub">${esc(p.category)}</div>
+            <p>${esc(d.overview)}</p>
+          </div>
+          <div class="points">
+            <div class="point reveal from-right"><span class="n">📱</span><div><h3>Platforms</h3><p>${esc(p.platforms.join(', '))}</p></div></div>
+            <div class="point reveal from-right"><span class="n">🗣️</span><div><h3>Supported Languages</h3><p>${esc(langs)}</p></div></div>
+            <div class="point reveal from-right"><span class="n">👥</span><div><h3>Best For</h3><p>${esc(p.whoFor)}</p></div></div>
+          </div>
+        </div>
+      </section>` : ''}
+
       <section class="section alt has-bg" style="--accent:${p.accent}">
         ${bgIcons(THEMES[p.id] || ALL_ICONS, 7)}
         <div class="wrap">
-          ${head('Overview', `Why ${esc(p.name)}`, `Made for ${p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1)}`)}
-          <div class="grid g4">${p.highlights.map((h, i) => `
+          ${head('Features', `Everything ${esc(p.name)} Does`, `Made for ${p.whoFor.charAt(0).toLowerCase() + p.whoFor.slice(1)}`)}
+          <div class="grid g3">${features.map((h, i) => `
             <div class="feat glow reveal"><div class="n">${i + 1}</div><h3>${esc(h.title)}</h3><p>${esc(h.text)}</p></div>`).join('')}
           </div>
         </div>
       </section>
+
+      ${d.steps ? `
+      <section class="section" style="--accent:${p.accent}">
+        <div class="wrap">
+          ${head('How It Works', 'Get Started in Three Simple Steps')}
+          <div class="grid g3 steps">${d.steps.map((x, i) => `
+            <div class="step glow reveal"><span class="sn">STEP 0${i + 1}</span><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join('')}
+          </div>
+          ${d.benefits ? `
+          <div class="card benefits reveal">
+            <h3>Why Choose ${esc(p.name)}</h3>
+            <ul class="ticks">${d.benefits.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+          </div>` : ''}
+        </div>
+      </section>` : ''}
 
       <section class="section">
         <div class="wrap">

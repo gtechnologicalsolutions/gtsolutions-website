@@ -2,6 +2,7 @@
 //  EDIT THIS FILE to change company details and product info.
 //  Every design reads from this one file.
 //  Keep product text at overview level (no detailed scope).
+//  'details' is shown on each product's page (Explore).
 // ============================================================
 
 window.SITE = {
@@ -46,7 +47,6 @@ window.SITE = {
     {
       id: 'poojai-tracker-pro',
       name: 'Poojai Tracker Pro',
-      tamil: 'பூஜை டிராக்கர் ப்ரோ',
       icon: '🪔',
       accent: '#b7410e',
       category: 'Temple Management',
@@ -61,11 +61,29 @@ window.SITE = {
         { title: 'Reports & Reminders', text: 'Timely reminders and easy reports for the committee.' },
       ],
       whoFor: 'Temple trustees, poosaris and committee members.',
+      languages: ['English', 'Tamil'],
+      details: {
+        overview: 'Poojai Tracker Pro replaces the notebooks and loose receipts most temples still use. Trustees get one clear view of devotees, upcoming poojais and every rupee that comes in or goes out, so the committee always has an up-to-date picture.',
+        moreFeatures: [
+          { title: 'Donation Receipts', text: 'Give devotees a proper receipt for every donation.' },
+          { title: 'Festival & Event Tracking', text: 'Keep festival collections and spending separate and clear.' },
+        ],
+        benefits: [
+          'No more notebooks or lost receipts',
+          'Transparent accounts for trustees and devotees',
+          'Fewer missed poojais and special dates',
+          'Easy to use for staff of any age',
+        ],
+        steps: [
+          { title: 'Set up your temple', text: 'We add your temple, poojais and committee members.' },
+          { title: 'Record daily activity', text: 'Staff note devotees, donations and expenses as they happen.' },
+          { title: 'Review anytime', text: 'Trustees check reports and balances from their phone.' },
+        ],
+      },
     },
     {
       id: 'vasool-pro',
       name: 'Vasool Pro',
-      tamil: 'வசூல் ப்ரோ',
       icon: '💰',
       accent: '#0f766e',
       category: 'Loan Collection',
@@ -80,11 +98,29 @@ window.SITE = {
         { title: 'Clear Reports', text: 'Simple summaries for better decisions.' },
       ],
       whoFor: 'Small finance and daily-collection businesses.',
+      languages: ['English', 'Tamil'],
+      details: {
+        overview: 'Vasool Pro helps small finance businesses move from paper registers to a simple app. Owners see collections as they happen, and collectors always know who to visit and how much is due.',
+        moreFeatures: [
+          { title: 'Due Lists', text: 'A clear list of who is due today and who is overdue.' },
+          { title: 'Collection History', text: 'Every payment for a customer, always at hand.' },
+        ],
+        benefits: [
+          'Less paperwork and fewer mistakes',
+          'Real-time view of the day\'s collection',
+          'Better follow-up on pending dues',
+          'Owners stay in control of the team',
+        ],
+        steps: [
+          { title: 'Add customers & loans', text: 'Bring in your existing borrowers and loan details.' },
+          { title: 'Collect in the field', text: 'Collectors record payments on their phone.' },
+          { title: 'Track from the office', text: 'Owners follow collections and dues in one place.' },
+        ],
+      },
     },
     {
       id: 'finance-pro',
       name: 'Finance Pro',
-      tamil: 'ஃபைனான்ஸ் ப்ரோ',
       icon: '📊',
       accent: '#7e22ce',
       category: 'Finance & Accounts',
@@ -99,11 +135,29 @@ window.SITE = {
         { title: 'Secure & Backed Up', text: 'Your data stays private and safe.' },
       ],
       whoFor: 'Shop owners and small businesses.',
+      languages: ['English', 'Tamil'],
+      details: {
+        overview: 'Finance Pro gives shop owners and small businesses a simple way to record money in and money out, and to see how the business is doing without needing accounting knowledge.',
+        moreFeatures: [
+          { title: 'Categories', text: 'Group spending and income the way your business thinks.' },
+          { title: 'Monthly Summary', text: 'See how each month compares at a glance.' },
+        ],
+        benefits: [
+          'Know where your money goes',
+          'Save time on daily bookkeeping',
+          'Reports ready when you need them',
+          'Works on both phone and computer',
+        ],
+        steps: [
+          { title: 'Set up your accounts', text: 'Add your cash, bank and other accounts.' },
+          { title: 'Record transactions', text: 'Note income and expenses in a few taps.' },
+          { title: 'See the picture', text: 'Check balances and reports whenever you like.' },
+        ],
+      },
     },
     {
       id: 'insurance-agent-pro',
       name: 'Insurance Agent Pro',
-      tamil: 'இன்சூரன்ஸ் ஏஜென்ட் ப்ரோ',
       icon: '🛡️',
       accent: '#334155',
       category: 'Insurance Agency',
@@ -118,6 +172,25 @@ window.SITE = {
         { title: 'Secure by Design', text: 'Private data with safe access.' },
       ],
       whoFor: 'Independent insurance agents.',
+      languages: ['English', 'Tamil'],
+      details: {
+        overview: 'Insurance Agent Pro is a private digital office for independent agents. Clients, policies and renewal dates live in one secure place, so you can serve clients better and never miss a renewal.',
+        moreFeatures: [
+          { title: 'Renewal Reminders', text: 'Know which policies are coming up for renewal.' },
+          { title: 'Client History', text: 'Every policy and payment for a client in one view.' },
+        ],
+        benefits: [
+          'Never miss a renewal date',
+          'Find any client detail in seconds',
+          'A clear view of premiums and earnings',
+          'Client data kept private and secure',
+        ],
+        steps: [
+          { title: 'Add your clients', text: 'Bring in clients and their existing policies.' },
+          { title: 'Stay on top of renewals', text: 'See what is due this month and follow up.' },
+          { title: 'Grow your business', text: 'Track earnings and serve more clients with less effort.' },
+        ],
+      },
     },
   ],
 };
