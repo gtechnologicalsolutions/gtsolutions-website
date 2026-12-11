@@ -9,6 +9,19 @@
   const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
   // Line icons for the services, in the same order as services in site-data.js
+  // About: the old way of working, and the product that replaces it
+  const ABOUT_BA = [
+    ['Poojai funds in notebooks', 'poojai-tracker-pro'],
+    ['Collections on paper registers', 'vasool-pro'],
+    ['Accounts in scattered files', 'finance-pro'],
+    ['Renewals tracked by memory', 'insurance-agent-pro'],
+  ];
+  const ABOUT_VALUES = [
+    ['Simple first', 'Screens anyone can learn in minutes.', 'M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z', '#4f46e5'],
+    ['Your language', 'English and Tamil, side by side.', 'M4 5h8M8 3v2M10 5c-.5 4-3 7-6 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-10 4 10M14.5 17.5h5', '#0891b2'],
+    ['Secure by design', 'Private data, safe logins, regular backups.', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', '#0f766e'],
+    ['Always reachable', 'Real people on WhatsApp and phone.', 'M4 5h16v11H9l-5 4zM8 10h8M8 13h5', '#be185d'],
+  ];
   // Line icons for the contact section
   const ci = (d) => `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
   const CI = {
@@ -231,17 +244,31 @@
       </section>
 
       <section class="section" id="about">
-        <div class="wrap about">
-          <div class="reveal">
-            ${head('About us', `Software made for the way <span class="grad-text" style="background-image:var(--grad)">we</span> work`, '', true)}
-            <p>${esc(company.name)} is a software company from ${esc(company.city)}. We started by building apps for the problems we saw around us: temples tracking poojai funds in notebooks, collection agents juggling paper registers, insurance agents chasing renewals by memory.</p>
-            <p>Today we make ready-to-use products and custom software that are simple enough for anyone to use, in their own language, on the phone they already have.</p>
+        <div class="wrap">
+          <div class="about">
+            <div class="reveal">
+              ${head('About us', `Software made for the way <span class="grad-text" style="background-image:var(--grad)">you</span> work`, '', true)}
+              <p>${esc(company.name)} is a software company from ${esc(company.city)}. We started by building apps for the problems we saw around us: temples tracking poojai funds in notebooks, collection agents juggling paper registers, insurance agents chasing renewals by memory.</p>
+              <p>Today we make ready-to-use products and custom software that are simple enough for anyone to use, in their own language, on the phone they already have.</p>
+              <a class="btn btn-primary" href="#/contact">Talk to us <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="ba reveal">
+              <div class="ba-glow" aria-hidden="true"></div>
+              <div class="ba-head"><span>Before</span><span>With ${esc(company.name)}</span></div>
+              ${ABOUT_BA.map(([before, id], i) => { const p = products.find((x) => x.id === id); return p ? `
+              <a class="ba-row" href="#/products/${p.id}" style="--c:${p.accent};--k:${i}">
+                <span class="ba-old">${esc(before)}</span>
+                <span class="ba-arrow" aria-hidden="true">→</span>
+                <span class="ba-new"><i aria-hidden="true">${p.icon}</i>${esc(p.name)}</span>
+              </a>` : ''; }).join('')}
+            </div>
           </div>
-          <div class="values reveal">
-            <div class="value"><b>Simple first</b><span>Screens anyone can learn in minutes.</span></div>
-            <div class="value"><b>Your language</b><span>Tamil and English, side by side.</span></div>
-            <div class="value"><b>Secure by design</b><span>Private data, safe logins, regular backups.</span></div>
-            <div class="value"><b>Always reachable</b><span>Real people on WhatsApp and phone.</span></div>
+          <div class="values">
+            ${ABOUT_VALUES.map(([t, x, d, c], i) => `
+            <div class="value reveal" style="--c:${c}">
+              <span class="value-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></span>
+              <b>${esc(t)}</b><span>${esc(x)}</span>
+            </div>`).join('')}
           </div>
         </div>
       </section>
