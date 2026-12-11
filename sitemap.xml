@@ -4,4 +4,20 @@
     <loc>https://gtechnologicalsolutions.github.io/gtsolutions-website/</loc>
     <changefreq>monthly</changefreq>
   </url>
+  <url>
+    <loc>https://gtechnologicalsolutions.github.io/gtsolutions-website/products/poojai-tracker-pro/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://gtechnologicalsolutions.github.io/gtsolutions-website/products/vasool-pro/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://gtechnologicalsolutions.github.io/gtsolutions-website/products/finance-pro/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://gtechnologicalsolutions.github.io/gtsolutions-website/products/insurance-agent-pro/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>

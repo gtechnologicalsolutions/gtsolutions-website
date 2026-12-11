@@ -8,9 +8,10 @@ To change the company name, contact details or product text, edit `site-data.js`
 
 Every design is kept in its own folder under `designs/`. All designs share the same content from `site-data.js`.
 
-- Preview every design: open `/designs/` on the site.
-- Make a design the live homepage: run `node use-design.js design-2`, then commit and push.
-- New design: create `designs/design-N/` (copy an existing one to start), and add it to the list in `designs/index.html`.
+- The live design is `designs/design-1/`. `designs/design-1-11-12-2026/` is a saved snapshot. Both carry `noindex`, so search engines only list the homepage and product pages.
+- After any change, run `node use-design.js design-1`, then commit and push. It writes the homepage (`index.html`), one page per product (`products/<id>/index.html`) and `sitemap.xml`. Don't edit those files by hand.
+- Older draft designs (design-2 to design-7 and the `/designs/` gallery) were removed from the site. They are kept in git under the tag `designs-archive-2026-12-11`: `git checkout designs-archive-2026-12-11 -- designs/design-2` brings one back.
+- New design: create `designs/design-N/` (copy design-1 to start).
 
 ## Product preview
 

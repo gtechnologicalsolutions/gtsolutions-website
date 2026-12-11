@@ -5,6 +5,11 @@
   const nav = document.getElementById('nav');
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // On the live site each product also has its own page at products/<id>/ (built by use-design.js).
+  // GT_STATIC is set there; GT_PAGE names the product of a product page.
+  const STATIC = !!window.GT_STATIC;
+  const pLink = (id) => (STATIC ? `products/${id}/` : `#/products/${id}`);
+  const curHash = () => location.hash || (window.GT_PAGE ? `#/products/${window.GT_PAGE}` : '');
   const wa = (msg) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(msg)}`;
   const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
@@ -92,7 +97,7 @@
     fab.setAttribute('aria-label', 'Chat with us on WhatsApp');
     fab.innerHTML = `${waIcon}<span class="wa-fab-tip" aria-hidden="true">Chat with us</span>`;
     const setMsg = () => {
-      const p = products.find((x) => location.hash === `#/products/${x.id}`);
+      const p = products.find((x) => curHash() === `#/products/${x.id}`);
       fab.href = wa(p ? `Hi ${company.name}, I would like to know more about ${p.name}.` : `Hi ${company.name}, I would like to know more.`);
     };
     setMsg();
@@ -100,7 +105,7 @@
     document.body.appendChild(fab);
   }
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('footerProducts').innerHTML = products.map((p) => `<li><a href="#/products/${p.id}">${esc(p.name)}</a></li>`).join('');
+  document.getElementById('footerProducts').innerHTML = products.map((p) => `<li><a href="${pLink(p.id)}">${esc(p.name)}</a></li>`).join('');
 
   // ---------- Nav behaviour ----------
   const setSolid = () => nav.classList.toggle('solid', window.scrollY > 20);
@@ -164,7 +169,7 @@
     // editorial ticker: uppercase words, a glowing diamond in the item's colour after each
     const items = S.products.flatMap((p) => {
       const c = STRIP_TINT[p.id] || p.accent;
-      return [p.name, STRIP_FOR[p.id] || p.category || ''].map((t) => `<a href="#/products/${p.id}" style="--c:${c}">${esc(t)}</a>`);
+      return [p.name, STRIP_FOR[p.id] || p.category || ''].map((t) => `<a href="${pLink(p.id)}" style="--c:${c}">${esc(t)}</a>`);
     });
     // website types we build, in one shared colour
     STRIP_WEB.forEach((t) => items.push(`<a href="#/websites" style="--c:#0891b2">${esc(t)}</a>`));
@@ -181,7 +186,7 @@
     return live && soon ? `${live} live, ${soon} coming soon` : soon ? 'Coming soon' : 'Ready to use';
   };
   const productCard = (p) => `
-    <a class="p-card reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
+    <a class="p-card reveal" href="${pLink(p.id)}" style="--accent:${p.accent}">
       <div class="p-top">
         <div class="p-icon" aria-hidden="true">${pIcon(p)}</div>
         <div><h3>${esc(p.name)}</h3><div class="p-sub">${esc(p.category)}</div></div>
@@ -210,7 +215,7 @@
             </figure>` : ''}
             ${live.length ? `<div class="proof-live">
               <span class="kicker">Running today</span>
-              ${live.map((p) => `<a class="proof-app" href="#/products/${p.id}" style="--accent:${p.accent}">
+              ${live.map((p) => `<a class="proof-app" href="${pLink(p.id)}" style="--accent:${p.accent}">
                 <span class="p-icon" aria-hidden="true">${pIcon(p)}</span>
                 <span><b>${esc(p.name)}</b><small>${esc(p.whoFor)}</small></span>
                 <span class="p-status live">Live</span>
@@ -338,7 +343,7 @@
               <div class="ba-glow" aria-hidden="true"></div>
               <div class="ba-head"><span>Before</span><span>With ${esc(company.name)}</span></div>
               ${ABOUT_BA.map(([before, id], i) => { const p = products.find((x) => x.id === id); return p ? `
-              <a class="ba-row" href="#/products/${p.id}" style="--c:${p.accent};--k:${i}">
+              <a class="ba-row" href="${pLink(p.id)}" style="--c:${p.accent};--k:${i}">
                 <span class="ba-old">${esc(before)}</span>
                 <span class="ba-arrow" aria-hidden="true">→</span>
                 <span class="ba-new"><i aria-hidden="true">${p.icon}</i>${esc(p.name)}</span>
@@ -688,8 +693,10 @@
   }
 
   function route() {
-    const [page, id] = location.hash.replace(/^#\/?/, '').split('/');
+    const [page, id] = curHash().replace(/^#\/?/, '').split('/');
     const p = page === 'products' && id && products.find((x) => x.id === id);
+    // old #/products/<id> links on the live homepage move to the product's own page
+    if (p && STATIC && !window.GT_PAGE) { location.replace(pLink(p.id)); return; }
     if (p) { productPage(p); window.scrollTo(0, 0); }
     else if (page === 'privacy') { privacyPage(); window.scrollTo(0, 0); }
     else {
