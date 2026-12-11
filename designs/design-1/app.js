@@ -145,7 +145,7 @@
           <div>
             <span class="pill"><span class="dot"></span> Software products & custom development</span>
             <h1>We build software that <span class="grad-text">runs your business</span>.</h1>
-            <p class="lead">${esc(company.tagline)} Mobile and web apps in Tamil and English, made for temples, finance companies, insurance agents and growing businesses.</p>
+            <p class="lead">${esc(company.tagline)} Android and web apps in English &amp; Tamil, built around the way your team already works.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#/products">Explore products</a>
               <a class="btn btn-outline-light" href="#/contact">Book a free demo</a>
