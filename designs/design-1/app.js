@@ -161,13 +161,10 @@
     redesign: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   };
   const strip = () => {
-    const items = S.products.flatMap((p) => {
-      const c = STRIP_TINT[p.id] || p.accent;
-      const pill = (text, badge) => `<a href="#/products/${p.id}" style="--c:${c}"><b>${esc(badge)}</b>${esc(text)}</a>`;
-      return [pill(p.name, p.name[0]), pill(STRIP_FOR[p.id] || p.tagline || '', '✓')];
-    });
+    // name, a small "who for" line, and a glowing underline in the product colour
+    const items = S.products.map((p) => `<a href="#/products/${p.id}" style="--c:${STRIP_TINT[p.id] || p.accent}">${esc(p.name)}<small>${esc(STRIP_FOR[p.id] || p.category || '')}</small></a>`);
     // website types we build, in one shared colour
-    STRIP_WEB.forEach((t) => items.push(`<a href="#/websites" style="--c:#0891b2"><b>&lt;/&gt;</b>${esc(t)}</a>`));
+    STRIP_WEB.forEach((t) => items.push(`<a href="#/websites" style="--c:#0891b2">${esc(t)}<small>Website development</small></a>`));
     const half = items.join('');
     return `<div class="strip" aria-label="What we build"><div class="strip-track">${half}<span class="strip-dup" aria-hidden="true">${half.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div>`;
   };

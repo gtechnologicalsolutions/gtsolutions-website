@@ -620,18 +620,21 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 .p-hero .diya { transform: scale(1.25); }
 @keyframes flicker { from { transform: scaleY(1) rotate(-3deg); } to { transform: scaleY(1.14) rotate(3deg); } }
 
-/* Scrolling strip under the hero (56) */
-.strip { position: relative; overflow: hidden; padding: 16px 0; background: #0f1530; border-top: 1px solid rgba(255, 255, 255, .06); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+/* Scrolling strip under the hero: names with a glowing colour underline */
+.strip { position: relative; overflow: hidden; padding: 20px 0; background: radial-gradient(ellipse at 50% 0%, rgba(124, 58, 237, .25), transparent 70%), #0b1020; border-top: 1px solid rgba(255, 255, 255, .06); border-bottom: 1px solid rgba(255, 255, 255, .06); }
 .strip::before, .strip::after { content: ''; position: absolute; top: 0; bottom: 0; z-index: 1; width: 10%; pointer-events: none; }
-.strip::before { left: 0; background: linear-gradient(90deg, #0f1530, transparent); }
-.strip::after { right: 0; background: linear-gradient(-90deg, #0f1530, transparent); }
-.strip-track { display: flex; gap: 14px; width: max-content; animation: strip 40s linear infinite; }
+.strip::before { left: 0; background: linear-gradient(90deg, #0b1020, transparent); }
+.strip::after { right: 0; background: linear-gradient(-90deg, #0b1020, transparent); }
+.strip-track { display: flex; gap: 40px; width: max-content; animation: strip 45s linear infinite; }
 .strip:hover .strip-track { animation-play-state: paused; }
 .strip-dup { display: contents; }
-.strip a { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border-radius: 999px; background: color-mix(in srgb, var(--c) 22%, transparent); border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); color: #f1f5f9; font-weight: 700; font-size: .92rem; white-space: nowrap; text-decoration: none; transition: background .2s, box-shadow .2s; }
-.strip a:hover, .strip a:focus-visible { background: color-mix(in srgb, var(--c) 40%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent); outline: none; }
-.strip a b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: #fff; font-size: .78rem; }
-@keyframes strip { to { transform: translateX(calc(-50% - 7px)); } }
+.strip a { position: relative; display: inline-block; padding-bottom: 8px; white-space: nowrap; color: #f1f5f9; font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.strip a small { display: block; margin-top: 2px; color: rgba(255, 255, 255, .5); font-size: .75rem; font-weight: 500; transition: color .25s ease; }
+.strip a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: var(--c); box-shadow: 0 0 10px var(--c), 0 0 22px var(--c); opacity: .7; transform-origin: left; transition: opacity .25s ease, transform .35s ease; }
+.strip a:hover::after, .strip a:focus-visible::after { opacity: 1; transform: scaleX(1.06); }
+.strip a:hover small, .strip a:focus-visible small { color: rgba(255, 255, 255, .8); }
+.strip a:focus-visible { outline: none; }
+@keyframes strip { to { transform: translateX(calc(-50% - 20px)); } }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-primary::after, .btn-outline-light::before, .btn-outline::before, .p-card::before, .steps-live .step, .steps-live .step::before, .aurora i, .floor, .floaters span, .diya .fl, .strip-track { animation: none !important; }
