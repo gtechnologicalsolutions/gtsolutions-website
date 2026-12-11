@@ -174,6 +174,12 @@
   // Product status: 'In daily use' (green, live dot), 'Coming soon' (amber), anything else neutral
   const statusKind = (s) => (/daily use/i.test(s) ? 'live' : /coming soon/i.test(s) ? 'soon' : '');
   const statusTag = (p) => (p.status ? `<span class="p-status ${statusKind(p.status)}">${esc(p.status)}</span>` : '');
+  // Hero product line: how many are live and how many are coming soon, from each product's status
+  const heroStatus = () => {
+    const live = products.filter((p) => statusKind(p.status) === 'live').length;
+    const soon = products.filter((p) => statusKind(p.status) === 'soon').length;
+    return live && soon ? `${live} live, ${soon} coming soon` : soon ? 'Coming soon' : 'Ready to use';
+  };
   const productCard = (p) => `
     <a class="p-card reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
       <div class="p-top">
@@ -249,7 +255,7 @@
               <a class="btn btn-outline-light" href="#/contact">Book a free demo</a>
             </div>
             <div class="hero-trust">
-              <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><strong>${products.length} Products</strong><small>Ready to use</small></div></div>
+              <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><strong>${products.length} Products</strong><small>${heroStatus()}</small></div></div>
               <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h13v9H3zM7 18h5M9.5 14v4M17 9h4v11h-4zM19 17h.01"/></svg></span><div><strong>Android + Web</strong><small>Platforms</small></div></div>
               <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 4-3 7-6 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-10 4 10M14.5 17.5h5"/></svg></span><div><strong>English &amp; Tamil</strong><small>Application UI Language</small></div></div>
             </div>
