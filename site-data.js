@@ -28,6 +28,28 @@ window.SITE = {
     { icon: '🛠️', title: 'Support & Training', text: 'Setup, staff training in Tamil or English, and ongoing updates.' },
   ],
 
+  // Types of website we build. cat: basics | selling | portals | special. key picks the icon in the design.
+  websites: [
+    { key: 'static', cat: 'basics', title: 'Static Website', text: 'Fast, simple pages with fixed content. Low cost and quick to launch.', goodFor: 'Small shops, personal profiles' },
+    { key: 'dynamic', cat: 'basics', title: 'Dynamic Website', text: 'Update text, photos and offers yourself from an easy admin panel.', goodFor: 'Growing businesses, schools' },
+    { key: 'business', cat: 'basics', title: 'Business / Corporate Website', text: 'Your company, services, team and contact details in one professional site.', goodFor: 'Companies, firms, agencies' },
+    { key: 'landing', cat: 'basics', title: 'Landing Page', text: 'One focused page for an offer, launch or ad campaign that turns visitors into enquiries.', goodFor: 'Promotions, events, ads' },
+    { key: 'portfolio', cat: 'basics', title: 'Portfolio Website', text: 'Show your work with galleries, projects and client stories.', goodFor: 'Photographers, designers, builders' },
+    { key: 'blog', cat: 'basics', title: 'Blog & News Website', text: 'Articles with categories, search and easy publishing.', goodFor: 'Writers, media, communities' },
+    { key: 'ecommerce', cat: 'selling', title: 'E-commerce Website', text: 'An online store with products, cart, payments and order tracking.', goodFor: 'Retail, home businesses, brands' },
+    { key: 'booking', cat: 'selling', title: 'Booking & Appointment Website', text: 'Customers pick a date and time slot online; you see every booking.', goodFor: 'Clinics, salons, halls' },
+    { key: 'restaurant', cat: 'selling', title: 'Restaurant & Menu Website', text: 'Menu, photos, location and orders straight to WhatsApp.', goodFor: 'Hotels, cafes, caterers' },
+    { key: 'realestate', cat: 'selling', title: 'Real Estate Listing Website', text: 'Property listings with photos, filters and enquiry forms.', goodFor: 'Builders, property agents' },
+    { key: 'portal', cat: 'portals', title: 'Customer / Member Portal', text: 'A secure login where each customer sees only their own records.', goodFor: 'Finance, insurance, clubs' },
+    { key: 'directory', cat: 'portals', title: 'Job & Directory Portal', text: 'Listings people can search, post and apply to.', goodFor: 'Job boards, associations' },
+    { key: 'webapp', cat: 'portals', title: 'Web Application & Dashboard', text: 'Management systems with reports, roles and live data.', goodFor: 'Offices, operations teams' },
+    { key: 'elearning', cat: 'portals', title: 'Educational / E-learning Website', text: 'Courses, lessons and student logins in one place.', goodFor: 'Schools, coaching centres' },
+    { key: 'pwa', cat: 'portals', title: 'Progressive Web App (PWA)', text: 'A website that installs on the phone like an app and loads fast on slow networks.', goodFor: 'Field teams, frequent users' },
+    { key: 'temple', cat: 'special', title: 'Temple & Trust Website', text: 'Poojai timings, festivals, gallery and donation details for devotees.', goodFor: 'Temples, trusts, mutts' },
+    { key: 'multilang', cat: 'special', title: 'Multi-language Website', text: 'English and Tamil (or more) with a simple language switch.', goodFor: 'Local and regional audiences' },
+    { key: 'redesign', cat: 'special', title: 'Redesign & Maintenance', text: 'Refresh an old website, plus hosting, updates and backups after launch.', goodFor: 'Any existing website' },
+  ],
+
   process: [
     { title: 'Understand', text: 'We learn how your work is done today.' },
     { title: 'Design', text: 'We plan the solution and show you before building.' },

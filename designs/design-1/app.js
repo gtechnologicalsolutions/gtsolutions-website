@@ -116,14 +116,40 @@
   // Product colour pills: each product, then who it is for, in that product's colour
   const STRIP_FOR = { 'poojai-tracker-pro': 'Temples & Trusts', 'vasool-pro': 'Daily, Weekly & Monthly Collection', 'finance-pro': 'Shops & Small Businesses', 'insurance-agent-pro': 'Policies & Renewals' };
   const STRIP_TINT = { 'insurance-agent-pro': '#64748b' }; // the real accent is too dark on navy
+  const STRIP_WEB = ['Static Websites', 'Dynamic Websites', 'E-commerce Sites', 'Booking Websites', 'Web Portals', 'Landing Pages', 'Temple Websites'];
+  // Website types section
+  const WEB_CATS = [['all', 'All'], ['basics', 'Business basics'], ['selling', 'Selling & booking'], ['portals', 'Portals & apps'], ['special', 'Special & care']];
+  const WEB_COLORS = { basics: '#4f46e5', selling: '#c2410c', portals: '#0891b2', special: '#be185d' };
+  const WEB_ICONS = {
+    static: 'M4 4h16v16H4zM4 9h16M8 13h8M8 16h5',
+    dynamic: 'M4 4h16v16H4zM4 9h16M9 13l2 2 4-4M17 3v2',
+    business: 'M4 21V7l8-4 8 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01',
+    landing: 'M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z',
+    portfolio: 'M4 6h16v13H4zM9 6V4h6v2M4 12h16',
+    blog: 'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',
+    ecommerce: 'M3 4h2l2.5 11h11L21 7H6.5M9 20h.01M17 20h.01',
+    booking: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3v3H8z',
+    restaurant: 'M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c2.5 1 3 4 3 7h-3',
+    realestate: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5',
+    portal: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+    directory: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',
+    webapp: 'M3 4h18v13H3zM8 21h8M12 17v4M7 13V9M11 13V7M15 13v-3',
+    elearning: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5',
+    pwa: 'M7 2h10v20H7zM11 18h2M10 7l2 2 2-2M12 5v4',
+    temple: 'M3 21h18M5 21V11h14v10M4 11l8-7 8 7M10 21v-5h4v5',
+    multilang: 'M4 5h8M8 3v2M10 5c-.5 4-3 7-6 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-10 4 10M14.5 17.5h5',
+    redesign: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  };
   const strip = () => {
     const items = S.products.flatMap((p) => {
       const c = STRIP_TINT[p.id] || p.accent;
       const pill = (text, badge) => `<a href="#/products/${p.id}" style="--c:${c}"><b>${esc(badge)}</b>${esc(text)}</a>`;
       return [pill(p.name, p.name[0]), pill(STRIP_FOR[p.id] || p.tagline || '', '✓')];
     });
+    // website types we build, in one shared colour
+    STRIP_WEB.forEach((t) => items.push(`<a href="#/websites" style="--c:#0891b2"><b>&lt;/&gt;</b>${esc(t)}</a>`));
     const half = items.join('');
-    return `<div class="strip" aria-label="Our products"><div class="strip-track">${half}<span class="strip-dup" aria-hidden="true">${half.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div>`;
+    return `<div class="strip" aria-label="What we build"><div class="strip-track">${half}<span class="strip-dup" aria-hidden="true">${half.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div>`;
   };
   const productCard = (p) => `
     <a class="p-card reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
@@ -206,6 +232,28 @@
           </div>
         </div>
       </section>
+
+      ${S.websites ? `
+      <section class="section" id="websites">
+        <div class="wrap">
+          ${head('Website development', 'Every kind of website, built for you', 'From a simple one-page site to a full online store or customer portal. Mobile-friendly, fast, and in English & Tamil if you need it.')}
+          <div class="wt-filter" role="group" aria-label="Filter website types">
+            ${WEB_CATS.map(([id, label], i) => `<button type="button" data-cat="${id}" aria-pressed="${i === 0}">${esc(label)} <small>${id === 'all' ? S.websites.length : S.websites.filter((w) => w.cat === id).length}</small></button>`).join('')}
+          </div>
+          <div class="wt-grid">${S.websites.map((w) => `
+            <article class="wt reveal" data-cat="${w.cat}" style="--c:${WEB_COLORS[w.cat] || '#4f46e5'}">
+              <span class="wt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WEB_ICONS[w.key] || WEB_ICONS.static}"/></svg></span>
+              <h3>${esc(w.title)}</h3>
+              <p>${esc(w.text)}</p>
+              <span class="wt-for"><b>Good for</b> ${esc(w.goodFor)}</span>
+            </article>`).join('')}
+            <div class="wt-cta reveal">
+              <div><b>Need a website?</b><span>Tell us what you have in mind. We'll suggest the right type for your business.</span></div>
+              <a class="btn btn-primary" href="#/contact">Get a free quote <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>` : ''}
 
       <section class="section">
         <div class="wrap">
@@ -535,6 +583,20 @@
   });
 
 
+  // ---------- Website types: filter by category ----------
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.wt-filter button');
+    if (!b) return;
+    const cat = b.dataset.cat;
+    b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    let n = 0;
+    document.querySelectorAll('.wt-grid .wt').forEach((card) => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.hidden = !show;
+      if (show) { card.classList.remove('wt-pop'); void card.offsetWidth; card.style.animationDelay = `${n++ * 50}ms`; card.classList.add('wt-pop'); }
+    });
+  });
+
   // ---------- Click ripple on buttons ----------
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.btn');
@@ -554,7 +616,7 @@
     if (p) { productPage(p); window.scrollTo(0, 0); }
     else {
       if (!document.getElementById('products')) home();
-      const target = ['products', 'services', 'about', 'contact'].includes(page) && document.getElementById(page);
+      const target = ['products', 'services', 'websites', 'about', 'contact'].includes(page) && document.getElementById(page);
       if (target) target.scrollIntoView({ behavior: 'smooth' });
       else window.scrollTo(0, 0);
     }
