@@ -60,6 +60,18 @@ window.SITE = {
     },
   ],
 
+  // Questions customers often ask. Shown in the FAQ section on the home page.
+  faqs: [
+    { q: 'Can my staff use the app in Tamil?', a: 'Yes. Every app works in English and Tamil, and each person can switch to the language they are comfortable with.' },
+    { q: 'Does it work on the phone and on the computer?', a: 'Our apps run on Android phones and in any web browser, so your team can use the phone in the field and the computer in the office. Insurance Agent Pro is web only.' },
+    { q: 'Can you change the app to fit the way we work?', a: 'Yes. We set up each app around your work: your plans, receipts, reports and team roles. If you need something new, we can build it for you.' },
+    { q: 'Is our data safe?', a: 'Your data is kept in the cloud with secure logins and regular backups. Each person sees only what you allow them to see, and your data is never shared or sold.' },
+    { q: 'How do I see a demo?', a: 'Message us on WhatsApp or call us. We will show you the app working on your own phone, free of charge.' },
+    { q: 'How much does it cost?', a: 'It depends on the product and how much we customise it for you. Tell us about your business and we will give you a clear quote after a free demo.' },
+    { q: 'Do you help after the app is set up?', a: 'Yes. We set up the app, train your staff in Tamil or English, and keep it updated. You can reach us on WhatsApp whenever you need help.' },
+    { q: 'Do you also build websites?', a: 'Yes. We build every kind of website, from a simple business site to online stores, booking sites and customer portals.' },
+  ],
+
   process: [
     { title: 'Understand', text: 'We learn how your work is done today.' },
     { title: 'Design', text: 'We plan the solution and show you before building.' },

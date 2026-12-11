@@ -375,6 +375,23 @@
         </div>
       </section>
 
+      ${S.faqs ? `
+      <section class="section soft" id="faq">
+        <div class="wrap faq">
+          <div class="faq-side reveal">
+            ${head('FAQ', 'Questions people ask us', '', true)}
+            <p>Can't find your answer? Ask us directly, we reply in Tamil or English.</p>
+            ${company.whatsapp ? `<a class="btn btn-wa" href="${wa(`Hi ${company.name}, I have a question.`)}" target="_blank" rel="noopener">${waIcon} Ask on WhatsApp</a>` : `<a class="btn btn-primary" href="#/contact">Ask us</a>`}
+          </div>
+          <div class="faq-list reveal">${S.faqs.map((f, i) => `
+            <details class="faq-item"${i === 0 ? ' open' : ''}>
+              <summary><span>${esc(f.q)}</span><i aria-hidden="true"></i></summary>
+              <p>${esc(f.a)}${/website/i.test(f.q) ? ' <a href="#/websites">See website types →</a>' : ''}</p>
+            </details>`).join('')}
+          </div>
+        </div>
+      </section>` : ''}
+
       ${ctaBand('Ready to see it working?', 'Get a free live demo of any product, or tell us what you need built.', `Hi ${company.name}, I would like a demo.`)}
 
       <section class="section soft" id="contact">
@@ -652,13 +669,49 @@
   });
 
   // ---------- Router ----------
+  // ---------- Privacy policy ----------
+  function privacyPage() {
+    document.title = `Privacy policy | ${company.name}`;
+    const reach = [company.email && `email ${esc(company.email)}`, company.phone && `call or WhatsApp ${esc(company.phone)}`].filter(Boolean).join(', or ');
+    app.innerHTML = `
+      <section class="p-hero legal-hero">${aurora}
+        <div class="wrap"><a class="crumb" href="#/">← Home</a><h1>Privacy policy</h1><p class="lead">How ${esc(company.name)} handles your information, in plain words.</p><p class="legal-date">Last updated: 11 December 2026</p></div>
+      </section>
+      <section class="section">
+        <div class="wrap legal">
+          <h2>On this website</h2>
+          <ul>
+            <li>This website does not use cookies, ads or tracking, and it does not ask you to log in.</li>
+            <li>When you fill in the enquiry form, nothing is stored on this website. Your name, phone number and message open in WhatsApp${company.whatsapp ? '' : ' or your email app'}, and reach us only when you press Send there.</li>
+            <li>The page loads its font from Google Fonts. Google may see your device's internet address when that happens, as with any website that uses Google Fonts.</li>
+          </ul>
+          <h2>When you contact us</h2>
+          <ul>
+            <li>We use your name, phone number and message only to reply to you, give you a demo, or prepare a quote.</li>
+            <li>We do not sell, rent or share your details with anyone for marketing.</li>
+          </ul>
+          <h2>In our apps</h2>
+          <ul>
+            <li>The records you keep in our apps (devotees, customers, collections, accounts and so on) belong to you.</li>
+            <li>We look at your data only when you ask us for help, or when we need to set up, fix or update the app for you.</li>
+            <li>Each person in your team sees only what you allow them to see.</li>
+            <li>When you stop using an app, you can ask us for a copy of your data, and ask us to delete it.</li>
+          </ul>
+          <h2>Questions or requests</h2>
+          <p>To ask what we hold about you, or to have it changed or deleted, ${reach || 'contact us through this website'}.</p>
+          <p class="legal-note">We may update this page when our products or services change. The date at the top shows the latest version.</p>
+        </div>
+      </section>`;
+  }
+
   function route() {
     const [page, id] = location.hash.replace(/^#\/?/, '').split('/');
     const p = page === 'products' && id && products.find((x) => x.id === id);
     if (p) { productPage(p); window.scrollTo(0, 0); }
+    else if (page === 'privacy') { privacyPage(); window.scrollTo(0, 0); }
     else {
       if (!document.getElementById('products')) home();
-      const target = ['products', 'services', 'websites', 'about', 'contact'].includes(page) && document.getElementById(page);
+      const target = ['products', 'services', 'websites', 'about', 'faq', 'contact'].includes(page) && document.getElementById(page);
       if (target) target.scrollIntoView({ behavior: 'smooth' });
       else window.scrollTo(0, 0);
     }
