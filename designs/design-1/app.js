@@ -695,7 +695,7 @@
             <li>The records you keep in our apps (devotees, customers, collections, accounts and so on) belong to you.</li>
             <li>We look at your data only when you ask us for help, or when we need to set up, fix or update the app for you.</li>
             <li>Each person in your team sees only what you allow them to see.</li>
-            <li>When you stop using an app, you can ask us for a copy of your data, and ask us to delete it.</li>
+            <li>When you delete your account, all of your data is deleted with it. We never keep the data of an account that is no longer with us.</li>
           </ul>
           <h2>Questions or requests</h2>
           <p>To ask what we hold about you, or to have it changed or deleted, ${reach || 'contact us through this website'}.</p>
