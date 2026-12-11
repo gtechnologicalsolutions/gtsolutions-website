@@ -85,6 +85,22 @@
   fill('[data-whatsapp]', (el) => (company.whatsapp ? (el.href = wa(`Hi ${company.name}, I would like to know more.`)) : drop(el)));
   fill('[data-phone]', (el) => (company.phone ? ((el.textContent = company.phone), (el.href = `tel:${company.phone.replace(/\s/g, '')}`)) : drop(el)));
   fill('[data-email]', (el) => (company.email ? ((el.textContent = company.email), (el.href = `mailto:${company.email}`)) : drop(el)));
+  // Floating WhatsApp button; on a product page the message names that product
+  if (company.whatsapp) {
+    const fab = document.createElement('a');
+    fab.className = 'wa-fab';
+    fab.target = '_blank';
+    fab.rel = 'noopener';
+    fab.setAttribute('aria-label', 'Chat with us on WhatsApp');
+    fab.innerHTML = `${waIcon}<span class="wa-fab-tip" aria-hidden="true">Chat with us</span>`;
+    const setMsg = () => {
+      const p = products.find((x) => location.hash === `#/products/${x.id}`);
+      fab.href = wa(p ? `Hi ${company.name}, I would like to know more about ${p.name}.` : `Hi ${company.name}, I would like to know more.`);
+    };
+    setMsg();
+    window.addEventListener('hashchange', setMsg);
+    document.body.appendChild(fab);
+  }
   document.getElementById('year').textContent = new Date().getFullYear();
   document.getElementById('footerProducts').innerHTML = products.map((p) => `<li><a href="#/products/${p.id}">${esc(p.name)}</a></li>`).join('');
 
