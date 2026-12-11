@@ -161,10 +161,13 @@
     redesign: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   };
   const strip = () => {
-    // name, a small "who for" line, and a glowing underline in the product colour
-    const items = S.products.map((p) => `<a href="#/products/${p.id}" style="--c:${STRIP_TINT[p.id] || p.accent}">${esc(p.name)}<small>${esc(STRIP_FOR[p.id] || p.category || '')}</small></a>`);
-    // website types we build, in one shared colour
-    STRIP_WEB.forEach((t) => items.push(`<a href="#/websites" style="--c:#0891b2">${esc(t)}<small>Website development</small></a>`));
+    // small glass cards: colour tile, name, and who it is for
+    const card = (href, c, tile, name, sub) => `<a href="${href}" style="--c:${c}"><i aria-hidden="true">${tile}</i><span><b>${esc(name)}</b><small>${esc(sub)}</small></span></a>`;
+    const items = S.products.map((p) => card(`#/products/${p.id}`, STRIP_TINT[p.id] || p.accent, esc(p.name[0]), p.name, STRIP_FOR[p.id] || p.category || ''));
+    // website types we build, split over two cards in one shared colour
+    const mid = Math.ceil(STRIP_WEB.length / 2);
+    items.push(card('#/websites', '#0891b2', '&lt;/&gt;', 'Website development', STRIP_WEB.slice(0, mid).join(' · ')));
+    items.push(card('#/websites', '#0891b2', '&lt;/&gt;', 'Portals & more websites', STRIP_WEB.slice(mid).join(' · ')));
     const half = items.join('');
     return `<div class="strip" aria-label="What we build"><div class="strip-track">${half}<span class="strip-dup" aria-hidden="true">${half.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div>`;
   };
