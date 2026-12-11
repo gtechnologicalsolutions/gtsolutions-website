@@ -33,7 +33,7 @@ window.SITE = {
   founders: [
     { name: 'Arjuneeswaran Gurumurthy', role: 'Software Development', exp: ['Experienced in full stack development'] },
     { name: 'Gowtham Somasundaram', role: 'Quality Analyst, Finance & Insurance', exp: ['Experienced in quality analysis (testing)', 'Experienced in the Finance & Insurance field'] },
-    { name: 'Nithis Somasundaram', role: 'Accounting & finance', exp: ['Experienced in accounting & finance'] },
+    { name: 'Nithis Somasundaram', role: 'Accounting & Finance', exp: ['Experienced in Accounting & Finance'] },
   ],
 
   // What the company does besides its own products
