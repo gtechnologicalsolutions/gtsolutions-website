@@ -802,3 +802,9 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
   .team .founder, .team .founder li { animation: none !important; }
   .founder-av, .founder-band i { animation: none !important; }
 }
+
+/* Services: text fades up from a soft blur as each card opens (title, then the line under it) */
+.tl-row.shown .tk h3 .ty { animation: tk-text .55s cubic-bezier(.2, .8, .2, 1) .2s backwards; }
+.tl-row.shown .tk p .ty { animation: tk-text .55s cubic-bezier(.2, .8, .2, 1) .38s backwards; }
+@keyframes tk-text { from { opacity: 0; translate: 0 10px; filter: blur(6px); } }
+@media (prefers-reduced-motion: reduce) { .tl-row.shown .tk .ty { animation: none; } }

@@ -598,31 +598,21 @@
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.2 }).observe(tl);
     const whenVisible = async () => { while (alive() && !visible) await sleep(250); };
     const lineTo = (row) => { const d = row.querySelector('.tl-dot'); tl.style.setProperty('--line', `${d.offsetTop + d.offsetHeight / 2 + row.offsetTop}px`); };
-    const type = async (el, speed) => {
-      const t = el.dataset.t;
-      el.textContent = '';
-      el.classList.add('caret');
-      for (let n = 1; n <= t.length && alive(); n++) { el.textContent = t.slice(0, n); await sleep(speed); }
-      el.classList.remove('caret');
-    };
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       rows.forEach((r) => r.classList.add('shown'));
       typers.flat().forEach((el) => { el.textContent = el.dataset.t; });
       tl.style.setProperty('--line', '100%');
       return;
     }
-    typers.flat().forEach((el) => { el.textContent = ''; });
+    // full text is in place from the start; it fades up (CSS) as each card opens
+    typers.flat().forEach((el) => { el.textContent = el.dataset.t; });
     (async () => {
       await whenVisible();
-      // first pass: open each card, type it, then move on
       for (let i = 0; i < rows.length && alive(); i++) {
         lineTo(rows[i]);
-        await sleep(350);
+        await sleep(200);
         rows[i].classList.add('shown', 'active');
-        await sleep(450);
-        await type(typers[i][0], 45);
-        await type(typers[i][1], 22);
-        await sleep(350);
+        await sleep(650);
         rows[i].classList.remove('active');
       }
       if (alive()) tl.style.setProperty('--line', '100%');
