@@ -23,9 +23,39 @@ const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8').replace(
 );
 
 const BASE = 'https://gtechnologicalsolutions.github.io/gtsolutions-website/';
+
+// Structured data (JSON-LD) from site-data.js, so search engines can read the
+// company and products without running the page's JavaScript.
+const sandbox = { window: {} };
+require('vm').runInNewContext(fs.readFileSync(path.join(__dirname, 'site-data.js'), 'utf8'), sandbox);
+const { company, products } = sandbox.window.SITE;
+const org = {
+  '@type': 'Organization',
+  '@id': `${BASE}#org`,
+  name: company.name,
+  url: BASE,
+  description: company.tagline,
+  areaServed: company.city,
+  ...(company.email && { email: company.email }),
+  ...(company.phone && { telephone: company.phone }),
+};
+const apps = products.map((p) => ({
+  '@type': 'SoftwareApplication',
+  name: p.name,
+  description: p.summary,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: p.platforms.join(', '),
+  inLanguage: p.languages,
+  url: `${BASE}#/products/${p.id}`,
+  publisher: { '@id': `${BASE}#org` },
+}));
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, ...apps] }).replace(/</g, '\\u003c');
+
 const page = html
-  .replace(/(<meta property="og:title" content=")[^"]*"/, '$1GT Solutions | Software Products & App Development"')
-  .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${BASE}"`);
+  .replace(/\s*<meta name="robots" content="noindex" \/>/, '')
+  .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${BASE}"`)
+  .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${BASE}designs/${name}/preview.jpg?v=2"`)
+  .replace('</head>', `  <link rel="canonical" href="${BASE}" />\n  <script type="application/ld+json">${ld}</script>\n</head>`);
 const note = `<!-- Live design: ${name}. Edit designs/${name}/, then run: node use-design.js ${name} -->`;
 fs.writeFileSync(path.join(__dirname, 'index.html'), page.replace(/^(<!DOCTYPE html>\s*)/i, `$1${note}\n`));
 console.log(`Homepage now uses ${name}.`);

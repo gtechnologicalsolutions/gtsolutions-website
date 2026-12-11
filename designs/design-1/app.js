@@ -192,7 +192,7 @@
 
   // ---------- Pages ----------
   function home() {
-    document.title = `${company.name} | Software products & app development`;
+    document.title = `${company.name} | Temple, Collection & Finance Software`;
     app.innerHTML = `
       <section class="hero">
         ${aurora}
