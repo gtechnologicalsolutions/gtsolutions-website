@@ -13,7 +13,7 @@ window.SITE = {
     tagline: 'Simple, reliable software for temples, finance and small businesses.',
     // Leave a value empty ('') to hide it from the website.
     whatsapp: '919566956465',        // <- WhatsApp number with country code, no + or spaces, e.g. '919876543210'
-    phone: '',                       // <- e.g. '+91 98765 43210'
+    phone: '+91 95669 56465',         // <- e.g. '+91 98765 43210'
     email: '',                       // <- e.g. 'contact@yourcompany.com'
     city: 'Tamil Nadu, India',
   },
