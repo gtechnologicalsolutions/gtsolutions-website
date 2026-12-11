@@ -21,6 +21,8 @@
     ['Accounts in scattered files', 'finance-pro'],
     ['Renewals tracked by memory', 'insurance-agent-pro'],
   ];
+  // Founder cards: band and avatar colours, in order
+  const FOUNDER_COLORS = [['#4f46e5', '#7c3aed'], ['#0891b2', '#4f46e5'], ['#7c3aed', '#c026d3']];
   const ABOUT_VALUES = [
     ['Simple first', 'Screens anyone can learn in minutes.', 'M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z', '#4f46e5'],
     ['Your language', 'English and Tamil, side by side.', 'M4 5h8M8 3v2M10 5c-.5 4-3 7-6 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-10 4 10M14.5 17.5h5', '#0891b2'],
@@ -363,10 +365,12 @@
               ${company.facts ? `<div class="team-facts">${company.facts.map((f) => `<span><b>${esc(f.value)}</b>${esc(f.label)}</span>`).join('')}</div>` : ''}
             </div>
             <div class="team-grid">${S.founders.map((f, i) => `
-              <div class="founder" style="--k:${i}">
-                <span class="founder-av" aria-hidden="true">${esc(f.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span>
-                <div><b>${esc(f.name)}</b><small>${esc(f.role)}</small>
-                <ul>${f.exp.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>
+              <div class="founder" style="--k:${i};--fc:${FOUNDER_COLORS[i % 3][0]};--fc2:${FOUNDER_COLORS[i % 3][1]}">
+                <div class="founder-band" aria-hidden="true"><i></i><i></i></div>
+                <span class="founder-av" aria-hidden="true"><span>${esc(f.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span></span>
+                <b class="founder-name">${esc(f.name)}</b>
+                <span class="founder-role">${esc(f.role)}</span>
+                <ul>${f.exp.map((e, j) => `<li style="--j:${j}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg>${esc(e)}</li>`).join('')}</ul>
               </div>`).join('')}
             </div>
           </div>` : ''}
@@ -432,6 +436,28 @@
           </div>
         </div>
       </section>`;
+
+    // Facts row under 'The founders': numbers count up once, when it comes into view
+    const facts = app.querySelector('.team-facts');
+    if (facts && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const nums = [...facts.querySelectorAll('b')].map((b) => {
+        const m = b.textContent.match(/^(\d+)(.*)$/);
+        return m && { b, n: +m[1], rest: m[2] };
+      }).filter(Boolean);
+      nums.forEach((x) => { x.b.textContent = '0' + x.rest; });
+      const io = new IntersectionObserver((en) => {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / 1000);
+          nums.forEach((x) => { x.b.textContent = Math.round(x.n * (1 - Math.pow(1 - k, 3))) + x.rest; });
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }, { threshold: 0.5 });
+      io.observe(facts);
+    }
 
     document.getElementById('enquiry').addEventListener('submit', (e) => {
       e.preventDefault();
