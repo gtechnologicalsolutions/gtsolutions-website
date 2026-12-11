@@ -14,7 +14,7 @@ window.SITE = {
     // Leave a value empty ('') to hide it from the website.
     whatsapp: '919566956465',        // <- WhatsApp number with country code, no + or spaces, e.g. '919876543210'
     phone: '+91 95669 56465',         // <- e.g. '+91 98765 43210'
-    email: 'gowthamaero96@gmail.com', // <- e.g. 'contact@yourcompany.com'
+    email: 'understandingeverythingeasy@gmail.com', // <- e.g. 'contact@yourcompany.com'
     city: 'Tamil Nadu, India',
   },
 
