@@ -31,15 +31,31 @@ window.SITE = {
 
   // The people behind the company (About section)
   founders: [
-    { name: 'Arjuneeswaran Gurumurthy', role: 'Software Development', exp: ['Experienced in Full Stack Development'] },
-    { name: 'Gowtham Somasundaram', role: 'Quality Analyst, Finance & Insurance', exp: ['Experienced in Quality Analysis (Testing)', 'Experienced in the Finance & Insurance field'] },
-    { name: 'Nithis Somasundaram', role: 'Accounting & Finance', exp: ['Experienced in Accounting & Finance'] },
+    {
+      name: 'Arjuneeswaran Gurumurthy',
+      role: 'Software Development',
+      bio: 'Builds our apps end to end, from the screens your team taps every day to the servers and data behind them.',
+      exp: ['Experienced in Full Stack Development', 'Android apps, web apps and cloud databases', 'Leads the design and development of our products'],
+    },
+    {
+      name: 'Gowtham Somasundaram',
+      role: 'Quality Analyst, Finance & Insurance',
+      bio: 'Makes sure every app works right before it reaches you, and brings real finance and insurance know-how to the apps we build.',
+      exp: ['Experienced in Quality Analysis (Testing)', 'Experienced in the Finance & Insurance field', 'Tests every update before it goes live'],
+    },
+    {
+      name: 'Nithis Somasundaram',
+      role: 'Accounting & Finance',
+      bio: 'Brings an accountant\'s eye to our finance apps, so the figures and reports match the way accounts are really kept.',
+      exp: ['Experienced in Accounting & Finance', 'Shapes the reports and statements in our finance apps', 'Checks that every total adds up the right way'],
+    },
   ],
 
   // What the company does besides its own products
   services: [
     { icon: '📱', title: 'Mobile App Development', text: 'Fast, reliable mobile apps that are easy for anyone to use.' },
     { icon: '🌐', title: 'Web Application Development', text: 'Secure web apps and dashboards your team can open from any browser.' },
+    { icon: '🖥️', title: 'Website Development', text: 'Business websites, web pages, online stores and booking sites. Mobile-friendly and fast.', link: '#/websites' },
     { icon: '🧩', title: 'Custom Business Software', text: 'Software shaped around the way your business already works.' },
     { icon: '☁️', title: 'Cloud & Data Backup', text: 'Your data stored safely in the cloud and backed up regularly.' },
     { icon: '🔐', title: 'Security & Data Privacy', text: 'Private, secure access built in from day one.' },

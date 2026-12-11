@@ -808,3 +808,12 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 .tl-row.shown .tk p .ty { animation: tk-text .55s cubic-bezier(.2, .8, .2, 1) .38s backwards; }
 @keyframes tk-text { from { opacity: 0; translate: 0 10px; filter: blur(6px); } }
 @media (prefers-reduced-motion: reduce) { .tl-row.shown .tk .ty { animation: none; } }
+
+/* Founder bio line under the role */
+.founder-bio { margin: 12px 0 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.6; text-wrap: pretty; }
+.team.in .founder-bio { animation: founder-li .5s ease backwards; animation-delay: calc(var(--k) * .15s + .5s); }
+.founder ul { margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .team.in .founder-bio { animation: none; } }
+
+/* Phones: even service cards were landing in a third grid column (a little to the right) */
+@media (max-width: 900px) { .tl-row:nth-child(even) .tk { grid-column: 2; } }

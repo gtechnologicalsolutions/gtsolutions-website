@@ -39,11 +39,12 @@
     user: ci('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'),
     msg: ci('M4 5h16v11H9l-5 4z'),
   };
-  const SVC_COLORS = ['#4f46e5', '#0891b2', '#7c3aed', '#0f766e', '#c2410c', '#be185d'];
-  const SVC_BANDS = ['linear-gradient(150deg,#4f46e5,#7c3aed)', 'linear-gradient(150deg,#0891b2,#4f46e5)', 'linear-gradient(150deg,#7c3aed,#c026d3)', 'linear-gradient(150deg,#0f766e,#0891b2)', 'linear-gradient(150deg,#b7410e,#e11d48)', 'linear-gradient(150deg,#be185d,#7c3aed)'];
+  const SVC_COLORS = ['#4f46e5', '#0891b2', '#2563eb', '#7c3aed', '#0f766e', '#c2410c', '#be185d'];
+  const SVC_BANDS = ['linear-gradient(150deg,#4f46e5,#7c3aed)', 'linear-gradient(150deg,#0891b2,#4f46e5)', 'linear-gradient(150deg,#2563eb,#0891b2)', 'linear-gradient(150deg,#7c3aed,#c026d3)', 'linear-gradient(150deg,#0f766e,#0891b2)', 'linear-gradient(150deg,#b7410e,#e11d48)', 'linear-gradient(150deg,#be185d,#7c3aed)'];
   const SVC_ICONS = [
     'M7 2h10v20H7zM11 18h2',
     'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9M12 3C9.5 5.5 8.5 8.5 8.5 12s1 6.5 3.5 9',
+    'M3 4h18v16H3zM3 9h18M6 6.5h.01M9 6.5h.01M7 13h10M7 16h6',
     'M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3z',
     'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1 0 8zM12 11v5M9.5 13.5L12 11l2.5 2.5',
     'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
@@ -284,7 +285,7 @@
           ${head('What we do', 'Services', 'Need something made for your business? We design, build and support custom software end to end.')}
           <div class="tl">${S.services.map((s, i) => `
             <div class="tl-row" style="--c:${SVC_COLORS[i % SVC_COLORS.length]};--bd:${SVC_BANDS[i % SVC_BANDS.length]};--k:${i}">
-              <a class="tk" href="#/contact" aria-label="${esc(s.title)}. ${esc(s.text)}">
+              <a class="tk" href="${s.link || '#/contact'}" aria-label="${esc(s.title)}. ${esc(s.text)}">
                 <span class="tk-stub" aria-hidden="true"><span class="tk-ico">${SVC_ICONS[i] ? `<svg viewBox="0 0 24 24"><path d="${SVC_ICONS[i]}"/></svg>` : s.icon}</span><b>0${i + 1}</b></span>
                 <span class="tk-body" aria-hidden="true"><h3><span class="ghost">${esc(s.title)}</span><span class="ty" data-t="${esc(s.title)}"></span></h3><p><span class="ghost">${esc(s.text)}</span><span class="ty" data-t="${esc(s.text)}"></span></p></span>
                 <span class="tk-go" aria-hidden="true">Talk →</span>
@@ -370,6 +371,7 @@
                 <span class="founder-av" aria-hidden="true"><span>${esc(f.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span></span>
                 <b class="founder-name">${esc(f.name)}</b>
                 <span class="founder-role">${esc(f.role)}</span>
+                ${f.bio ? `<p class="founder-bio">${esc(f.bio)}</p>` : ''}
                 <ul>${f.exp.map((e, j) => `<li style="--j:${j}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg>${esc(e)}</li>`).join('')}</ul>
               </div>`).join('')}
             </div>
