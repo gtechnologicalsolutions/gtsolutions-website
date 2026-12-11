@@ -15,7 +15,12 @@ window.SITE = {
     whatsapp: '919566956465',        // <- WhatsApp number with country code, no + or spaces, e.g. '919876543210'
     phone: '+91 95669 56465',         // <- e.g. '+91 98765 43210'
     email: 'understandingeverythingeasy@gmail.com', // <- e.g. 'contact@yourcompany.com'
-    city: 'Tamil Nadu, India',
+    city: 'Coimbatore & Erode, Tamil Nadu',
+    // Office addresses. Leave street empty ('') until an address is confirmed; the city still shows.
+    offices: [
+      { city: 'Erode', street: '8/325 Sri Priya Nagar, RS Road, Kommakovil', locality: 'Perundurai', district: 'Erode', pin: '638052' },
+      { city: 'Coimbatore', street: '', locality: '', district: 'Coimbatore', pin: '' }, // <- add the address once confirmed
+    ],
   },
 
   // What the company does besides its own products

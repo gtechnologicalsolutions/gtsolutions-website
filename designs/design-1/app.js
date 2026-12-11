@@ -72,6 +72,12 @@
   fill('[data-company-name]', (el) => (el.textContent = company.name));
   fill('[data-company-tagline]', (el) => (el.textContent = company.tagline));
   fill('[data-company-city]', (el) => (el.textContent = company.city));
+  // Offices with a confirmed street address
+  const offices = (company.offices || []).filter((o) => o.street);
+  const officeAddr = (o) => [o.street, o.locality, o.pin ? `${o.district} - ${o.pin}` : o.district].filter(Boolean).join(', ');
+  const mapUrl = (o) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${officeAddr(o)}, Tamil Nadu`)}`;
+  const cityLi = document.querySelector('.footer li[data-company-city]');
+  if (cityLi) offices.forEach((o) => cityLi.insertAdjacentHTML('afterend', `<li class="footer-text footer-addr"><a href="${mapUrl(o)}" target="_blank" rel="noopener"><b>${esc(o.city)} office</b>${esc(officeAddr(o))}</a></li>`));
   // Empty contact values are hidden from the site
   const drop = (el) => (el.closest('li') || el).remove();
   fill('[data-whatsapp]', (el) => (company.whatsapp ? (el.href = wa(`Hi ${company.name}, I would like to know more.`)) : drop(el)));
@@ -380,7 +386,8 @@
                 ${company.whatsapp ? `<a href="${wa(`Hi ${company.name}, I would like to know more.`)}" target="_blank" rel="noopener">${CI.chat}<span><small>WhatsApp</small>Chat with us</span></a>` : ''}
                 ${company.phone ? `<a href="tel:${company.phone.replace(/\s/g, '')}">${CI.phone}<span><small>Phone</small>${esc(company.phone)}</span></a>` : ''}
                 ${company.email ? `<a href="mailto:${company.email}">${CI.mail}<span><small>Email</small>${esc(company.email)}</span></a>` : ''}
-                <div>${CI.pin}<span><small>Location</small>${esc(company.city)}</span></div>
+                ${offices.length ? offices.map((o) => `<a href="${mapUrl(o)}" target="_blank" rel="noopener">${CI.pin}<span><small>${esc(o.city)} office</small>${esc(officeAddr(o))}</span></a>`).join('') : ''}
+                <div>${CI.pin}<span><small>${offices.length ? 'We work across' : 'Location'}</small>${esc(company.city)}</span></div>
               </div>
             </div>
             <form class="cbox-form" id="enquiry">

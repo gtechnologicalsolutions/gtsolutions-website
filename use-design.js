@@ -38,6 +38,16 @@ const org = {
   areaServed: company.city,
   ...(company.email && { email: company.email }),
   ...(company.phone && { telephone: company.phone }),
+  ...((company.offices || []).some((o) => o.street) && {
+    address: company.offices.filter((o) => o.street).map((o) => ({
+      '@type': 'PostalAddress',
+      streetAddress: o.street,
+      addressLocality: o.locality || o.district,
+      addressRegion: 'Tamil Nadu',
+      postalCode: o.pin,
+      addressCountry: 'IN',
+    })),
+  }),
 };
 const apps = products.map((p) => ({
   '@type': 'SoftwareApplication',

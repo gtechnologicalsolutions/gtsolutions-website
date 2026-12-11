@@ -669,3 +669,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 /* "How we work" sits inside the services section, under the timeline */
 .svc-how { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .svc-how { margin-top: 44px; padding-top: 36px; } }
+.footer-addr a { display: block; line-height: 1.55; }
+.footer-addr b { display: block; color: #fff; font-weight: 600; }
+.cbox-info a span { line-height: 1.45; }
+.cbox-info span, .footer ul li { min-width: 0; overflow-wrap: anywhere; } /* long email on small phones */
