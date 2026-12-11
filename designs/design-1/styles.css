@@ -290,8 +290,25 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
   .wd-foot { padding: 16px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .wd-glow, .wd-win, .wd-code { animation: none; } }
-@media (max-width: 520px) { .values { grid-template-columns: 1fr; } .ba { padding: 18px; } .ba-row, .ba-head { grid-template-columns: 1fr 24px 1fr; padding: 12px 10px; } .ba-new { white-space: normal; } }
-@media (prefers-reduced-motion: reduce) { .ba-glow, .ba-row, .ba-old::after, .ba-arrow, .ba-new { animation: none; } }
+@media (max-width: 520px) {
+  .values { grid-template-columns: 1fr; }
+  .ba { padding: 14px; gap: 8px; }
+  /* same fixed columns in every row, so arrows and badges sit in one straight line */
+  .ba-row, .ba-head { grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1.25fr); column-gap: 4px; padding: 12px 10px; }
+  .ba-head { font-size: .68rem; letter-spacing: .08em; }
+  .ba-old { font-size: .86rem; line-height: 1.4; }
+  /* badges fill their column (equal width), product name in at most two lines */
+  .ba-new { justify-self: stretch; white-space: normal; gap: 7px; padding: 6px 10px 6px 5px; font-size: .82rem; line-height: 1.25; }
+  .ba-new i { flex: none; width: 24px; height: 24px; font-size: .78rem; }
+  /* gentler highlight on phones: glow only, no growing badge */
+  .ba-new { animation-name: ba-new-m; }
+  @keyframes ba-new-m { 0%, 8% { box-shadow: none; } 12%, 22% { box-shadow: 0 0 16px color-mix(in srgb, var(--c) 60%, transparent); } 30%, 100% { box-shadow: none; } }
+  /* the strike line follows the text when it wraps onto two lines */
+  .ba-old::after { display: none; }
+  .ba-old { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: transparent; animation: ba-strike-m 8s ease-in-out infinite; animation-delay: calc(var(--k) * 2s); }
+  @keyframes ba-strike-m { 0% { text-decoration-color: transparent; } 8%, 22% { text-decoration-color: #f87171; } 30%, 100% { text-decoration-color: transparent; } }
+}
+@media (prefers-reduced-motion: reduce) { .ba-glow, .ba-row, .ba-old, .ba-old::after, .ba-arrow, .ba-new { animation: none; } }
 
 /* CTA band */
 .cta { position: relative; overflow: hidden; padding: 44px; border-radius: 24px; background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
@@ -540,6 +557,15 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
   .flow-runner { left: 28px; top: 28px; animation-name: flow-run-v; }
   .flow-step { flex-direction: row; align-items: flex-start; gap: 18px; text-align: left; }
   .flow-dot { flex: none; margin: 0; }
+  /* phones: smaller ring, no jumping card or spinning icon, more compact cards */
+  .flow-dot { animation-name: flow-dot-m; }
+  .flow-dot::after { animation-name: flow-ping-m; }
+  .flow-card { padding: 18px; animation-name: flow-card-m; }
+  .flow-ico { width: 40px; height: 40px; margin-bottom: 10px; animation-name: flow-ico-m; }
+  @keyframes flow-dot-m { 0%, 100% { border-color: var(--line); } 4%, 22% { border-color: rgba(124, 58, 237, .6); } 30% { border-color: var(--line); } }
+  @keyframes flow-ping-m { 0% { transform: scale(1); opacity: .6; } 20% { transform: scale(1.3); opacity: 0; } 100% { opacity: 0; } }
+  @keyframes flow-card-m { 0%, 100% { border-color: var(--line); box-shadow: none; } 4%, 22% { border-color: rgba(124, 58, 237, .45); box-shadow: 0 12px 28px rgba(79, 70, 229, .14); } 30% { border-color: var(--line); box-shadow: none; } }
+  @keyframes flow-ico-m { 0%, 100% { background: linear-gradient(135deg, #eef2ff, #f5f3ff); } 4%, 22% { background: linear-gradient(135deg, #4f46e5, #7c3aed); } 30% { background: linear-gradient(135deg, #eef2ff, #f5f3ff); } }
   @keyframes flow-fill-v { 0% { bottom: calc(100% - 28px); opacity: 1; } 75% { bottom: 28px; opacity: 1; } 95% { bottom: 28px; opacity: 1; } 100% { bottom: 28px; opacity: 0; } }
   @keyframes flow-run-v { 0% { top: 28px; opacity: 1; } 75% { top: calc(100% - 28px); opacity: 1; } 95% { top: calc(100% - 28px); opacity: 1; } 100% { top: calc(100% - 28px); opacity: 0; } }
 }
