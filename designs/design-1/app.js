@@ -9,6 +9,16 @@
   const waIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
 
   // Line icons for the services, in the same order as services in site-data.js
+  // Line icons for the contact section
+  const ci = (d) => `<svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const CI = {
+    chat: ci('M4 5h16v11H9l-5 4zM8 10h8M8 13h5'),
+    phone: ci('M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z'),
+    mail: ci('M3 6h18v12H3zM3 7l9 6 9-6'),
+    pin: ci('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'),
+    user: ci('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'),
+    msg: ci('M4 5h16v11H9l-5 4z'),
+  };
   const SVC_COLORS = ['#4f46e5', '#0891b2', '#7c3aed', '#0f766e', '#c2410c', '#be185d'];
   const SVC_BANDS = ['linear-gradient(150deg,#4f46e5,#7c3aed)', 'linear-gradient(150deg,#0891b2,#4f46e5)', 'linear-gradient(150deg,#7c3aed,#c026d3)', 'linear-gradient(150deg,#0f766e,#0891b2)', 'linear-gradient(150deg,#b7410e,#e11d48)', 'linear-gradient(150deg,#be185d,#7c3aed)'];
   const SVC_ICONS = [
@@ -241,28 +251,38 @@
       <section class="section soft" id="contact">
         <div class="wrap">
           ${head('Contact', 'Let\'s talk about your project', 'Tell us what you need. We usually reply within a few hours.')}
-          <div class="contact">
-            <div class="contact-cards reveal">
-              ${company.whatsapp ? `<a class="c-card" href="${wa(`Hi ${company.name}, I would like to know more.`)}" target="_blank" rel="noopener"><div class="tile-ico">💬</div><div><small>WhatsApp</small><b>Chat with us</b></div></a>` : ''}
-              ${company.phone ? `<a class="c-card" href="tel:${company.phone.replace(/\s/g, '')}"><div class="tile-ico">📞</div><div><small>Phone</small><b>${esc(company.phone)}</b></div></a>` : ''}
-              ${company.email ? `<a class="c-card" href="mailto:${company.email}"><div class="tile-ico">✉️</div><div><small>Email</small><b>${esc(company.email)}</b></div></a>` : ''}
-              <div class="c-card"><div class="tile-ico">📍</div><div><small>Location</small><b>${esc(company.city)}</b></div></div>
-            </div>
-            <form class="form reveal" id="enquiry">
-              <div class="row">
-                <label>Your name<input name="name" required autocomplete="name" /></label>
-                <label>Phone<input name="phone" required inputmode="tel" autocomplete="tel" /></label>
+          <div class="cbox reveal">
+            <div class="cbox-side">
+              <div class="cbox-glow" aria-hidden="true"><i></i><i></i></div>
+              <span class="cbox-badge"><span class="dot"></span> Free live demo available</span>
+              <h3>Talk to a real person</h3>
+              <p>No sales script. Tell us how your work is done today and we'll show you what fits.</p>
+              <ol class="cbox-steps">
+                <li style="--k:0"><span>1</span><div><b>Send your enquiry</b><small>Takes less than a minute</small></div></li>
+                <li style="--k:1"><span>2</span><div><b>We call you back</b><small>To understand what you need</small></div></li>
+                <li style="--k:2"><span>3</span><div><b>Free live demo</b><small>See it working on your phone</small></div></li>
+              </ol>
+              <div class="cbox-info">
+                ${company.whatsapp ? `<a href="${wa(`Hi ${company.name}, I would like to know more.`)}" target="_blank" rel="noopener">${CI.chat}<span><small>WhatsApp</small>Chat with us</span></a>` : ''}
+                ${company.phone ? `<a href="tel:${company.phone.replace(/\s/g, '')}">${CI.phone}<span><small>Phone</small>${esc(company.phone)}</span></a>` : ''}
+                ${company.email ? `<a href="mailto:${company.email}">${CI.mail}<span><small>Email</small>${esc(company.email)}</span></a>` : ''}
+                <div>${CI.pin}<span><small>Location</small>${esc(company.city)}</span></div>
               </div>
-              <label>Interested in
-                <select name="topic">
-                  ${products.map((p) => `<option>${esc(p.name)}</option>`).join('')}
-                  <option>Custom software development</option>
-                  <option>Something else</option>
-                </select>
-              </label>
-              <label>Message<textarea name="message" placeholder="Tell us a little about your business and what you need"></textarea></label>
-              <button class="btn btn-primary" type="submit">Send enquiry${company.whatsapp ? ' on WhatsApp' : ''}</button>
-              ${company.whatsapp ? '<p class="form-note">Your enquiry opens in WhatsApp so you can send it to us directly.</p>' : ''}
+            </div>
+            <form class="cbox-form" id="enquiry">
+              <div class="row">
+                <label class="fld">Your name<span class="fld-in">${CI.user}<input name="name" required autocomplete="name" placeholder="Full name" /></span></label>
+                <label class="fld">Phone<span class="fld-in">${CI.phone}<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="Mobile number" /></span></label>
+              </div>
+              <fieldset class="topics">
+                <legend>Interested in</legend>
+                <div class="topic-list">
+                  ${products.map((p) => p.name).concat(['Custom software', 'Something else']).map((t, i) => `<label class="topic"><input type="radio" name="topic" value="${esc(t)}"${i === 0 ? ' checked' : ''} /><span>${esc(t)}</span></label>`).join('')}
+                </div>
+              </fieldset>
+              <label class="fld">Message<span class="fld-in fld-area">${CI.msg}<textarea name="message" placeholder="Tell us a little about your business and what you need"></textarea></span></label>
+              <button class="btn btn-primary cbox-send" type="submit">Send enquiry${company.whatsapp ? ' on WhatsApp' : ''} <span aria-hidden="true">→</span></button>
+              <p class="form-note">${company.whatsapp ? 'Your enquiry opens in WhatsApp so you can send it to us directly.' : 'We\'ll get back to you on the number you give.'}</p>
             </form>
           </div>
         </div>
