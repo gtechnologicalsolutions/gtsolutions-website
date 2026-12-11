@@ -36,6 +36,9 @@ const org = {
   url: BASE,
   description: company.tagline,
   areaServed: company.city,
+  ...((sandbox.window.SITE.founders || []).length && {
+    founder: sandbox.window.SITE.founders.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role })),
+  }),
   ...(company.email && { email: company.email }),
   ...(company.phone && { telephone: company.phone }),
   ...((company.offices || []).some((o) => o.street) && {

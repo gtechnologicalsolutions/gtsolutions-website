@@ -324,7 +324,7 @@
           <div class="about">
             <div class="reveal">
               ${head('About us', `Software made for the way <span class="grad-text" style="background-image:var(--grad)">you</span> work`, '', true)}
-              <p>${esc(company.name)} is a software company from ${esc(company.city)}. We started by building apps for the problems we saw around us: temples tracking poojai funds in notebooks, collection agents juggling paper registers, insurance agents chasing renewals by memory.</p>
+              <p>${esc(company.name)} is a software company from ${esc(company.city)}${S.founders && S.founders.length ? `, started by ${S.founders.length === 3 ? 'three' : S.founders.length} founders who bring together software, quality and finance experience` : ''}. We started by building apps for the problems we saw around us: temples tracking poojai funds in notebooks, collection agents juggling paper registers, insurance agents chasing renewals by memory.</p>
               <p>Today we make ready-to-use products and custom software that are simple enough for anyone to use, in their own language, on the phone they already have.</p>
               <a class="btn btn-primary" href="#/contact">Talk to us <span aria-hidden="true">→</span></a>
             </div>
@@ -346,6 +346,20 @@
               <b>${esc(t)}</b><span>${esc(x)}</span>
             </div>`).join('')}
           </div>
+          ${S.founders && S.founders.length ? `
+          <div class="team reveal">
+            <div class="team-head">
+              <div><span class="kicker">The founders</span><h3>The people you'll talk to</h3></div>
+              ${company.facts ? `<div class="team-facts">${company.facts.map((f) => `<span><b>${esc(f.value)}</b>${esc(f.label)}</span>`).join('')}</div>` : ''}
+            </div>
+            <div class="team-grid">${S.founders.map((f, i) => `
+              <div class="founder" style="--k:${i}">
+                <span class="founder-av" aria-hidden="true">${esc(f.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join(''))}</span>
+                <div><b>${esc(f.name)}</b><small>${esc(f.role)}</small>
+                <ul>${f.exp.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></div>
+              </div>`).join('')}
+            </div>
+          </div>` : ''}
         </div>
       </section>
 

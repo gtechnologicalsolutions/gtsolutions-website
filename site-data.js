@@ -21,7 +21,20 @@ window.SITE = {
       { city: 'Erode', street: '8/325 Sri Priya Nagar, RS Road, Kommakovil', locality: 'Perundurai', district: 'Erode', pin: '638052' },
       { city: 'Coimbatore', street: '', locality: '', district: 'Coimbatore', pin: '' }, // <- add the address once confirmed
     ],
+    // Short facts shown with the founders in the About section
+    facts: [
+      { value: '3', label: 'Founders' },
+      { value: '1 year', label: 'Building software together' },
+      { value: '4', label: 'Projects so far' },
+    ],
   },
+
+  // The people behind the company (About section)
+  founders: [
+    { name: 'Arjuneeswaran Gurumurthy', role: 'Software development', exp: ['4+ years of full stack development in the IT industry'] },
+    { name: 'Gowtham Somasundaram', role: 'Quality, finance & insurance', exp: ['1+ year as a Quality Analyst in the IT industry', '3+ years in the finance & insurance field'] },
+    { name: 'Nithis Somasundaram', role: 'Accounting & finance', exp: ['1+ year in the accounting & finance industry'] },
+  ],
 
   // What the company does besides its own products
   services: [
