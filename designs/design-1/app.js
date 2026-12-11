@@ -173,11 +173,15 @@
     const half = items.join('');
     return `<div class="strip" aria-label="What we build"><div class="strip-track">${half}<span class="strip-dup" aria-hidden="true">${half.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div>`;
   };
+  // Product status: 'In daily use' (green, live dot), 'Coming soon' (amber), anything else neutral
+  const statusKind = (s) => (/daily use/i.test(s) ? 'live' : /coming soon/i.test(s) ? 'soon' : '');
+  const statusTag = (p) => (p.status ? `<span class="p-status ${statusKind(p.status)}">${esc(p.status)}</span>` : '');
   const productCard = (p) => `
     <a class="p-card reveal" href="#/products/${p.id}" style="--accent:${p.accent}">
       <div class="p-top">
         <div class="p-icon" aria-hidden="true">${pIcon(p)}</div>
         <div><h3>${esc(p.name)}</h3><div class="p-sub">${esc(p.category)}</div></div>
+        ${statusTag(p)}
       </div>
       <p>${esc(p.summary)}</p>
       <ul class="p-list">${p.highlights.slice(0, 3).map((h) => `<li>${esc(h.title)}</li>`).join('')}</ul>
@@ -186,6 +190,31 @@
         <span class="more">Explore →</span>
       </div>
     </a>`;
+
+  // Real use: one customer quote, and the products running at customers today
+  const proof = () => {
+    const t = (S.testimonials || [])[0];
+    const live = products.filter((p) => statusKind(p.status) === 'live');
+    if (!t && !live.length) return '';
+    const tp = t && products.find((p) => p.id === t.product);
+    return `
+          <div class="proof reveal">
+            ${t ? `<figure class="proof-quote">
+              <span class="proof-mark" aria-hidden="true">“</span>
+              <blockquote>${esc(t.quote)}</blockquote>
+              <figcaption><span class="proof-av" aria-hidden="true">${tp ? pIcon(tp) : ''}</span><span><b>${esc(t.who)}</b>${tp ? `<small>Uses ${esc(tp.name)}</small>` : ''}</span></figcaption>
+            </figure>` : ''}
+            ${live.length ? `<div class="proof-live">
+              <span class="kicker">Running today</span>
+              ${live.map((p) => `<a class="proof-app" href="#/products/${p.id}" style="--accent:${p.accent}">
+                <span class="p-icon" aria-hidden="true">${pIcon(p)}</span>
+                <span><b>${esc(p.name)}</b><small>${esc(p.whoFor)}</small></span>
+                <span class="p-status live">Live</span>
+              </a>`).join('')}
+              <p>Real customers, every day. Ask us for a live demo of the same app.</p>
+            </div>` : ''}
+          </div>`;
+  };
 
   const head = (kicker, title, text, left) => `
     <div class="section-head${left ? ' left' : ''} reveal">
@@ -222,7 +251,7 @@
               <a class="btn btn-outline-light" href="#/contact">Book a free demo</a>
             </div>
             <div class="hero-trust">
-              <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><strong>${products.length} Products</strong><small>Ready to use</small></div></div>
+              <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><strong>In daily use</strong><small>With real customers</small></div></div>
               <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h13v9H3zM7 18h5M9.5 14v4M17 9h4v11h-4zM19 17h.01"/></svg></span><div><strong>Android + Web</strong><small>Platforms</small></div></div>
               <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 4-3 7-6 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-10 4 10M14.5 17.5h5"/></svg></span><div><strong>English &amp; Tamil</strong><small>Application UI Language</small></div></div>
             </div>
@@ -236,6 +265,7 @@
         <div class="wrap">
           ${head('Our products', 'Ready-made apps for real businesses', 'Each product is built around how the work is actually done, so your team can start using it from day one.')}
           <div class="grid grid-2">${products.map(productCard).join('')}</div>
+          ${proof()}
         </div>
       </section>
 
@@ -400,7 +430,9 @@
   function productPage(p) {
     document.title = `${p.name} | ${company.name}`;
     const others = products.filter((x) => x.id !== p.id);
-    const demoMsg = `Hi ${company.name}, I would like a demo of ${p.name}.`;
+    const soon = statusKind(p.status) === 'soon';
+    const demoMsg = soon ? `Hi ${company.name}, please let me know when ${p.name} is ready.` : `Hi ${company.name}, I would like a demo of ${p.name}.`;
+    const demoLabel = soon ? 'Ask about early access' : 'Ask for a demo';
     const d = p.details || {};
     const langs = (p.languages || ['English', 'Tamil']).join(' & ');
     const features = p.highlights.concat(d.moreFeatures || []);
@@ -414,9 +446,9 @@
             <h1>${esc(p.name)}</h1>
             <div class="p-sub">${esc(p.category)}</div>
             <p class="lead">${esc(p.summary)}</p>
-            <div class="chips" style="margin-bottom:28px"><span class="chip">${esc(p.status)}</span>${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}<span class="chip">${esc(langs)}</span></div>
+            <div class="chips" style="margin-bottom:28px">${statusTag(p)}${p.platforms.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}<span class="chip">${esc(langs)}</span></div>
             <div class="hero-actions">
-              ${company.whatsapp ? `<a class="btn btn-wa" href="${wa(demoMsg)}" target="_blank" rel="noopener">${waIcon} Ask for a demo</a>` : `<a class="btn btn-primary" href="#/contact">Ask for a demo</a>`}
+              ${company.whatsapp ? `<a class="btn btn-wa" href="${wa(demoMsg)}" target="_blank" rel="noopener">${waIcon} ${demoLabel}</a>` : `<a class="btn btn-primary" href="#/contact">${demoLabel}</a>`}
               ${p.webAppUrl ? `<a class="btn btn-outline-light" href="${esc(p.webAppUrl)}" target="_blank" rel="noopener">Open web app ↗</a>` : ''}
             </div>
           </div>
@@ -475,7 +507,7 @@
         </div>
       </section>` : ''}
 
-      ${ctaBand(`See ${p.name} in action`, 'We\'ll give you a live demo and set it up for you.', demoMsg)}
+      ${soon ? ctaBand(`${p.name} is coming soon`, 'Tell us about your business and we\'ll let you know as soon as it is ready.', demoMsg) : ctaBand(`See ${p.name} in action`, 'We\'ll give you a live demo and set it up for you.', demoMsg)}
 
       <section class="section soft">
         <div class="wrap">

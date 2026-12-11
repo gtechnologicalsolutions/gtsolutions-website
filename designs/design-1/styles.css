@@ -155,6 +155,36 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 .p-list li::before { content: ''; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat; }
 .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Product status tag: live (green dot), soon (amber), neutral */
+.p-status { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; margin-left: auto; align-self: flex-start; padding: 4px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; white-space: nowrap; background: rgba(100, 116, 139, .12); color: #475569; border: 1px solid rgba(100, 116, 139, .22); }
+.p-status.live { background: rgba(22, 163, 74, .1); color: #15803d; border-color: rgba(22, 163, 74, .25); }
+.p-status.live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 0 rgba(22, 163, 74, .5); animation: live-dot 2s ease-out infinite; }
+.p-status.soon { background: rgba(217, 119, 6, .1); color: #b45309; border-color: rgba(217, 119, 6, .25); }
+.p-hero .p-status { margin-left: 0; align-self: auto; background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #e2e8f0; }
+.p-hero .p-status.live { color: #86efac; }
+.p-hero .p-status.soon { color: #fcd34d; }
+@keyframes live-dot { 70%, 100% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); } }
+/* Proof: customer quote + products running today */
+.proof { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; margin-top: 22px; }
+.proof-quote { position: relative; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 34px 34px 30px; border-radius: 22px; overflow: hidden; color: #fff; background: radial-gradient(circle at 100% 0%, rgba(183, 65, 14, .45), transparent 50%), radial-gradient(circle at 0% 100%, rgba(124, 58, 237, .35), transparent 55%), var(--navy); }
+.proof-mark { position: absolute; right: 24px; top: -18px; font: 800 9rem/1 Georgia, serif; color: rgba(255, 255, 255, .08); }
+.proof-quote blockquote { position: relative; margin: 0 0 24px; font-size: 1.2rem; line-height: 1.6; font-weight: 500; text-wrap: pretty; }
+.proof-quote figcaption { display: flex; align-items: center; gap: 12px; }
+.proof-av { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, .1); font-size: 1.3rem; }
+.proof-av .diya, .proof-app .diya { transform: scale(.85); }
+.proof-quote figcaption b { display: block; }
+.proof-quote figcaption small { color: rgba(255, 255, 255, .65); }
+.proof-live { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: 22px; background: var(--bg-soft); border: 1px solid var(--line); }
+.proof-live .kicker { margin-bottom: 2px; }
+.proof-app { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #fff; border: 1px solid var(--line); color: inherit; text-decoration: none; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.proof-app:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); box-shadow: 0 12px 28px rgba(15, 23, 42, .08); }
+.proof-app .p-icon { width: 44px; height: 44px; border-radius: 12px; font-size: 1.3rem; }
+.proof-app > span:nth-child(2) { flex: 1; min-width: 0; }
+.proof-app b { display: block; font-size: .98rem; }
+.proof-app small { display: block; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.proof-live p { margin: auto 0 0; padding-top: 4px; color: var(--ink-soft); font-size: .9rem; }
+@media (max-width: 860px) { .proof { grid-template-columns: 1fr; } .proof-quote { padding: 26px 22px; } .proof-quote blockquote { font-size: 1.08rem; } }
+@media (prefers-reduced-motion: reduce) { .p-status.live::before { animation: none; } }
 .chip { padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink-soft); font-size: .75rem; font-weight: 700; }
 .chip-accent { background: color-mix(in srgb, var(--accent) 10%, white); border-color: transparent; color: var(--accent); }
 .more { font-weight: 700; color: var(--accent); white-space: nowrap; }

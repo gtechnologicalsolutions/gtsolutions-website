@@ -50,6 +50,16 @@ window.SITE = {
     { key: 'redesign', cat: 'special', title: 'Redesign & Maintenance', text: 'Refresh an old website, plus hosting, updates and backups after launch.', goodFor: 'Any existing website' },
   ],
 
+  // What customers say. Keep these real: only words a customer actually said.
+  // 'who' is shown without a name unless the customer agrees to be named.
+  testimonials: [
+    {
+      quote: 'This app has been really useful for our temple. It even works out how many more days we can keep the poojais going with the funds we have. Ours is a small temple, and the app is helping us run it well.',
+      who: 'Temple committee, Tamil Nadu',
+      product: 'poojai-tracker-pro',
+    },
+  ],
+
   process: [
     { title: 'Understand', text: 'We learn how your work is done today.' },
     { title: 'Design', text: 'We plan the solution and show you before building.' },
@@ -76,7 +86,7 @@ window.SITE = {
       category: 'Temple Management',
       summary: 'A temple management app for devotees, poojais and funds, customised to each temple\'s needs.',
       platforms: ['Android', 'Web'],
-      status: 'Available',
+      status: 'In daily use',        // shown on the product page and card. 'In daily use' gets a green live dot
       webAppUrl: '',                 // <- fill in once the web app is live
       highlights: [
         { title: 'Devotee Management', text: 'Keep devotees and families organised in one place.' },
@@ -95,6 +105,7 @@ window.SITE = {
         moreFeatures: [
           { title: 'Donation Receipts', text: 'Give devotees a proper receipt for every donation.' },
           { title: 'Festival & Event Tracking', text: 'Keep festival collections and spending separate and clear.' },
+          { title: 'Poojai Fund Forecast', text: 'See how many more days of poojai the funds on hand can cover, so the committee can plan ahead.' },
         ],
         benefits: [
           'Customised to your temple\'s needs',
@@ -118,7 +129,7 @@ window.SITE = {
       category: 'Loan Collection',
       summary: 'Collection management for daily, weekly, bi-weekly, monthly and interest-only loans, on mobile and the web.',
       platforms: ['Android', 'Web'],
-      status: 'Demo on request',
+      status: 'In daily use',
       webAppUrl: '',
       highlights: [
         { title: 'Every Collection Plan', text: 'Daily, weekly, bi-weekly, monthly and interest-only loans in one app.' },
@@ -157,7 +168,7 @@ window.SITE = {
       category: 'Finance & Accounts',
       summary: 'Keep track of your business finances with clear, simple reports.',
       platforms: ['Android', 'Web'],
-      status: 'Demo on request',
+      status: 'Coming soon',
       webAppUrl: '',
       highlights: [
         { title: 'Income & Expenses', text: 'Record transactions in seconds.' },
