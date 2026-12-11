@@ -472,7 +472,7 @@
   }
 
   function productPage(p) {
-    document.title = `${p.name} | ${company.name}`;
+    document.title = `${p.name} | ${p.category} App | ${company.name}`; // same as the title use-design.js writes into products/<id>/
     const others = products.filter((x) => x.id !== p.id);
     const soon = statusKind(p.status) === 'soon';
     const demoMsg = soon ? `Hi ${company.name}, please let me know when ${p.name} is ready.` : `Hi ${company.name}, I would like a demo of ${p.name}.`;
