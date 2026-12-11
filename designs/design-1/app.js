@@ -118,7 +118,13 @@
   const STRIP_TINT = { 'insurance-agent-pro': '#64748b' }; // the real accent is too dark on navy
   const STRIP_WEB = ['Static Websites', 'Dynamic Websites', 'E-commerce Sites', 'Booking Websites', 'Web Portals', 'Landing Pages', 'Temple Websites'];
   // Website types section
-  const WEB_CATS = [['all', 'All'], ['basics', 'Business basics'], ['selling', 'Selling & booking'], ['portals', 'Portals & apps'], ['special', 'Special & care']];
+  // [id, name, one-line description, icon key]
+  const WEB_CATS = [
+    ['basics', 'Business websites', 'Get your business online with a clean, fast website.', 'business'],
+    ['selling', 'Sell & take bookings', 'Let customers buy, book or order from you online.', 'ecommerce'],
+    ['portals', 'Portals & web apps', 'Logins, dashboards and tools your customers and team use daily.', 'webapp'],
+    ['special', 'Special & ongoing care', 'Temple sites, more than one language, and care after launch.', 'temple'],
+  ];
   const WEB_COLORS = { basics: '#4f46e5', selling: '#c2410c', portals: '#0891b2', special: '#be185d' };
   const WEB_ICONS = {
     static: 'M4 4h16v16H4zM4 9h16M8 13h8M8 16h5',
@@ -237,20 +243,26 @@
       <section class="section" id="websites">
         <div class="wrap">
           ${head('Website development', 'Every kind of website, built for you', 'From a simple one-page site to a full online store or customer portal. Mobile-friendly, fast, and in English & Tamil if you need it.')}
-          <div class="wt-filter" role="group" aria-label="Filter website types">
-            ${WEB_CATS.map(([id, label], i) => `<button type="button" data-cat="${id}" aria-pressed="${i === 0}">${esc(label)} <small>${id === 'all' ? S.websites.length : S.websites.filter((w) => w.cat === id).length}</small></button>`).join('')}
-          </div>
-          <div class="wt-grid">${S.websites.map((w) => `
-            <article class="wt reveal" data-cat="${w.cat}" style="--c:${WEB_COLORS[w.cat] || '#4f46e5'}">
-              <span class="wt-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WEB_ICONS[w.key] || WEB_ICONS.static}"/></svg></span>
-              <h3>${esc(w.title)}</h3>
-              <p>${esc(w.text)}</p>
-              <span class="wt-for"><b>Good for</b> ${esc(w.goodFor)}</span>
-            </article>`).join('')}
-            <div class="wt-cta reveal">
-              <div><b>Need a website?</b><span>Tell us what you have in mind. We'll suggest the right type for your business.</span></div>
-              <a class="btn btn-primary" href="#/contact">Get a free quote <span aria-hidden="true">→</span></a>
+          <div class="wd reveal">
+            <div class="wd-tabs" role="tablist" aria-label="Website categories">
+              ${WEB_CATS.map(([id, label, sub, icon], i) => `
+              <button type="button" role="tab" id="wd-tab-${id}" aria-controls="wd-panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" style="--c:${WEB_COLORS[id]}">
+                <span class="wd-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WEB_ICONS[icon]}"/></svg></span>
+                <span class="wd-tab-txt"><b>${esc(label)}</b><small>${esc(sub)}</small></span>
+                <span class="wd-count">${S.websites.filter((w) => w.cat === id).length}</span>
+              </button>`).join('')}
             </div>
+            ${WEB_CATS.map(([id, label, sub], i) => `
+            <div class="wd-panel" role="tabpanel" id="wd-panel-${id}" aria-labelledby="wd-tab-${id}" style="--c:${WEB_COLORS[id]}"${i === 0 ? '' : ' hidden'}>
+              <div class="wd-panel-head"><h3>${esc(label)}</h3><p>${esc(sub)}</p></div>
+              <ul class="wd-list">${S.websites.filter((w) => w.cat === id).map((w, k) => `
+                <li style="--k:${k}">
+                  <span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WEB_ICONS[w.key] || WEB_ICONS.static}"/></svg></span>
+                  <div><b>${esc(w.title)}</b><span>${esc(w.text)}</span></div>
+                </li>`).join('')}
+              </ul>
+              <div class="wd-foot"><span>Not sure which one you need? We'll suggest the right fit.</span><a class="btn btn-primary btn-small" href="#/contact">Get a free quote <span aria-hidden="true">→</span></a></div>
+            </div>`).join('')}
           </div>
         </div>
       </section>` : ''}
@@ -583,18 +595,29 @@
   });
 
 
-  // ---------- Website types: filter by category ----------
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('.wt-filter button');
-    if (!b) return;
-    const cat = b.dataset.cat;
-    b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
-    let n = 0;
-    document.querySelectorAll('.wt-grid .wt').forEach((card) => {
-      const show = cat === 'all' || card.dataset.cat === cat;
-      card.hidden = !show;
-      if (show) { card.classList.remove('wt-pop'); void card.offsetWidth; card.style.animationDelay = `${n++ * 50}ms`; card.classList.add('wt-pop'); }
+  // ---------- Website types: category tabs (click, or arrow keys) ----------
+  const openTab = (tab) => {
+    const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
     });
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('.wd-tabs [role="tab"]');
+    if (t) openTab(t);
+  });
+  document.addEventListener('keydown', (e) => {
+    const t = e.target.closest && e.target.closest('.wd-tabs [role="tab"]');
+    if (!t || !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const tabs = [...t.parentElement.querySelectorAll('[role="tab"]')];
+    const next = tabs[(tabs.indexOf(t) + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    openTab(next);
+    next.focus();
   });
 
   // ---------- Click ripple on buttons ----------
