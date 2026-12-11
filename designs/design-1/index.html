@@ -18,10 +18,21 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><path d='M30 50l14 14 26-28' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <script>
+    // Hide the hero until Inter has loaded (or 1.5s pass), so the heading doesn't re-wrap in front of the visitor
+    (function (d) {
+      var h = d.documentElement, done = function () { h.classList.remove('fl'); };
+      h.classList.add('fl');
+      setTimeout(done, 1500);
+      window.gtFontsIn = function () {
+        try { Promise.all([d.fonts.load('800 1em Inter'), d.fonts.load('400 1em Inter')]).then(done, done); } catch (e) { done(); }
+      };
+    })(document);
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'; window.gtFontsIn && gtFontsIn()" onerror="document.documentElement.classList.remove('fl')" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="../../product-preview.css?v=29" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="../../product-preview.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <header class="nav" id="nav">
@@ -82,8 +93,8 @@
     </div>
   </footer>
 
-  <script src="../../site-data.js?v=29"></script>
-  <script src="../../product-preview.js?v=29"></script>
-  <script src="app.js?v=29"></script>
+  <script src="../../site-data.js?v=30"></script>
+  <script src="../../product-preview.js?v=30"></script>
+  <script src="app.js?v=30"></script>
 </body>
 </html>
