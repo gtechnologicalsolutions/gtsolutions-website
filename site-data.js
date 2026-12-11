@@ -205,7 +205,7 @@ window.SITE = {
       category: 'Insurance Agency',
       summary: 'A secure office app for insurance agents to manage clients, policies and renewals.',
       platforms: ['Web'],
-      status: 'Demo on request',
+      status: 'Coming soon',
       webAppUrl: '',
       highlights: [
         { title: 'Client Management', text: 'Clients and their documents in one secure place.' },
