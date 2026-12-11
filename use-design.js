@@ -54,7 +54,7 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, ..
 const page = html
   .replace(/\s*<meta name="robots" content="noindex" \/>/, '')
   .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${BASE}"`)
-  .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${BASE}designs/${name}/preview.jpg?v=2"`)
+  .replace(/(<meta property="og:image" content=")[^"]*"/, `$1${BASE}designs/${name}/preview.jpg?v=3"`)
   .replace('</head>', `  <link rel="canonical" href="${BASE}" />\n  <script type="application/ld+json">${ld}</script>\n</head>`);
 const note = `<!-- Live design: ${name}. Edit designs/${name}/, then run: node use-design.js ${name} -->`;
 fs.writeFileSync(path.join(__dirname, 'index.html'), page.replace(/^(<!DOCTYPE html>\s*)/i, `$1${note}\n`));
