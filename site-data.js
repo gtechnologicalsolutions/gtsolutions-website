@@ -31,9 +31,9 @@ window.SITE = {
 
   // The people behind the company (About section)
   founders: [
-    { name: 'Arjuneeswaran Gurumurthy', role: 'Software development', exp: ['4+ years of full stack development in the IT industry'] },
-    { name: 'Gowtham Somasundaram', role: 'Quality, finance & insurance', exp: ['1+ year as a Quality Analyst in the IT industry', '3+ years in the finance & insurance field'] },
-    { name: 'Nithis Somasundaram', role: 'Accounting & finance', exp: ['1+ year in the accounting & finance industry'] },
+    { name: 'Arjuneeswaran Gurumurthy', role: 'Software development', exp: ['Experienced in full stack development'] },
+    { name: 'Gowtham Somasundaram', role: 'Quality, finance & insurance', exp: ['Experienced in quality analysis (testing)', 'Experienced in the finance & insurance field'] },
+    { name: 'Nithis Somasundaram', role: 'Accounting & finance', exp: ['Experienced in accounting & finance'] },
   ],
 
   // What the company does besides its own products
