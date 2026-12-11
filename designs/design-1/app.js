@@ -236,14 +236,14 @@
         <div class="wrap hero-grid">
           <div>
             <span class="pill"><span class="dot"></span> Software products & custom development</span>
-            <h1>Temple &amp; collection apps, <span class="grad-text">in Tamil and English</span>.</h1>
-            <p class="lead">Ready-made Android and web apps already in daily use, plus custom software and websites built around the way your business works.</p>
+            <h1>We build software that <span class="grad-text">runs your business</span>.</h1>
+            <p class="lead">${esc(company.tagline)} Android and web apps in English &amp; Tamil, built around the way your team already works.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#/products">Explore products</a>
               <a class="btn btn-outline-light" href="#/contact">Book a free demo</a>
             </div>
             <div class="hero-trust">
-              <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><strong>In daily use</strong><small>With real customers</small></div></div>
+              <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg></span><div><strong>${products.length} Products</strong><small>Ready to use</small></div></div>
               <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h13v9H3zM7 18h5M9.5 14v4M17 9h4v11h-4zM19 17h.01"/></svg></span><div><strong>Android + Web</strong><small>Platforms</small></div></div>
               <div class="trust-item"><span class="trust-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 4-3 7-6 8.5M6 9c1 2 3 3.5 5 4.5M13 21l4-10 4 10M14.5 17.5h5"/></svg></span><div><strong>English &amp; Tamil</strong><small>Application UI Language</small></div></div>
             </div>
