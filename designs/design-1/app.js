@@ -240,29 +240,25 @@
       </section>
 
       ${S.websites ? `
-      <section class="section" id="websites">
+      <section class="section wd-sec" id="websites">
+        <div class="wd-bg" aria-hidden="true">
+          <span class="wd-glow g1"></span><span class="wd-glow g2"></span><span class="wd-glow g3"></span>
+          ${['w1', 'w2', 'w3', 'w4'].map((c) => `<span class="wd-win ${c}"><i></i><i></i><i></i></span>`).join('')}
+          <span class="wd-code c1">&lt;/&gt;</span><span class="wd-code c2">{ }</span>
+        </div>
         <div class="wrap">
           ${head('Website development', 'Every kind of website, built for you', 'From a simple one-page site to a full online store or customer portal. Mobile-friendly, fast, and in English & Tamil if you need it.')}
           <div class="wd reveal">
-            <div class="wd-tabs" role="tablist" aria-label="Website categories">
-              ${WEB_CATS.map(([id, label, sub, icon], i) => `
-              <button type="button" role="tab" id="wd-tab-${id}" aria-controls="wd-panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" style="--c:${WEB_COLORS[id]}">
-                <span class="wd-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WEB_ICONS[icon]}"/></svg></span>
-                <span class="wd-tab-txt"><b>${esc(label)}</b><small>${esc(sub)}</small></span>
-                <span class="wd-count">${S.websites.filter((w) => w.cat === id).length}</span>
-              </button>`).join('')}
-            </div>
-            ${WEB_CATS.map(([id, label, sub], i) => `
-            <div class="wd-panel" role="tabpanel" id="wd-panel-${id}" aria-labelledby="wd-tab-${id}" style="--c:${WEB_COLORS[id]}"${i === 0 ? '' : ' hidden'}>
-              <div class="wd-panel-head"><h3>${esc(label)}</h3><p>${esc(sub)}</p></div>
-              <ul class="wd-list">${S.websites.filter((w) => w.cat === id).map((w, k) => `
-                <li style="--k:${k}">
-                  <span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WEB_ICONS[w.key] || WEB_ICONS.static}"/></svg></span>
-                  <div><b>${esc(w.title)}</b><span>${esc(w.text)}</span></div>
-                </li>`).join('')}
+            ${WEB_CATS.map(([id, label, sub, icon]) => `
+            <div class="wd-col" style="--c:${WEB_COLORS[id]}">
+              <span class="wd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${WEB_ICONS[icon]}"/></svg></span>
+              <h3>${esc(label)}</h3>
+              <p>${esc(sub)}</p>
+              <ul>${S.websites.filter((w) => w.cat === id).map((w) => `
+                <li title="${esc(w.text)}"><svg class="wd-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l4 4 8-8"/></svg>${esc(w.title)}</li>`).join('')}
               </ul>
-              <div class="wd-foot"><span>Not sure which one you need? We'll suggest the right fit.</span><a class="btn btn-primary btn-small" href="#/contact">Get a free quote <span aria-hidden="true">→</span></a></div>
             </div>`).join('')}
+            <div class="wd-foot"><span>Not sure which one you need? We'll suggest the right fit.</span><a class="btn btn-primary btn-small" href="#/contact">Get a free quote <span aria-hidden="true">→</span></a></div>
           </div>
         </div>
       </section>` : ''}
@@ -594,31 +590,6 @@
     io ? io.observe(el) : el.classList.add('in');
   });
 
-
-  // ---------- Website types: category tabs (click, or arrow keys) ----------
-  const openTab = (tab) => {
-    const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !on;
-    });
-  };
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest('.wd-tabs [role="tab"]');
-    if (t) openTab(t);
-  });
-  document.addEventListener('keydown', (e) => {
-    const t = e.target.closest && e.target.closest('.wd-tabs [role="tab"]');
-    if (!t || !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-    e.preventDefault();
-    const tabs = [...t.parentElement.querySelectorAll('[role="tab"]')];
-    const next = tabs[(tabs.indexOf(t) + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-    openTab(next);
-    next.focus();
-  });
 
   // ---------- Click ripple on buttons ----------
   document.addEventListener('click', (e) => {
