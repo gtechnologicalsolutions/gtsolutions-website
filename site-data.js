@@ -56,10 +56,26 @@ window.SITE = {
     { icon: '📱', title: 'Mobile App Development', text: 'Fast, reliable mobile apps that are easy for anyone to use.' },
     { icon: '🌐', title: 'Web Application Development', text: 'Secure web apps and dashboards your team can open from any browser.' },
     { icon: '🖥️', title: 'Website Development', text: 'Business websites, web pages, online stores and booking sites. Mobile-friendly and fast.', link: '#/websites' },
-    { icon: '🧩', title: 'Custom Business Software', text: 'Software shaped around the way your business already works.' },
+    { icon: '🧩', title: 'Custom Business Software', text: 'ERP, CRM, HRMS, inventory and billing software, shaped around the way you work.', link: '#/software' },
     { icon: '☁️', title: 'Cloud & Data Backup', text: 'Your data stored safely in the cloud and backed up regularly.' },
     { icon: '🔐', title: 'Security & Data Privacy', text: 'Private, secure access built in from day one.' },
     { icon: '🛠️', title: 'Support & Training', text: 'Setup, staff training in Tamil or English, and ongoing updates.' },
+  ],
+
+  // Business software we build to order. cat: sales | stock | team | field
+  software: [
+    { cat: 'sales', title: 'CRM', text: 'Customers, enquiries and follow-ups' },
+    { cat: 'sales', title: 'Order Tracking', text: 'Every order, from booking to delivery' },
+    { cat: 'sales', title: 'Booking & Appointments', text: 'Dates, time slots and reminders' },
+    { cat: 'stock', title: 'Inventory Management', text: 'Stock in, stock out and low stock' },
+    { cat: 'stock', title: 'Billing & POS', text: 'Quick bills at the counter' },
+    { cat: 'stock', title: 'Accounts & Reports', text: 'Income, expenses and balances' },
+    { cat: 'team', title: 'ERP', text: 'Your whole business in one system' },
+    { cat: 'team', title: 'HRMS', text: 'Staff details, leave and attendance' },
+    { cat: 'team', title: 'Admin Panels & Dashboards', text: 'Today\'s numbers on one screen' },
+    { cat: 'field', title: 'Loan Collection', text: 'Dues, collectors and overdues' },
+    { cat: 'field', title: 'School Management', text: 'Students, fees and attendance' },
+    { cat: 'field', title: 'Clinic Management', text: 'Patients, visits and bills' },
   ],
 
   // Types of website we build. cat: basics | selling | portals | special. key picks the icon in the design.
@@ -103,6 +119,7 @@ window.SITE = {
     { q: 'How do I see a demo?', a: 'Message us on WhatsApp or call us. We will show you the app working on your own phone, free of charge.' },
     { q: 'How much does it cost?', a: 'It depends on the product and how much we customise it for you. Tell us about your business and we will give you a clear quote after a free demo.' },
     { q: 'Do you help after the app is set up?', a: 'Yes. We set up the app, train your staff in Tamil or English, and keep it updated. You can reach us on WhatsApp whenever you need help.' },
+    { q: 'Can you build ERP, CRM or HRMS software?', a: 'Yes. We build it around your business instead of giving you a fixed package. You can start with one part, such as billing or inventory, and add the rest as you grow.' },
     { q: 'Do you also build websites?', a: 'Yes. We build every kind of website, from a simple business site to online stores, booking sites and customer portals.' },
   ],
 

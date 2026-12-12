@@ -821,3 +821,6 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.02em; }
 /* Product page overview: the four facts sit 2 x 2 beside the text (not four thin columns) */
 .about > .values { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 @media (max-width: 420px) { .about > .values { grid-template-columns: 1fr; } }
+
+/* Business software: short explanation under each item */
+.wd-col li small { display: block; margin-top: 2px; font-size: .82rem; font-weight: 400; line-height: 1.4; color: var(--ink-soft); }
